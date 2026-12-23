@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jirynum – Gestionnaire de fonds d'écran pour Windows</title>
+<meta name="description" content="Tous tes fonds d'écran au même endroit, à un raccourci de distance. Une galerie plein écran pour Windows 10 et 11.">
+<meta name="theme-color" content="#170F12">
+<meta property="og:title" content="Jirynum">
+<meta property="og:description" content="Tous tes fonds d'écran au même endroit, à un raccourci de distance.">
+<meta property="og:image" content="https://ilshark3.github.io/jirynum-site/img/partage.jpg">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<svg hidden>
+  <symbol id="i-dossier" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-etoile" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></symbol>
+  <symbol id="i-recent" viewBox="0 0 24 24"><path d="M4 5v4h4M4.6 9A8 8 0 1 1 4 13M12 8v4.5l3 1.8"/></symbol>
+  <symbol id="i-ecran" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M10.5 7.5v5l4-2.5z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="15.5" cy="9" r="1.6"/><path d="m5 17 5-6 3.5 4 1.8-2L19 17"/></symbol>
+  <symbol id="i-appareil" viewBox="0 0 24 24"><path d="M3 9a2 2 0 0 1 2-2h2.5L9 5h6l1.5 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-pile" viewBox="0 0 24 24"><path d="m12 4 9 4.5-9 4.5-9-4.5zM3 12.5l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"/></symbol>
+</svg>
+
+<header>
+  <a class="marque" href="#haut"><img src="img/icone.svg" width="30" height="30" alt="">Jirynum</a>
+  <nav aria-label="Navigation principale">
+    <a href="#sources">Sources</a>
+    <a href="#fonctions">Fonctions</a>
+    <a href="#raccourcis">Raccourcis</a>
+    <a href="#installation">Installation</a>
+  </nav>
+  <a class="bouton discret" href="https://github.com/ilshark3/jirynum-app">GitHub</a>
+</header>
+
+<main id="contenu">
+  <section class="accueil" id="haut">
+    <svg class="embleme" viewBox="0 0 360 260" aria-hidden="true">
+      <g class="carte c1"><rect x="90" y="50" width="180" height="150" rx="22"/></g>
+      <g class="carte c2"><rect x="90" y="50" width="180" height="150" rx="22"/></g>
+      <g class="carte c3">
+        <rect x="90" y="50" width="180" height="150" rx="22"/>
+        <circle class="soleil" cx="222" cy="95" r="16"/>
+        <path class="mont" d="m108 178 48-66 32 41 16-20 48 45z"/>
+      </g>
+    </svg>
+    <h1><span class="sr">Jirynum</span><span class="vague" aria-hidden="true"><i>J</i><i>i</i><i>r</i><i>y</i><i>n</i><i>u</i><i>m</i></span></h1>
+    <p class="accroche">Tous tes fonds d'écran au même endroit, à un raccourci de distance.</p>
+    <div class="actions">
+      <p class="touche"><kbd>Ctrl</kbd><kbd>W</kbd><span>ouvre la galerie</span></p>
+      <a class="bouton" href="https://github.com/ilshark3/jirynum-app/releases/latest">Télécharger</a>
+    </div>
+    <p class="note">Pour Windows 10 et 11. Un avertissement au lancement ? <a href="#smartscreen">C'est expliqué ici</a>.</p>
+  </section>
+
+  <section class="apercus" aria-label="Aperçus de l'application">
+    <div class="cadre">
+      <button class="fleche" id="prec" aria-label="Aperçu précédent"><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button>
+      <img id="vue" src="img/galerie.webp" width="1600" height="900" alt="La galerie plein écran, avec le choix de la source et la recherche">
+      <button class="fleche" id="suiv" aria-label="Aperçu suivant"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>
+    </div>
+    <div class="onglets" id="onglets">
+      <button aria-pressed="true" data-img="galerie" data-theme="Cerise" data-alt="La galerie plein écran, avec le choix de la source et la recherche">Galerie</button>
+      <button aria-pressed="false" data-img="parametres" data-theme="Encre" data-alt="Les paramètres d'apparence, avec les thèmes proposés">Thèmes</button>
+      <button aria-pressed="false" data-img="collections" data-theme="Océan" data-alt="La fenêtre de téléchargement des collections d'images">Collections</button>
+      <button aria-pressed="false" data-img="favoris" data-theme="Prune" data-alt="La gestion des favoris, sous forme de grille d'images">Favoris</button>
+    </div>
+  </section>
+
+  <section id="sources">
+    <h2>Toutes tes sources réunies</h2>
+    <ul class="grille">
+      <li><svg><use href="#i-dossier"/></svg>Dossier local</li>
+      <li><svg><use href="#i-etoile"/></svg>Favoris</li>
+      <li><svg><use href="#i-recent"/></svg>Récents</li>
+      <li><svg><use href="#i-ecran"/></svg>Wallpaper Engine</li>
+      <li><svg><use href="#i-globe"/></svg>Wallhaven</li>
+      <li><svg><use href="#i-photo"/></svg>Pexels</li>
+      <li><svg><use href="#i-appareil"/></svg>Unsplash</li>
+      <li><svg><use href="#i-pile"/></svg>Collections GitHub</li>
+    </ul>
+  </section>
+
+  <section id="themes">
+    <h2>Essaie les thèmes</h2>
+    <p class="intro">Ce sont les thèmes fixes de l'application. Clique, la page change de couleurs. Jirynum peut aussi tirer les siennes de ton fond d'écran.</p>
+    <div class="palette" id="palette"></div>
+  </section>
+
+  <section id="fonctions">
+    <h2>Ce que Jirynum fait pour toi</h2>
+    <dl class="fonctions">
+      <div><dt>Rotation automatique</dt><dd>Depuis ton dossier ou tes favoris, dans un ordre aléatoire sans répétition.</dd></div>
+      <div><dt>Jour et nuit</dt><dd>Un dossier pour la journée, un autre pour la nuit, aux heures que tu choisis.</dd></div>
+      <div><dt>Plusieurs écrans</dt><dd>Une image différente par écran, ou une seule étendue sur tous.</dd></div>
+      <div><dt>Recherche et filtres</dt><dd>Recherche instantanée, tri et couleur dominante. En ligne, filtre aussi par résolution et orientation.</dd></div>
+      <div><dt>Trois styles de galerie</dt><dd>Arc, Bandes ou Cartes. La touche Tab passe de l'un à l'autre.</dd></div>
+      <div><dt>Animations et sons</dt><dd>Fondu entre les fonds et sons façon clavier mécanique, tous réglables.</dd></div>
+    </dl>
+  </section>
+
+  <section id="raccourcis">
+    <h2>Tout au clavier</h2>
+    <table>
+      <thead class="sr"><tr><th>Touche</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><kbd>Ctrl</kbd><kbd>W</kbd></th><td>Ouvrir la galerie, partout dans Windows</td></tr>
+        <tr><th scope="row"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>N</kbd></th><td>Fond suivant, sans ouvrir la galerie</td></tr>
+        <tr><th scope="row"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>B</kbd></th><td>Fond précédent</td></tr>
+        <tr><th scope="row"><kbd>Entrée</kbd></th><td>Appliquer le fond choisi</td></tr>
+        <tr><th scope="row"><kbd>Ctrl</kbd><kbd>D</kbd></th><td>Ajouter aux favoris ou retirer</td></tr>
+        <tr><th scope="row"><kbd>Ctrl</kbd><kbd>R</kbd></th><td>Fond au hasard</td></tr>
+        <tr><th scope="row"><kbd>Ctrl</kbd><kbd>F</kbd></th><td>Chercher</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Les raccourcis globaux se changent dans Paramètres › Raccourcis.</p>
+  </section>
+
+  <section id="installation">
+    <h2>Installation</h2>
+    <ol class="etapes">
+      <li>Télécharge le fichier <code>.exe</code> de la dernière version.</li>
+      <li>Lance-le : un assistant l'installe et propose le démarrage avec Windows.</li>
+      <li>Appuie sur <kbd>Ctrl</kbd><kbd>W</kbd> pour ouvrir la galerie.</li>
+    </ol>
+    <p class="encart" id="smartscreen"><strong>« Windows a protégé votre ordinateur » ?</strong> Ce message peut apparaître au premier lancement, car le programme n'est pas signé. Clique sur <em>Informations complémentaires</em>, puis sur <em>Exécuter quand même</em>. Le <a href="https://github.com/ilshark3/jirynum-app">code source</a> est consultable.</p>
+    <p class="centre"><a class="bouton" href="https://github.com/ilshark3/jirynum-app/releases/latest">Télécharger Jirynum</a></p>
+  </section>
+</main>
+
+<footer>
+  <span>Jirynum</span>
+  <a href="https://github.com/ilshark3/jirynum-app">Code source</a>
+  <a href="https://github.com/ilshark3/jirynum-app/releases">Versions</a>
+  <a href="https://github.com/ilshark3/jirynum-app/issues">Signaler un problème</a>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
