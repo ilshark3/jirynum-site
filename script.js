@@ -57,3 +57,18 @@ function montrer(i) {
 onglets.forEach((o, i) => o.onclick = () => montrer(i));
 document.getElementById("prec").onclick = () => montrer(actuel - 1);
 document.getElementById("suiv").onclick = () => montrer(actuel + 1);
+
+// Boutons « Télécharger » : lien direct vers l'exe de la dernière version, avec la même règle de nom que l'app (Setup.cs).
+// Si GitHub ne répond pas, ils gardent le lien vers la page des versions.
+fetch("https://api.github.com/repos/ilshark3/jirynum-app/releases/latest")
+  .then(r => r.ok ? r.json() : Promise.reject(r.status))
+  .then(v => {
+    const voulus = ["jirynum.exe", `jirynum-${v.tag_name.replace(/^v/i, "")}.exe`.toLowerCase()];
+    const exe = v.assets.find(a => voulus.includes(a.name.toLowerCase()));
+    if (!exe) return;
+    for (const b of document.querySelectorAll(".telecharger")) {
+      b.href = exe.browser_download_url;
+      b.title = `Version ${v.tag_name}`;
+    }
+  })
+  .catch(() => {});
