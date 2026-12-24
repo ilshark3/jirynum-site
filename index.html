@@ -27,12 +27,11 @@
 </svg>
 
 <header>
-  <a class="marque" href="#haut"><img src="img/icone.svg" width="30" height="30" alt="">Jirynum</a>
+  <a class="marque" href="./"><img src="img/icone.svg" width="30" height="30" alt="">Jirynum</a>
   <nav aria-label="Navigation principale">
-    <a href="#sources">Sources</a>
-    <a href="#fonctions">Fonctions</a>
-    <a href="#raccourcis">Raccourcis</a>
-    <a href="#installation">Installation</a>
+    <a href="./" aria-current="page">Appli Windows</a>
+    <a href="dotfile.html">Dotfile Linux</a>
+    <a href="nouveautes.html">Nouveautés</a>
   </nav>
   <a class="bouton discret" href="https://github.com/ilshark3/jirynum-app">GitHub</a>
 </header>
@@ -50,11 +49,12 @@
     </svg>
     <h1><span class="sr">Jirynum</span><span class="vague" aria-hidden="true"><i>J</i><i>i</i><i>r</i><i>y</i><i>n</i><i>u</i><i>m</i></span></h1>
     <p class="accroche">Tous tes fonds d'écran au même endroit, à un raccourci de distance.</p>
+    <div class="choix" role="group" aria-label="Choisir ton système"><a href="./" aria-current="page">Windows</a><a href="dotfile.html">Linux</a></div>
     <div class="actions">
       <p class="touche"><kbd>Ctrl</kbd><kbd>W</kbd><span>ouvre la galerie</span></p>
       <a class="bouton telecharger" href="https://github.com/ilshark3/jirynum-app/releases/latest">Télécharger</a>
     </div>
-    <p class="note">Pour Windows 10 et 11. Un avertissement au lancement ? <a href="#smartscreen">C'est expliqué ici</a>.</p>
+    <p class="note"><span class="version"></span>Pour Windows 10 et 11, avec <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET Desktop 10</a>.<br>Un avertissement au lancement ? <a href="#smartscreen">C'est expliqué ici</a>.</p>
   </section>
 
   <section class="apercus" aria-label="Aperçus de l'application">
@@ -124,7 +124,8 @@
     <h2>Installation</h2>
     <ol class="etapes">
       <li>Télécharge le fichier <code>.exe</code> de la dernière version.</li>
-      <li>Lance-le : un assistant l'installe et propose le démarrage avec Windows.</li>
+      <li>Installe le <a href="https://dotnet.microsoft.com/download/dotnet/10.0">runtime .NET Desktop 10</a> si tu ne l'as pas déjà.</li>
+      <li>Lance le fichier : un assistant l'installe et propose le démarrage avec Windows.</li>
       <li>Appuie sur <kbd>Ctrl</kbd><kbd>W</kbd> pour ouvrir la galerie.</li>
     </ol>
     <p class="encart" id="smartscreen"><strong>« Windows a protégé votre ordinateur » ?</strong> Ce message peut apparaître au premier lancement, car le programme n'est pas signé. Clique sur <em>Informations complémentaires</em>, puis sur <em>Exécuter quand même</em>. Le <a href="https://github.com/ilshark3/jirynum-app">code source</a> est consultable.</p>
@@ -134,8 +135,8 @@
 
 <footer>
   <span>Jirynum</span>
-  <a href="https://github.com/ilshark3/jirynum-app">Code source</a>
-  <a href="https://github.com/ilshark3/jirynum-app/releases">Versions</a>
+  <a href="https://github.com/ilshark3/jirynum-app">Code de l'appli</a>
+  <a href="https://github.com/ilshark3/jirynum-dotfile">Code du dotfile</a>
   <a href="https://github.com/ilshark3/jirynum-app/issues">Signaler un problème</a>
 </footer>
 <script src="script.js"></script>

@@ -94,6 +94,37 @@ td{padding:12px 0}
 footer{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;padding:32px 24px;background:var(--panneau);color:var(--texte2)}
 footer a{color:var(--texte)}
 
+.choix{display:inline-flex;gap:4px;padding:5px;margin-bottom:24px;border-radius:12px;background:var(--fond);box-shadow:0 0 0 1px color-mix(in srgb,var(--texte) 16%,transparent)}
+.choix a{padding:8px 22px;border-radius:8px;color:var(--texte2);text-decoration:none}
+.choix a:hover{color:var(--texte)}
+.choix [aria-current],.choix [aria-current]:hover{background:var(--champ);color:var(--texte);font-weight:650}
+nav [aria-current]{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:8px}
+
+/* Page dotfile */
+.accent{color:var(--accent)}
+.barre{fill:var(--fond)}.point{fill:var(--accent)}
+.tuiles rect{fill:var(--texte);opacity:.9}
+.tuiles .t1{fill:var(--accent);animation:tuile 6s ease-in-out infinite alternate}
+.tuiles .t2{opacity:.55}.tuiles .t3{opacity:.3}
+.pied{fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round}
+@keyframes tuile{to{opacity:.6}}
+.cinq{grid-template-columns:repeat(5,1fr)}
+.cinq li{gap:4px;padding:26px 8px;font-size:19px}
+code{font-family:"Cascadia Mono",Consolas,ui-monospace,monospace;font-size:.88em}
+.cinq code{font-size:12px;font-weight:400;color:var(--texte2)}
+.commande{max-width:720px;margin:0 auto;padding:16px 20px;border-radius:10px;background:var(--panneau);overflow-x:auto}
+.encart p+p{margin-top:10px}
+
+/* Page Nouveautés */
+.versions{max-width:760px}
+.versions h1{text-align:center;font-size:clamp(40px,7vw,56px);margin-bottom:32px}
+.versions article{padding:28px 0;border-top:1px solid color-mix(in srgb,var(--texte) 16%,transparent)}
+.versions h2{text-align:left;font-size:26px;margin:0}
+.versions time{display:block;color:var(--texte2);margin-bottom:14px}
+.versions h3{font-size:18px;margin:18px 0 6px}
+.versions article p,.versions ul{margin-bottom:12px;overflow-wrap:anywhere}
+.versions ul{padding-left:22px}
+
 @media(max-width:800px){
   header{flex-wrap:wrap;gap:8px 16px;padding:14px 20px;justify-content:space-between}
   nav{order:3;width:100%;margin:0;justify-content:space-between;gap:8px;font-size:15px}
@@ -104,7 +135,8 @@ footer a{color:var(--texte)}
   #suiv{left:auto;right:8px}
   .onglets button{padding:10px 12px}
   .grille{grid-template-columns:1fr 1fr;gap:12px}
+  .cinq li:last-child{grid-column:1/-1}
   .fonctions{grid-template-columns:1fr;gap:24px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
-@media(max-width:360px){nav{font-size:14px;gap:4px}.fonctions,dd{overflow-wrap:anywhere}tbody th{padding-right:8px}kbd{padding:6px 7px;margin-right:2px}}
+@media(max-width:360px){.cinq code{font-size:10.5px}.cinq li,.grille li{min-width:0}.touche{flex-wrap:wrap}nav{font-size:14px;gap:4px}.fonctions,dd{overflow-wrap:anywhere}tbody th{padding-right:8px}kbd{padding:6px 7px;margin-right:2px}}

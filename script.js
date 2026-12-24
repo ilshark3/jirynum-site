@@ -27,42 +27,51 @@ function appliquer(nom) {
   themes[nom].forEach((c, i) => style.setProperty(noms[i], c));
   style.setProperty("--sur-accent", clairs.includes(nom) ? "#FFFFFF" : "#141416");
   document.querySelector("meta[name=theme-color]").content = themes[nom][0];
-  for (const b of palette.children) b.setAttribute("aria-pressed", b.textContent === nom);
+  if (palette) for (const b of palette.children) b.setAttribute("aria-pressed", b.textContent === nom);
 }
 
-for (const [nom, c] of Object.entries(themes)) {
+if (palette) for (const [nom, c] of Object.entries(themes)) {
   const b = document.createElement("button");
   const trait = document.createElement("span");
   trait.style.background = c[5];
   b.style.background = c[0];
   b.style.color = c[3];
   b.append(trait, nom);
-  b.onclick = () => appliquer(nom);
+  b.onclick = () => { appliquer(nom); try { localStorage.theme = nom; } catch {} };
   palette.append(b);
 }
-appliquer("Cerise");
+
+// Le thème choisi par le visiteur est gardé d'une page à l'autre, sinon chaque page a le sien
+let garde;
+try { garde = localStorage.theme; } catch {}
+appliquer(Object.hasOwn(themes, garde ?? "") ? garde : document.documentElement.dataset.theme || "Cerise");
 
 // Aperçus : chaque onglet montre une capture et applique son thème
-const onglets = [...document.getElementById("onglets").children];
 const vue = document.getElementById("vue");
-let actuel = 0;
-function montrer(i) {
-  actuel = (i + onglets.length) % onglets.length;
-  const o = onglets[actuel];
-  onglets.forEach(b => b.setAttribute("aria-pressed", b === o));
-  vue.src = `img/${o.dataset.img}.webp`;
-  vue.alt = o.dataset.alt;
-  appliquer(o.dataset.theme);
+if (vue) {
+  const onglets = [...document.getElementById("onglets").children];
+  let actuel = 0;
+  const montrer = i => {
+    actuel = (i + onglets.length) % onglets.length;
+    const o = onglets[actuel];
+    onglets.forEach(b => b.setAttribute("aria-pressed", b === o));
+    vue.src = `img/${o.dataset.img}.webp`;
+    vue.alt = o.dataset.alt;
+    appliquer(o.dataset.theme);
+  };
+  onglets.forEach((o, i) => o.onclick = () => montrer(i));
+  document.getElementById("prec").onclick = () => montrer(actuel - 1);
+  document.getElementById("suiv").onclick = () => montrer(actuel + 1);
 }
-onglets.forEach((o, i) => o.onclick = () => montrer(i));
-document.getElementById("prec").onclick = () => montrer(actuel - 1);
-document.getElementById("suiv").onclick = () => montrer(actuel + 1);
+
+const api = "https://api.github.com/repos/ilshark3/jirynum-app/releases";
+const lire = url => fetch(url).then(r => r.ok ? r.json() : Promise.reject(r.status));
 
 // Boutons « Télécharger » : lien direct vers l'exe de la dernière version, avec la même règle de nom que l'app (Setup.cs).
 // Si GitHub ne répond pas, ils gardent le lien vers la page des versions.
-fetch("https://api.github.com/repos/ilshark3/jirynum-app/releases/latest")
-  .then(r => r.ok ? r.json() : Promise.reject(r.status))
+if (document.querySelector(".telecharger")) lire(api + "/latest")
   .then(v => {
+    document.querySelector(".version").textContent = `Version ${v.tag_name.replace(/^v/i, "")}. `;
     const voulus = ["jirynum.exe", `jirynum-${v.tag_name.replace(/^v/i, "")}.exe`.toLowerCase()];
     const exe = v.assets.find(a => voulus.includes(a.name.toLowerCase()));
     if (!exe) return;
@@ -72,3 +81,52 @@ fetch("https://api.github.com/repos/ilshark3/jirynum-app/releases/latest")
     }
   })
   .catch(() => {});
+
+// Page Nouveautés : notes de version GitHub, affichées en texte simple (titres, listes, paragraphes)
+function element(nom, texte, classe) {
+  const e = document.createElement(nom);
+  if (texte) e.textContent = texte;
+  if (classe) e.className = classe;
+  return e;
+}
+function notes(md) {
+  const bloc = document.createDocumentFragment();
+  let liste = null;
+  for (const brut of (md || "").replace(/<!--[\s\S]*?-->/g, "").split(/\r?\n/)) {
+    const t = brut.replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\*\*|`/g, "").trim();
+    const puce = t.match(/^(?:[-*+]|\d+\.)\s+(.*)/);
+    if (puce) {
+      if (!liste) bloc.append(liste = element("ul"));
+      liste.append(element("li", puce[1]));
+      continue;
+    }
+    liste = null;
+    if (!t || /^-{3,}$/.test(t)) continue;
+    const titre = t.match(/^#+\s+(.*)/);
+    bloc.append(titre ? element("h3", titre[1]) : element("p", t));
+  }
+  return bloc;
+}
+const versions = document.getElementById("versions");
+if (versions) lire(api + "?per_page=30")
+  .then(liste => {
+    const publiees = liste.filter(v => !v.draft);
+    if (!publiees.length) throw 0;
+    versions.replaceChildren(...publiees.map(v => {
+      const a = element("article");
+      const date = element("time", new Date(v.published_at).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }));
+      date.dateTime = v.published_at;
+      const lien = element("a", "Voir sur GitHub");
+      lien.href = v.html_url;
+      const corps = notes(v.body);
+      a.append(element("h2", `Version ${v.tag_name.replace(/^v/i, "")}`), date, corps.childNodes.length ? corps : element("p", "Pas de notes pour cette version."), lien);
+      return a;
+    }));
+  })
+  .catch(() => {
+    const p = element("p", "Impossible de charger les versions pour le moment. ", "note");
+    const lien = element("a", "Les voir sur GitHub");
+    lien.href = "https://github.com/ilshark3/jirynum-app/releases";
+    p.append(lien);
+    versions.replaceChildren(p);
+  });
