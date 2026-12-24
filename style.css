@@ -146,8 +146,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;padding:3
 footer a{color:var(--texte)}
 
 /* Sélecteur Windows / Linux */
-.systeme{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--panneau);box-shadow:0 0 0 1px color-mix(in srgb,var(--texte) 14%,transparent);transition:background-color .4s}
-.systeme a{position:relative;z-index:0;padding:7px 16px;border-radius:9px;color:var(--texte2);font-weight:650;white-space:nowrap}
+.systeme{display:flex;width:fit-content;margin:0 auto 24px;gap:4px;padding:5px;border-radius:12px;background:var(--fond);box-shadow:0 0 0 1px color-mix(in srgb,var(--texte) 14%,transparent);transition:background-color .4s}
+.systeme a{position:relative;z-index:0;padding:8px 20px;text-decoration:none;border-radius:9px;color:var(--texte2);font-weight:650;white-space:nowrap}
 .systeme a:hover{color:var(--texte)}
 .systeme span{display:flex;align-items:center;gap:8px}
 .systeme svg{width:17px;height:17px;fill:currentColor}
@@ -158,6 +158,7 @@ footer a{color:var(--texte)}
 /* Passage d'une page à l'autre : la pastille glisse, l'emblème et le titre se fondent */
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 header{view-transition-name:entete}
+.systeme{view-transition-name:systeme}
 .systeme a:first-child span{view-transition-name:windows}
 .systeme a:last-child span{view-transition-name:linux}
 .embleme{view-transition-name:embleme}
@@ -211,8 +212,7 @@ code{font-family:"Cascadia Mono",Consolas,ui-monospace,monospace;font-size:.88em
 
 @media(max-width:1000px){.cartes,.trois{grid-template-columns:1fr 1fr}.palette{grid-template-columns:repeat(3,1fr)}.dispositions{grid-template-columns:repeat(4,1fr)}.etapes{grid-template-columns:1fr 1fr;gap:32px 20px}.etapes li:nth-child(2)::after{display:none}}
 @media(max-width:800px){
-  header{flex-wrap:wrap;gap:8px 16px;padding:14px 20px;justify-content:space-between}
-  nav{order:3;width:100%;margin:0;justify-content:space-between;gap:8px;font-size:15px}
+  header{gap:20px;padding:14px 20px;justify-content:space-between}
   section{padding:48px 20px}
   h2{font-size:27px}
   .cadre{position:relative}
@@ -221,7 +221,7 @@ code{font-family:"Cascadia Mono",Consolas,ui-monospace,monospace;font-size:.88em
   .onglets button{padding:10px 12px}
   .grille{grid-template-columns:1fr 1fr;gap:12px}
   .grille li{padding:22px 12px}.grille span{font-size:14px}
-  html{scroll-padding-top:120px}
+  
   .cinq li:last-child{grid-column:1/-1}
   .fonctions{grid-template-columns:1fr;gap:24px}
 }
@@ -237,5 +237,5 @@ code{font-family:"Cascadia Mono",Consolas,ui-monospace,monospace;font-size:.88em
   .onglets{gap:0}.onglets button{padding:10px 9px;font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
-@media(max-width:380px){.systeme a{padding:6px 10px}.systeme span{gap:6px}.systeme svg{width:15px;height:15px}}
+@media(max-width:420px){header{gap:12px;padding-inline:16px}.marque{gap:8px;font-size:17px}.marque img{width:26px;height:26px}nav{font-size:15px}.discret{padding:7px 12px;font-size:15px}}
 @media(max-width:360px){.cinq code{font-size:10.5px}.cinq li,.grille li{min-width:0}.touche{flex-wrap:wrap}nav{font-size:14px;gap:4px}.fonctions,dd{overflow-wrap:anywhere}tbody th{padding-right:8px}kbd{padding:6px 7px;margin-right:2px}}
