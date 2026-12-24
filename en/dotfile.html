@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="Forêt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jirynum for Linux – Wayland shell</title>
+<meta name="description" content="The Jirynum dotfile: a Wayland shell built with Quickshell, with the app's wallpaper gallery.">
+<meta name="theme-color" content="#170F12">
+<link rel="alternate" hreflang="fr" href="https://jirynum.freeboxos.fr/dotfile.html">
+<link rel="alternate" hreflang="en" href="https://jirynum.freeboxos.fr/en/dotfile.html">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Skip to content</a>
+
+<header>
+  <a class="marque" href="./"><img src="../img/icone.svg" width="30" height="30" alt="">Jirynum</a>
+  <nav aria-label="Main navigation">
+    <a href="./">Windows app</a>
+    <a href="dotfile.html" aria-current="page">Linux dotfile</a>
+    <a href="changelog.html">Changelog</a>
+  </nav>
+  <a class="langue" href="../dotfile.html" lang="fr" hreflang="fr">Français</a>
+  <a class="bouton discret" href="https://github.com/ilshark3/jirynum-dotfile">GitHub</a>
+</header>
+
+<main id="contenu">
+  <section class="accueil">
+    <svg class="embleme" viewBox="0 0 360 260" aria-hidden="true">
+      <g class="carte"><rect x="50" y="30" width="260" height="180" rx="20"/></g>
+      <rect class="barre" x="68" y="47" width="224" height="16" rx="8"/>
+      <circle class="point" cx="78" cy="55" r="3.5"/><circle class="point" cx="90" cy="55" r="3.5"/><circle class="point" cx="102" cy="55" r="3.5"/>
+      <g class="tuiles"><rect class="t1" x="68" y="73" width="122" height="120" rx="9"/><rect class="t2" x="200" y="73" width="92" height="55" rx="9"/><rect class="t3" x="200" y="138" width="92" height="55" rx="9"/></g>
+      <path class="pied" d="M180 212v24M138 238h84"/>
+    </svg>
+    <h1>Jirynum <span class="accent">for Linux</span></h1>
+    <p class="accroche">A complete Wayland shell, with the app's gallery built in.</p>
+    <div class="choix" role="group" aria-label="Choose your system"><a href="./">Windows</a><a href="dotfile.html" aria-current="page">Linux</a></div>
+    <div class="actions">
+      <p class="touche"><kbd>Super</kbd><kbd>Shift</kbd><kbd>W</kbd><span>opens the gallery</span></p>
+      <a class="bouton" href="https://github.com/ilshark3/jirynum-dotfile">View the code</a>
+    </div>
+    <p class="note">Fork of <a href="https://github.com/ilyamiro/serpantinum">Serpantinum</a>, created by ilyamiro. Licensed under AGPL-3.0.</p>
+  </section>
+
+  <section>
+    <h2>Supported compositors</h2>
+    <ul class="grille cinq">
+      <li>Hyprland<code>compositors/hyprland</code></li>
+      <li>Niri<code>compositors/niri</code></li>
+      <li>Sway<code>compositors/sway</code></li>
+      <li>Mango<code>compositors/mango</code></li>
+      <li>Umbriel<code>compositors/umbriel</code></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>The Jirynum gallery, on Linux</h2>
+    <dl class="fonctions">
+      <div><dt>Seven layouts</dt><dd>Arc, Strips, Cards, Film strip, Showcase, Cascade and Tilted.</dd></div>
+      <div><dt>Endless Wallhaven</dt><dd>Results load as you scroll.</dd></div>
+      <div><dt>Favorites and collections</dt><dd>Just like in the Windows app.</dd></div>
+      <div><dt>Automatic rotation</dt><dd>Wallpapers change on their own.</dd></div>
+      <div><dt>Day and night</dt><dd>Different wallpapers depending on the time.</dd></div>
+      <div><dt>Without opening the gallery</dt><dd>Next or previous wallpaper with a shortcut.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>And the whole desktop around it</h2>
+    <dl class="fonctions">
+      <div><dt>Bar, dock and launcher</dt><dd>With panels for network, volume, calendar and notifications.</dd></div>
+      <div><dt>Sound</dt><dd>10-band equalizer, compressor and limiter, with PipeWire as the only dependency.</dd></div>
+      <div><dt>Easy on the eyes</dt><dd>Color temperature and brightness, on a day and night schedule.</dd></div>
+      <div><dt>Screenshots and clipboard</dt><dd>Area or full-screen capture with editing, and clipboard history.</dd></div>
+      <div><dt>Lock screen</dt><dd>A lock screen that matches the rest.</dd></div>
+      <div><dt>Widgets and games</dt><dd>To place on your desktop, or to take a break.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Shortcuts</h2>
+    <table>
+      <thead class="sr"><tr><th>Key</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><kbd>Super</kbd><kbd>Shift</kbd><kbd>W</kbd></th><td>Open the Jirynum gallery</td></tr>
+        <tr><th scope="row"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>N</kbd></th><td>Next wallpaper</td></tr>
+        <tr><th scope="row"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>B</kbd></th><td>Previous wallpaper</td></tr>
+        <tr><th scope="row"><kbd>Super</kbd><kbd>D</kbd></th><td>App launcher</td></tr>
+        <tr><th scope="row"><kbd>Super</kbd><kbd>H</kbd></th><td>Settings</td></tr>
+        <tr><th scope="row"><kbd>Super</kbd><kbd>M</kbd></th><td>Music</td></tr>
+        <tr><th scope="row"><kbd>Super</kbd><kbd>C</kbd></th><td>Clipboard</td></tr>
+        <tr><th scope="row"><kbd>Super</kbd><kbd>Shift</kbd><kbd>S</kbd></th><td>Screenshot</td></tr>
+        <tr><th scope="row"><kbd>Super</kbd><kbd>L</kbd></th><td>Lock</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Shortcuts from the Hyprland configuration.</p>
+  </section>
+
+  <section id="installation">
+    <h2>Get the dotfile</h2>
+    <p class="intro">There's no installer yet. Clone the repository, then copy the folders you want into <code>~/.config</code>. Back up your current configuration first.</p>
+    <pre class="commande"><code>git clone --depth 1 https://github.com/ilshark3/jirynum-dotfile</code></pre>
+    <div class="encart">
+      <p><strong>Where it comes from.</strong> This shell is a fork of <a href="https://github.com/ilyamiro/serpantinum">Serpantinum</a> 2.7.4 and its helper programs, by ilyamiro. Jirynum adds its gallery, changes the names, and removes automatic updates and the daily usage ping.</p>
+      <p>It all remains under the <a href="https://github.com/ilshark3/jirynum-dotfile/blob/HEAD/jirynum/LICENSE.md">GNU AGPL-3.0</a> license.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Jirynum</span>
+  <a href="https://github.com/ilshark3/jirynum-app">App source</a>
+  <a href="https://github.com/ilshark3/jirynum-dotfile">Dotfile source</a>
+  <a href="https://github.com/ilshark3/jirynum-app/issues">Report an issue</a>
+</footer>
+<script src="../script.js"></script>
+</body>
+</html>

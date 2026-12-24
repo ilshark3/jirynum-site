@@ -18,6 +18,8 @@ const themes = {
   "Rose poudré": ["#F7EEF0", "#FDF8F9", "#EDDDE1", "#231719", "#65505A", "#A33A5C"],
   "Lavande": ["#F1EFF7", "#FAF9FD", "#E3E0EE", "#1B1826", "#575270", "#5B45B0"],
 };
+const anglais = document.documentElement.lang === "en";
+const themesEn = { "Encre": "Ink", "Forêt": "Forest", "Océan": "Ocean", "Prune": "Plum", "Braise": "Ember", "Minuit": "Midnight", "Café": "Coffee", "Ardoise": "Slate", "Cerise": "Cherry", "Papier": "Paper", "Lin": "Linen", "Sable": "Sand", "Menthe": "Mint", "Ciel": "Sky", "Rose poudré": "Powder pink", "Lavande": "Lavender" };
 const clairs = ["Papier", "Lin", "Sable", "Menthe", "Ciel", "Rose poudré", "Lavande"];
 const noms = ["--fond", "--panneau", "--champ", "--texte", "--texte2", "--accent"];
 const palette = document.getElementById("palette");
@@ -27,7 +29,7 @@ function appliquer(nom) {
   themes[nom].forEach((c, i) => style.setProperty(noms[i], c));
   style.setProperty("--sur-accent", clairs.includes(nom) ? "#FFFFFF" : "#141416");
   document.querySelector("meta[name=theme-color]").content = themes[nom][0];
-  if (palette) for (const b of palette.children) b.setAttribute("aria-pressed", b.textContent === nom);
+  if (palette) for (const b of palette.children) b.setAttribute("aria-pressed", b.dataset.nom === nom);
 }
 
 if (palette) for (const [nom, c] of Object.entries(themes)) {
@@ -36,7 +38,8 @@ if (palette) for (const [nom, c] of Object.entries(themes)) {
   trait.style.background = c[5];
   b.style.background = c[0];
   b.style.color = c[3];
-  b.append(trait, nom);
+  b.dataset.nom = nom;
+  b.append(trait, anglais && themesEn[nom] || nom);
   b.onclick = () => { appliquer(nom); try { localStorage.theme = nom; } catch {} };
   palette.append(b);
 }
@@ -55,7 +58,7 @@ if (vue) {
     actuel = (i + onglets.length) % onglets.length;
     const o = onglets[actuel];
     onglets.forEach(b => b.setAttribute("aria-pressed", b === o));
-    vue.src = `img/${o.dataset.img}.webp`;
+    vue.src = vue.src.replace(/[^/]+$/, `${o.dataset.img}.webp`);
     vue.alt = o.dataset.alt;
     appliquer(o.dataset.theme);
   };
@@ -114,18 +117,18 @@ if (versions) lire(api + "?per_page=30")
     if (!publiees.length) throw 0;
     versions.replaceChildren(...publiees.map(v => {
       const a = element("article");
-      const date = element("time", new Date(v.published_at).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }));
+      const date = element("time", new Date(v.published_at).toLocaleDateString(anglais ? "en-US" : "fr-FR", { day: "numeric", month: "long", year: "numeric" }));
       date.dateTime = v.published_at;
-      const lien = element("a", "Voir sur GitHub");
+      const lien = element("a", anglais ? "View on GitHub" : "Voir sur GitHub");
       lien.href = v.html_url;
       const corps = notes(v.body);
-      a.append(element("h2", `Version ${v.tag_name.replace(/^v/i, "")}`), date, corps.childNodes.length ? corps : element("p", "Pas de notes pour cette version."), lien);
+      a.append(element("h2", `Version ${v.tag_name.replace(/^v/i, "")}`), date, corps.childNodes.length ? corps : element("p", anglais ? "No notes for this version." : "Pas de notes pour cette version."), lien);
       return a;
     }));
   })
   .catch(() => {
-    const p = element("p", "Impossible de charger les versions pour le moment. ", "note");
-    const lien = element("a", "Les voir sur GitHub");
+    const p = element("p", anglais ? "Can't load the versions right now. " : "Impossible de charger les versions pour le moment. ", "note");
+    const lien = element("a", anglais ? "See them on GitHub" : "Les voir sur GitHub");
     lien.href = "https://github.com/ilshark3/jirynum-app/releases";
     p.append(lien);
     versions.replaceChildren(p);

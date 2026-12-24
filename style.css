@@ -18,6 +18,9 @@ nav{display:flex;gap:28px;margin-right:auto}
 nav a{color:var(--texte);text-decoration:none;padding:6px 0}
 nav a:hover{color:var(--accent)}
 
+.langue{color:var(--texte2);text-decoration:none}
+.langue:hover{color:var(--accent)}
+
 .bouton{display:inline-block;padding:14px 28px;border-radius:10px;background:var(--accent);color:var(--sur-accent);font-weight:650;text-decoration:none;transition:transform .15s,background-color .4s}
 .bouton:hover{transform:translateY(-2px)}
 .discret{padding:8px 18px;background:var(--champ);color:var(--texte)}
@@ -127,6 +130,7 @@ code{font-family:"Cascadia Mono",Consolas,ui-monospace,monospace;font-size:.88em
 
 @media(max-width:800px){
   header{flex-wrap:wrap;gap:8px 16px;padding:14px 20px;justify-content:space-between}
+  .langue{margin-left:auto}
   nav{order:3;width:100%;margin:0;justify-content:space-between;gap:8px;font-size:15px}
   section{padding:48px 20px}
   h2{font-size:27px}

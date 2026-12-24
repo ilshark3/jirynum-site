@@ -7,3 +7,4 @@ HTML, CSS et JavaScript simples, sans étape de compilation : ouvre `index.html`
 - `index.html` : l'appli Windows
 - `dotfile.html` : le shell Linux ([jirynum-dotfile](https://github.com/ilshark3/jirynum-dotfile))
 - `nouveautes.html` : les versions, lues sur GitHub
+- `en/` : les mêmes pages en anglais (à modifier en même temps que les françaises)
