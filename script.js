@@ -232,7 +232,7 @@ try {
   else if (demande !== null) localStorage.modifier ??= "pret";
   if (localStorage.modifier) {
     const s = document.createElement("script");
-    s.src = document.querySelector('script[src$="script.js"]').src.replace("script.js", "modifier.js");
+    s.src = document.querySelector('script[src*="script.js"]').src.replace("script.js", "modifier.js");
     document.body.append(s);
   }
 } catch {}

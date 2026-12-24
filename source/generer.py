@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Crée les pages françaises (racine) et anglaises (en/) depuis les modèles de ce dossier.
 Dans un modèle, [[texte français||texte anglais]] garde la langue de la page. Usage : python3 source/generer.py"""
+import hashlib
 import re
 from pathlib import Path
 
@@ -60,7 +61,9 @@ def clavier(titre, aide, lignes):
 """
 
 
-base = (ICI / "base.html").read_text()
+# Change dès qu'un script ou le style change : les navigateurs rechargent alors les fichiers au lieu de garder les anciens
+version = hashlib.sha256(b"".join((SITE / f).read_bytes() for f in ("langue.js", "style.css", "script.js", "modifier.js"))).hexdigest()[:8]
+base = (ICI / "base.html").read_text().replace("{VERSION}", version)
 (SITE / "en").mkdir(exist_ok=True)
 for nom, p in PAGES.items():
     corps = (ICI / f"{nom}.html").read_text().replace("{CLAVIER}", clavier(*p["clavier"]) if "clavier" in p else "")
