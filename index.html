@@ -71,6 +71,20 @@
     </div>
   </section>
 
+  <section id="demo" class="demo" hidden>
+    <h2>Essaie la galerie</h2>
+    <p class="intro">Choisis un fond et applique-le : la page prend ses couleurs, comme Windows avec Jirynum.</p>
+    <div class="onglets" id="styles" role="group" aria-label="Style de la galerie"><button aria-pressed="true">Arc</button><button aria-pressed="false">Bandes</button><button aria-pressed="false">Cartes</button></div>
+    <div class="scene" id="scene" tabindex="0" role="group" aria-label="Galerie de démonstration. Flèches gauche et droite pour parcourir, Entrée pour appliquer."><p class="legende" id="legende" aria-live="polite"></p></div>
+    <div class="commandes">
+      <button class="fleche" id="demo-prec" aria-label="Fond précédent"><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button>
+      <button class="bouton" id="demo-appliquer">Appliquer</button>
+      <button class="bouton discret" id="demo-hasard">Au hasard</button>
+      <button class="fleche" id="demo-suiv" aria-label="Fond suivant"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>
+    </div>
+    <p class="note clavier">Au clavier, clique sur la galerie puis utilise <kbd>←</kbd><kbd>→</kbd> et <kbd>Entrée</kbd>.</p>
+  </section>
+
   <section id="sources">
     <h2>Toutes tes sources réunies</h2>
     <ul class="grille">
@@ -140,5 +154,6 @@
   <a href="https://github.com/ilshark3/jirynum-app/issues">Signaler un problème</a>
 </footer>
 <script src="script.js"></script>
+<script src="demo.js"></script>
 </body>
 </html>

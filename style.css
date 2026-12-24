@@ -100,6 +100,23 @@ footer a{color:var(--texte)}
 .choix [aria-current],.choix [aria-current]:hover{background:var(--champ);color:var(--texte);font-weight:650}
 nav [aria-current]{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:8px}
 
+/* Mini-démo de la galerie */
+.demo{max-width:1300px}
+.demo .onglets{margin:0 0 20px}
+.scene{position:relative;height:clamp(280px,42vw,540px);overflow:hidden;border-radius:16px;background:var(--panneau);touch-action:pan-y;user-select:none;cursor:pointer}
+.scene .arriere{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);object-fit:cover;filter:blur(9px);transition:filter .4s,opacity .5s}
+.scene .part{opacity:0}
+.fond{position:absolute;left:0;top:0;overflow:hidden;box-shadow:0 8px 26px rgb(0 0 0/.35);transition:transform .32s cubic-bezier(.2,.8,.2,1),width .32s cubic-bezier(.2,.8,.2,1),height .32s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.fond img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.fond.choisi{outline:3px solid var(--accent)}
+.legende{position:absolute;z-index:200;left:50%;bottom:14px;transform:translateX(-50%);padding:7px 18px;border-radius:12px;background:var(--panneau);white-space:nowrap;font-size:15px;transition:opacity .3s}
+.montre .arriere{filter:none}
+.montre .fond,.montre .legende{opacity:0}
+.commandes{display:flex;justify-content:center;align-items:center;gap:12px;margin:20px 0 16px}
+.commandes .fleche{position:static}
+.commandes .bouton{padding:12px 22px}
+@media(hover:none){.clavier{display:none}}
+
 /* Page dotfile */
 .accent{color:var(--accent)}
 .barre{fill:var(--fond)}.point{fill:var(--accent)}
@@ -131,12 +148,13 @@ code{font-family:"Cascadia Mono",Consolas,ui-monospace,monospace;font-size:.88em
   section{padding:48px 20px}
   h2{font-size:27px}
   .cadre{position:relative}
-  .fleche{position:absolute;left:8px;width:40px;height:40px;padding:8px}
-  #suiv{left:auto;right:8px}
+  .cadre .fleche{position:absolute;left:8px;width:40px;height:40px;padding:8px}
+  .cadre #suiv{left:auto;right:8px}
   .onglets button{padding:10px 12px}
   .grille{grid-template-columns:1fr 1fr;gap:12px}
   .cinq li:last-child{grid-column:1/-1}
   .fonctions{grid-template-columns:1fr;gap:24px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
+@media(max-width:480px){.commandes{gap:8px}.commandes .bouton{padding:12px 14px}.commandes .fleche{width:44px;height:44px;padding:10px}}
 @media(max-width:360px){.cinq code{font-size:10.5px}.cinq li,.grille li{min-width:0}.touche{flex-wrap:wrap}nav{font-size:14px;gap:4px}.fonctions,dd{overflow-wrap:anywhere}tbody th{padding-right:8px}kbd{padding:6px 7px;margin-right:2px}}
