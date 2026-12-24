@@ -224,3 +224,15 @@ function ouvrir() {
 addEventListener("hashchange", ouvrir);
 for (const a of document.querySelectorAll('a[href="#smartscreen"]')) a.addEventListener("click", () => { document.getElementById("smartscreen").open = true; });
 ouvrir();
+
+// « ?modifier » affiche le bouton de modification des textes dans ce navigateur, « ?modifier=non » l'enlève
+try {
+  const demande = new URLSearchParams(location.search).get("modifier");
+  if (demande === "non") delete localStorage.modifier;
+  else if (demande !== null) localStorage.modifier ??= "pret";
+  if (localStorage.modifier) {
+    const s = document.createElement("script");
+    s.src = document.querySelector('script[src$="script.js"]').src.replace("script.js", "modifier.js");
+    document.body.append(s);
+  }
+} catch {}
