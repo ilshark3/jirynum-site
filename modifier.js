@@ -73,6 +73,8 @@
       if (t?.avant === c.apres) { delete faits[i]; continue; }
       if (t?.avant !== c.avant) {
         const memes = liste.filter(x => x.avant === c.avant);
+        // Le texte d'origine n'existe plus : le changement a été publié, parfois avec une faute corrigée
+        if (!memes.length) { delete faits[i]; continue; }
         if (memes.length !== 1 || faits[memes[0].i]) continue;
         t = memes[0];
         delete faits[i];
