@@ -133,3 +133,7 @@ if (versions) lire(api + "?per_page=30")
     p.append(lien);
     versions.replaceChildren(p);
   });
+
+// Le lien de langue retient le choix du visiteur (voir langue.js)
+const lienLangue = document.querySelector(".langue");
+lienLangue.addEventListener("click", () => { try { localStorage.langue = lienLangue.hreflang; } catch {} });
