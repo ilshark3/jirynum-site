@@ -5,8 +5,11 @@
 <script src="langue.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jirynum pour Linux – Shell Wayland</title>
-<meta name="description" content="Le dotfile Jirynum : un shell Wayland fait avec Quickshell, avec la galerie de fonds d'écran de l'appli.">
+<meta name="description" content="Un shell Wayland fait avec Quickshell, avec la galerie de fonds d'écran de Jirynum.">
 <meta name="theme-color" content="#170F12">
+<meta property="og:title" content="Jirynum pour Linux – Shell Wayland">
+<meta property="og:description" content="Un shell Wayland fait avec Quickshell, avec la galerie de fonds d'écran de Jirynum.">
+<meta property="og:image" content="https://jirynum.freeboxos.fr/img/partage.jpg">
 <link rel="alternate" hreflang="fr" href="https://jirynum.freeboxos.fr/dotfile.html">
 <link rel="alternate" hreflang="en" href="https://jirynum.freeboxos.fr/en/dotfile.html">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
@@ -14,7 +17,6 @@
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
-
 <header>
   <a class="marque" href="./"><img src="img/icone.svg" width="30" height="30" alt="">Jirynum</a>
   <nav aria-label="Navigation principale">
@@ -26,14 +28,22 @@
 </header>
 
 <main id="contenu">
+<svg hidden>
+  <symbol id="d-barre" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8.5h18M8 16.5h8"/></symbol>
+  <symbol id="d-son" viewBox="0 0 24 24"><path d="M6 4v7m0 4v5M12 4v3m0 4v9M18 4v9m0 4v3"/><circle cx="6" cy="13" r="2"/><circle cx="12" cy="9" r="2"/><circle cx="18" cy="15" r="2"/></symbol>
+  <symbol id="d-yeux" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="d-capture" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 9h6v6H9z"/></symbol>
+  <symbol id="d-verrou" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/></symbol>
+  <symbol id="d-jeu" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M8 10.5v4M6 12.5h4M15 11.5h.01M17.5 13.5h.01"/></symbol>
+</svg>
   <section class="accueil">
-    <svg class="embleme" viewBox="0 0 360 260" aria-hidden="true">
+    <button class="secouer" aria-label="Changer les couleurs au hasard" title="Clique pour changer les couleurs"><svg class="embleme" viewBox="0 0 360 260" aria-hidden="true">
       <g class="carte"><rect x="50" y="30" width="260" height="180" rx="20"/></g>
       <rect class="barre" x="68" y="47" width="224" height="16" rx="8"/>
       <circle class="point" cx="78" cy="55" r="3.5"/><circle class="point" cx="90" cy="55" r="3.5"/><circle class="point" cx="102" cy="55" r="3.5"/>
       <g class="tuiles"><rect class="t1" x="68" y="73" width="122" height="120" rx="9"/><rect class="t2" x="200" y="73" width="92" height="55" rx="9"/><rect class="t3" x="200" y="138" width="92" height="55" rx="9"/></g>
       <path class="pied" d="M180 212v24M138 238h84"/>
-    </svg>
+    </svg></button>
     <h1>Jirynum <span class="accent">pour Linux</span></h1>
     <p class="accroche">Un shell Wayland complet, avec la galerie de l'appli dedans.</p>
     <div class="choix" role="group" aria-label="Choisir ton système"><a href="./">Windows</a><a href="dotfile.html" aria-current="page">Linux</a></div>
@@ -47,68 +57,75 @@
   <section>
     <h2>Compositeurs pris en charge</h2>
     <ul class="grille cinq">
-      <li>Hyprland<code>compositors/hyprland</code></li>
-      <li>Niri<code>compositors/niri</code></li>
-      <li>Sway<code>compositors/sway</code></li>
-      <li>Mango<code>compositors/mango</code></li>
-      <li>Umbriel<code>compositors/umbriel</code></li>
+      <li><strong>Hyprland</strong><code>compositors/hyprland</code></li>
+      <li><strong>Niri</strong><code>compositors/niri</code></li>
+      <li><strong>Sway</strong><code>compositors/sway</code></li>
+      <li><strong>Mango</strong><code>compositors/mango</code></li>
+      <li><strong>Umbriel</strong><code>compositors/umbriel</code></li>
     </ul>
   </section>
 
   <section>
     <h2>La galerie Jirynum, version Linux</h2>
+    <p class="intro">Sept dispositions au choix.</p>
+    <ul class="dispositions">
+      <li><svg viewBox="0 0 120 60"><path d="M31 12h64l-6 36H25zM8 15h17l-5 30H3zM101 15h17l-5 30H96z"/></svg>Arc</li>
+      <li><svg viewBox="0 0 120 60"><path d="M32 12h56v36H32zM4 12h6v36H4zM13 12h6v36h-6zM22 12h6v36h-6zM92 12h6v36h-6zM101 12h6v36h-6zM110 12h6v36h-6z"/></svg>Bandes</li>
+      <li><svg viewBox="0 0 120 60"><path d="M30 14h60v34H30zM8 14h18v24H8zM94 14h18v24H94z"/></svg>Cartes</li>
+      <li><svg viewBox="0 0 120 60"><path d="M36 14h48v32H36zM4 21h28v18H4zM88 21h28v18H88z"/></svg>Pellicule</li>
+      <li><svg viewBox="0 0 120 60"><path d="M24 6h72v48H24zM4 25h16v10H4zM100 25h16v10h-16z"/></svg>Vitrine</li>
+      <li><svg viewBox="0 0 120 60"><path d="M34 6h52v32H34zM4 38h26v16H4zM90 38h26v16H90z"/></svg>Cascade</li>
+      <li><svg viewBox="0 0 120 60"><path d="M28 12h54l10 36H38zM2 12h22l10 36H12zM86 12h22l10 36H96z"/></svg>Inclinées</li>
+    </ul>
     <dl class="fonctions">
-      <div><dt>Sept dispositions</dt><dd>Arc, Bandes, Cartes, Pellicule, Vitrine, Cascade et Inclinées.</dd></div>
       <div><dt>Wallhaven sans fin</dt><dd>Les résultats se chargent au fur et à mesure que tu défiles.</dd></div>
       <div><dt>Favoris et collections</dt><dd>Comme dans l'appli Windows.</dd></div>
-      <div><dt>Rotation automatique</dt><dd>Les fonds changent tout seuls.</dd></div>
-      <div><dt>Jour et nuit</dt><dd>Des fonds différents selon l'heure.</dd></div>
-      <div><dt>Sans ouvrir la galerie</dt><dd>Fond suivant ou précédent d'un raccourci.</dd></div>
+      <div><dt>Rotation, jour et nuit</dt><dd>Les fonds changent tout seuls, et selon l'heure.</dd></div>
     </dl>
   </section>
 
   <section>
     <h2>Et tout le bureau autour</h2>
-    <dl class="fonctions">
-      <div><dt>Barre, dock et lanceur</dt><dd>Avec des panneaux pour le réseau, le volume, le calendrier et les notifications.</dd></div>
-      <div><dt>Son</dt><dd>Égaliseur 10 bandes, compresseur et limiteur, avec PipeWire comme seule dépendance.</dd></div>
-      <div><dt>Confort des yeux</dt><dd>Température de couleur et luminosité, selon un horaire de jour et de nuit.</dd></div>
-      <div><dt>Captures et presse-papiers</dt><dd>Capture de zone ou d'écran entier avec retouche, et historique des copies.</dd></div>
-      <div><dt>Verrouillage</dt><dd>Un écran de verrouillage assorti au reste.</dd></div>
-      <div><dt>Widgets et jeux</dt><dd>À poser sur le bureau, ou pour faire une pause.</dd></div>
-    </dl>
+    <ul class="grille trois">
+      <li><svg><use href="#d-barre"/></svg><strong>Barre, dock et lanceur</strong><span>Avec des panneaux pour le réseau, le volume, le calendrier et les notifications.</span></li>
+      <li><svg><use href="#d-son"/></svg><strong>Son</strong><span>Égaliseur 10 bandes, compresseur et limiteur, avec PipeWire comme seule dépendance.</span></li>
+      <li><svg><use href="#d-yeux"/></svg><strong>Confort des yeux</strong><span>Température de couleur et luminosité, selon un horaire de jour et de nuit.</span></li>
+      <li><svg><use href="#d-capture"/></svg><strong>Captures et presse-papiers</strong><span>Capture de zone ou d'écran entier avec retouche, et historique des copies.</span></li>
+      <li><svg><use href="#d-verrou"/></svg><strong>Verrouillage</strong><span>Un écran de verrouillage assorti au reste.</span></li>
+      <li><svg><use href="#d-jeu"/></svg><strong>Widgets et jeux</strong><span>À poser sur le bureau, ou pour faire une pause.</span></li>
+    </ul>
   </section>
 
-  <section>
+  <section id="raccourcis">
     <h2>Les raccourcis</h2>
+    <p class="intro">Ceux de la configuration Hyprland. Touche une ligne, ou appuie sur ton propre clavier.</p>
+    <div class="clavier" id="clavier" aria-hidden="true"></div>
     <table>
       <thead class="sr"><tr><th>Touche</th><th>Action</th></tr></thead>
       <tbody>
-        <tr><th scope="row"><kbd>Super</kbd><kbd>Maj</kbd><kbd>W</kbd></th><td>Ouvrir la galerie Jirynum</td></tr>
-        <tr><th scope="row"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>N</kbd></th><td>Fond suivant</td></tr>
-        <tr><th scope="row"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>B</kbd></th><td>Fond précédent</td></tr>
-        <tr><th scope="row"><kbd>Super</kbd><kbd>D</kbd></th><td>Lanceur d'applications</td></tr>
-        <tr><th scope="row"><kbd>Super</kbd><kbd>H</kbd></th><td>Réglages</td></tr>
-        <tr><th scope="row"><kbd>Super</kbd><kbd>M</kbd></th><td>Musique</td></tr>
-        <tr><th scope="row"><kbd>Super</kbd><kbd>C</kbd></th><td>Presse-papiers</td></tr>
-        <tr><th scope="row"><kbd>Super</kbd><kbd>Maj</kbd><kbd>S</kbd></th><td>Capture d'écran</td></tr>
-        <tr><th scope="row"><kbd>Super</kbd><kbd>L</kbd></th><td>Verrouiller</td></tr>
+        <tr tabindex="0" data-touches="Super Maj W"><th scope="row"><kbd>Super</kbd><kbd>Maj</kbd><kbd>W</kbd></th><td>Ouvrir la galerie Jirynum</td></tr>
+        <tr tabindex="0" data-touches="Ctrl Alt N"><th scope="row"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>N</kbd></th><td>Fond suivant</td></tr>
+        <tr tabindex="0" data-touches="Ctrl Alt B"><th scope="row"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>B</kbd></th><td>Fond précédent</td></tr>
+        <tr tabindex="0" data-touches="Super D"><th scope="row"><kbd>Super</kbd><kbd>D</kbd></th><td>Lanceur d'applications</td></tr>
+        <tr tabindex="0" data-touches="Super H"><th scope="row"><kbd>Super</kbd><kbd>H</kbd></th><td>Réglages</td></tr>
+        <tr tabindex="0" data-touches="Super M"><th scope="row"><kbd>Super</kbd><kbd>M</kbd></th><td>Musique</td></tr>
+        <tr tabindex="0" data-touches="Super C"><th scope="row"><kbd>Super</kbd><kbd>C</kbd></th><td>Presse-papiers</td></tr>
+        <tr tabindex="0" data-touches="Super Maj S"><th scope="row"><kbd>Super</kbd><kbd>Maj</kbd><kbd>S</kbd></th><td>Capture d'écran</td></tr>
+        <tr tabindex="0" data-touches="Super L"><th scope="row"><kbd>Super</kbd><kbd>L</kbd></th><td>Verrouiller</td></tr>
       </tbody>
     </table>
-    <p class="note">Raccourcis de la configuration Hyprland.</p>
   </section>
 
   <section id="installation">
     <h2>Récupérer le dotfile</h2>
     <p class="intro">Il n'y a pas encore d'installateur. Récupère le dépôt, puis reprends les dossiers qui t'intéressent dans <code>~/.config</code>. Sauvegarde d'abord ta configuration actuelle.</p>
-    <pre class="commande"><code>git clone --depth 1 https://github.com/ilshark3/jirynum-dotfile</code></pre>
+    <div class="commande"><code id="commande" tabindex="0">git clone --depth 1 https://github.com/ilshark3/jirynum-dotfile</code><button id="copier">Copier</button></div>
     <div class="encart">
       <p><strong>D'où ça vient.</strong> Ce shell est un fork de <a href="https://github.com/ilyamiro/serpantinum">Serpantinum</a> 2.7.4 et de ses programmes d'aide, par ilyamiro. Jirynum y ajoute sa galerie, change les noms, et retire la mise à jour automatique et le signal d'utilisation quotidien.</p>
       <p>Le tout reste sous licence <a href="https://github.com/ilshark3/jirynum-dotfile/blob/HEAD/jirynum/LICENSE.md">GNU AGPL-3.0</a>.</p>
     </div>
   </section>
 </main>
-
 <footer>
   <span>Jirynum</span>
   <a href="https://github.com/ilshark3/jirynum-app">Code de l'appli</a>

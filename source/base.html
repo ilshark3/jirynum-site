@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="[[fr||en]]" data-theme="{THEME}">
+<head>
+<meta charset="utf-8">
+<script src="{R}langue.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{TITRE}</title>
+<meta name="description" content="{DESC}">
+<meta name="theme-color" content="#170F12">
+<meta property="og:title" content="{TITRE}">
+<meta property="og:description" content="{DESC}">
+<meta property="og:image" content="https://jirynum.freeboxos.fr/img/partage.jpg">
+<link rel="alternate" hreflang="fr" href="https://jirynum.freeboxos.fr/{URLFR}">
+<link rel="alternate" hreflang="en" href="https://jirynum.freeboxos.fr/en/{URLEN}">
+<link rel="icon" href="{R}img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{R}style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">[[Aller au contenu||Skip to content]]</a>
+<header>
+  <a class="marque" href="./"><img src="{R}img/icone.svg" width="30" height="30" alt="">Jirynum</a>
+  <nav aria-label="[[Navigation principale||Main navigation]]">
+    <a href="./"{A0}>[[Appli Windows||Windows app]]</a>
+    <a href="dotfile.html"{A1}>[[Dotfile Linux||Linux dotfile]]</a>
+    <a href="[[nouveautes||changelog]].html"{A2}>[[Nouveautés||Changelog]]</a>
+  </nav>
+  <a class="bouton discret" href="{GH}">GitHub</a>
+</header>
+
+<main id="contenu">
+{CORPS}</main>
+<footer>
+  <span>Jirynum</span>
+  <a href="https://github.com/ilshark3/jirynum-app">[[Code de l'appli||App source]]</a>
+  <a href="https://github.com/ilshark3/jirynum-dotfile">[[Code du dotfile||Dotfile source]]</a>
+  <a href="https://github.com/ilshark3/jirynum-app/issues">[[Signaler un problème||Report an issue]]</a>
+</footer>
+<script src="{R}script.js"></script>
+</body>
+</html>
