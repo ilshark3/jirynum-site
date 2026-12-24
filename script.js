@@ -138,17 +138,21 @@ const lire = url => fetch(url).then(r => r.ok ? r.json() : Promise.reject(r.stat
 // Si GitHub ne répond pas, ils gardent le lien vers la page des versions.
 if (document.querySelector(".telecharger")) lire(api + "/latest")
   .then(v => {
-    const mention = document.querySelector(".version");
-    if (mention) mention.textContent = `Version ${v.tag_name.replace(/^v/i, "")}. `;
     const voulus = ["jirynum.exe", `jirynum-${v.tag_name.replace(/^v/i, "")}.exe`.toLowerCase()];
     const exe = v.assets.find(a => voulus.includes(a.name.toLowerCase()));
+    const mention = document.querySelector(".version");
+    if (mention) {
+      const date = new Date(v.published_at).toLocaleDateString(anglais ? "en-US" : "fr-FR", { day: "numeric", month: "long", year: "numeric" });
+      const taille = exe && `${(exe.size / 1048576).toLocaleString(anglais ? "en-US" : "fr-FR", { maximumFractionDigits: exe.size < 1e7 ? 1 : 0 })} ${anglais ? "MB" : "Mo"}`;
+      mention.textContent = [`Version ${v.tag_name.replace(/^v/i, "")}`, date, taille].filter(Boolean).join(" · ");
+    }
     if (!exe) return;
     for (const b of document.querySelectorAll(".telecharger")) {
       b.href = exe.browser_download_url;
       b.title = `Version ${v.tag_name}`;
     }
   })
-  .catch(() => {});
+  .catch(() => { document.querySelector(".version")?.remove(); });
 
 // Page Nouveautés : notes de version GitHub, affichées en texte simple (titres, listes, paragraphes)
 function element(nom, texte, classe) {

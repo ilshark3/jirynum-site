@@ -2,6 +2,7 @@
 """Crée les pages françaises (racine) et anglaises (en/) depuis les modèles de ce dossier.
 Dans un modèle, [[texte français||texte anglais]] garde la langue de la page. Usage : python3 source/generer.py"""
 import hashlib
+import json
 import re
 from pathlib import Path
 
@@ -39,6 +40,21 @@ PAGES = {
     "nouveautes": dict(en="changelog", theme="Cerise", gh=APP + "/releases",
         titre="[[Nouveautés – Jirynum||Changelog – Jirynum]]",
         desc="[[Les versions de Jirynum pour Windows et ce qu'elles apportent.||Jirynum versions for Windows and what's in them.]]"),
+}
+# Fiches lues par les moteurs de recherche (schema.org)
+URL = "https://jirynum.freeboxos.fr/"
+FICHES = {
+    "index": [
+        {"@type": "WebSite", "name": "Jirynum", "url": URL},
+        {"@type": "SoftwareApplication", "name": "Jirynum", "description": PAGES["index"]["desc"], "url": URL + "[[||en/]]",
+         "applicationCategory": "DesktopEnhancementApplication", "operatingSystem": "Windows 10, Windows 11",
+         "softwareRequirements": ".NET Desktop 10", "downloadUrl": APP + "/releases/latest", "sameAs": APP,
+         "image": URL + "img/partage-windows-[[fr||en]].jpg", "screenshot": URL + "img/galerie.webp",
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}],
+    "dotfile": [
+        {"@type": "SoftwareSourceCode", "name": "[[Jirynum pour Linux||Jirynum for Linux]]", "description": PAGES["dotfile"]["desc"],
+         "url": URL + "[[||en/]]dotfile.html", "codeRepository": DOT, "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+         "isBasedOn": "https://github.com/ilyamiro/serpantinum"}],
 }
 NOMS = {"Maj": "[[Maj||Shift]]", "Entrée": "[[Entrée||Enter]]"}
 
@@ -81,6 +97,9 @@ for nom, p in PAGES.items():
     # L'autre système est chargé d'avance : le passage de l'un à l'autre est immédiat
     autre = {"index": "dotfile.html", "dotfile": "./"}.get(nom)
     valeurs["PRECHARGE"] = f'<link rel="prefetch" href="{autre}">' if autre else ""
+    valeurs["PARTAGE"] = "linux" if nom == "dotfile" else "windows"
+    fiche = {"@context": "https://schema.org", "@graph": FICHES[nom]} if nom in FICHES else None
+    valeurs["FICHE"] = f'<script type="application/ld+json">{json.dumps(fiche, ensure_ascii=False)}</script>' if fiche else ""
     page = base
     for cle, v in valeurs.items():
         page = page.replace("{" + cle + "}", v)
@@ -90,3 +109,12 @@ for nom, p in PAGES.items():
             texte = texte.replace(" ?", "\u00a0?").replace("« ", "«\u00a0").replace(" »", "\u00a0»")
         assert "[[" not in texte and "||" not in texte, sortie
         sortie.write_text(texte)
+
+# Plan du site pour les moteurs de recherche
+lignes = []
+for nom, p in PAGES.items():
+    fr, en = URL + ("" if nom == "index" else nom + ".html"), URL + "en/" + ("" if nom == "index" else p["en"] + ".html")
+    liens = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{u}"/>' for l, u in (("fr", fr), ("en", en), ("x-default", fr)))
+    lignes += [f"  <url><loc>{u}</loc>{liens}</url>" for u in (fr, en)]
+(SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(lignes) + "\n</urlset>\n")
+(SITE / "robots.txt").write_text(f"User-agent: *\nDisallow: /source/\nSitemap: {URL}sitemap.xml\n")

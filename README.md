@@ -5,5 +5,6 @@ Site de [Jirynum](https://github.com/ilshark3/jirynum-app), en ligne sur <https:
 HTML, CSS et JavaScript simples. Le serveur sert les fichiers tels quels.
 
 - `source/` : les modèles des pages, en français et en anglais côte à côte. **C'est ici qu'on modifie les textes**, puis `python3 source/generer.py` recrée les pages. À relancer aussi après un changement de `style.css` ou d'un script, sinon les navigateurs gardent l'ancien.
-- `index.html`, `dotfile.html`, `nouveautes.html` et `en/` : les pages créées, à ne pas modifier à la main.
+- `source/partage.html` : le modèle des images affichées quand on partage un lien, à capturer en 1200×630 vers `img/partage-*.jpg`.
+- `index.html`, `dotfile.html`, `nouveautes.html` `en/`, `sitemap.xml` et `robots.txt` : les fichiers créés, à ne pas modifier à la main.
 - `style.css`, `script.js`, `themes.js`, `langue.js`, `img/` : partagés par toutes les pages.

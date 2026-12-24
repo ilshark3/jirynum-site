@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- Modèle des images de partage (img/partage-*.jpg), à capturer en 1200×630. Adresse : partage.html?linux&en -->
+<meta charset="utf-8">
+<style>
+:root{--fond:#170F12;--panneau:#1F1418;--champ:#2C1C22;--texte:#F2E4E8;--texte2:#B99AA4;--accent:#F27B97}
+.linux{--fond:#111613;--panneau:#171D19;--champ:#212922;--texte:#E4EDE6;--texte2:#9AAE9F;--accent:#7FC79A}
+body{margin:0;width:1200px;height:630px;position:relative;overflow:hidden;background:var(--fond);color:var(--texte);font-family:"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif}
+body::before{content:"";position:absolute;inset:300px 0 -200px;background:var(--panneau);-webkit-mask:url(../img/bord.svg) top/100% 100px no-repeat,linear-gradient(#000,#000) 0 99px/100% 100% no-repeat}
+.texte{position:absolute;left:72px;top:0;height:630px;width:470px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+svg{display:block;overflow:visible}
+h1{margin:26px 0 12px;font-size:92px;line-height:1.05;letter-spacing:-.02em}
+h1 span{display:block;font-size:46px;letter-spacing:-.01em;color:var(--accent)}
+p{margin:0;font-size:32px;line-height:1.35;color:var(--texte2);text-wrap:balance}
+img{position:absolute;left:600px;top:92px;height:446px;border-radius:18px;box-shadow:0 0 0 3px var(--accent),0 24px 60px rgb(0 0 0/.45)}
+.bureau{position:absolute;right:72px;top:92px;width:500px}
+.carte rect{fill:var(--champ);stroke:var(--accent);stroke-width:5}
+</style>
+<body>
+<div class="texte"></div>
+<script>
+const linux = location.search.includes("linux"), en = location.search.includes("en");
+document.documentElement.className = linux ? "linux" : "";
+const t = document.querySelector(".texte");
+if (linux) {
+  t.innerHTML = `<h1>Jirynum <span>${en ? "for Linux" : "pour Linux"}</span></h1><p>${en ? "A complete Wayland shell, with the app's gallery inside." : "Un shell Wayland complet, avec la galerie de l'appli dedans."}</p>`;
+  document.body.insertAdjacentHTML("beforeend", `<svg class="bureau" viewBox="48 28 264 212"><g class="carte"><rect x="50" y="30" width="260" height="180" rx="20"/></g><rect fill="var(--fond)" x="68" y="47" width="224" height="16" rx="8"/><g fill="var(--accent)"><circle cx="78" cy="55" r="3.5"/><circle cx="90" cy="55" r="3.5"/><circle cx="102" cy="55" r="3.5"/><rect x="68" y="73" width="122" height="120" rx="9"/></g><g fill="var(--texte)"><rect opacity=".5" x="200" y="73" width="92" height="55" rx="9"/><rect opacity=".28" x="200" y="138" width="92" height="55" rx="9"/></g><path fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" d="M180 212v24M138 238h84"/></svg>`);
+} else {
+  t.innerHTML = `<svg width="196" viewBox="50 40 260 175"><g class="carte"><rect opacity=".45" x="90" y="50" width="180" height="150" rx="22" transform="rotate(-17 180 200) translate(-26)"/><rect opacity=".7" x="90" y="50" width="180" height="150" rx="22" transform="rotate(17 180 200) translate(26)"/><rect x="90" y="50" width="180" height="150" rx="22"/></g><circle fill="var(--accent)" cx="222" cy="95" r="16"/><path fill="var(--texte)" d="m108 178 48-66 32 41 16-20 48 45z"/></svg><h1>Jirynum</h1><p>${en ? "A wallpaper manager app in the style of a Linux shell, but for Windows." : "Une application de gestion de fond d'écran style shell Linux mais pour Windows."}</p>`;
+  document.body.insertAdjacentHTML("beforeend", `<img src="../img/galerie.webp">`);
+}
+</script>
