@@ -35,3 +35,6 @@ function appliquer(nom) {
 let garde;
 try { garde = localStorage.theme; } catch {}
 appliquer(Object.hasOwn(themes, garde ?? "") ? garde : document.documentElement.dataset.theme || "Cerise");
+
+// Entre deux pages, le passage est déjà animé : l'ouverture de l'accueil n'est pas rejouée
+addEventListener("pagereveal", e => { if (e.viewTransition) document.documentElement.classList.add("suite"); });

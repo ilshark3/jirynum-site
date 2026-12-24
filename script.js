@@ -1,12 +1,13 @@
 const anglais = document.documentElement.lang === "en";
 const themesEn = { "Encre": "Ink", "Forêt": "Forest", "Océan": "Ocean", "Prune": "Plum", "Braise": "Ember", "Minuit": "Midnight", "Café": "Coffee", "Ardoise": "Slate", "Cerise": "Cherry", "Papier": "Paper", "Lin": "Linen", "Sable": "Sand", "Menthe": "Mint", "Ciel": "Sky", "Rose poudré": "Powder pink", "Lavande": "Lavender" };
 const palette = document.getElementById("palette");
+const anime = matchMedia("(prefers-reduced-motion:no-preference)").matches;
 
 // La nouvelle couleur se répand depuis l'endroit cliqué
 let onde;
 function choisir(nom, e) {
   const racine = document.documentElement;
-  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion:reduce)").matches) appliquer(nom);
+  if (!document.startViewTransition || !anime) appliquer(nom);
   else {
     const c = e.currentTarget.getBoundingClientRect();
     // Au clavier, un clic n'a pas de position : on part du centre du bouton
@@ -46,9 +47,15 @@ if (palette) {
   b.onclick = auHasard;
   palette.append(b);
 }
-// Un clic sur l'emblème change aussi les couleurs
+// Un clic sur l'emblème change aussi les couleurs, et rejoue son ouverture
 const secouer = document.querySelector(".secouer");
-if (secouer) secouer.onclick = auHasard;
+if (secouer) secouer.onclick = e => {
+  auHasard(e);
+  if (!anime) return;
+  const copie = secouer.firstElementChild.cloneNode(true);
+  copie.classList.add("neuf");
+  secouer.firstElementChild.replaceWith(copie);
+};
 
 // Aperçus : chaque onglet montre une capture et applique son thème
 const vue = document.getElementById("vue");
@@ -56,11 +63,22 @@ if (vue) {
   const onglets = [...document.getElementById("onglets").children];
   let actuel = 0;
   const montrer = i => {
+    const sens = Math.sign(i - actuel);
     actuel = (i + onglets.length) % onglets.length;
     const o = onglets[actuel];
     onglets.forEach(b => b.setAttribute("aria-pressed", b === o));
-    vue.src = vue.src.replace(/[^/]+$/, `${o.dataset.img}.webp`);
-    vue.alt = o.dataset.alt;
+    // La nouvelle capture entre en glissant, une fois chargée
+    const image = new Image();
+    image.src = vue.src.replace(/[^/]+$/, `${o.dataset.img}.webp`);
+    image.decode().catch(() => {}).then(() => {
+      if (o !== onglets[actuel]) return;
+      vue.src = image.src;
+      vue.alt = o.dataset.alt;
+      vue.classList.remove("glisse");
+      vue.offsetWidth; // relance l'animation
+      vue.style.setProperty("--sens", `${sens * 60}px`);
+      if (sens) vue.classList.add("glisse");
+    });
     appliquer(o.dataset.theme);
   };
   onglets.forEach((o, i) => o.onclick = () => montrer(i));
@@ -88,7 +106,8 @@ if (clavier) {
   const lignes = [...document.querySelectorAll("[data-touches]")];
   const utiles = new Set(lignes.flatMap(l => l.dataset.touches.split(" ")));
   const touches = {};
-  for (const rang of rangs) {
+  rangs.forEach((rang, r) => {
+    let colonne = 0;
     const d = document.createElement("div");
     d.className = "rang";
     for (const t of rang.split(" ")) {
@@ -96,12 +115,14 @@ if (clavier) {
       const b = document.createElement("b");
       b.textContent = noms[nom] ?? nom;
       if (largeur) b.style.flexGrow = largeur;
+      b.style.setProperty("--c", r * 2 + Math.round(colonne));
+      colonne += +(largeur ?? 1);
       if (utiles.has(nom)) b.className = "utile";
       (touches[nom] ??= []).push(b);
       d.append(b);
     }
     clavier.append(d);
-  }
+  });
   const allumer = (nom, oui) => touches[nom]?.forEach(b => b.classList.toggle("allume", oui));
   let active;
   const eteindre = () => {
@@ -111,12 +132,22 @@ if (clavier) {
   };
   // Une seule touche Ctrl, Maj ou Alt suffit pour montrer un raccourci
   const montrer = l => { eteindre(); active = l; l.classList.add("actif"); l.dataset.touches.split(" ").forEach(n => touches[n]?.[0].classList.add("allume")); };
-  for (const l of lignes) l.onpointerenter = l.onfocus = l.onclick = () => montrer(l);
-  // Le premier raccourci est montré d'office, le dernier survolé reste allumé
+  // Démonstration : les raccourcis défilent une fois quand le clavier est à l'écran, jusqu'au premier geste du visiteur
+  let demo, fini = !anime;
+  const arreter = () => { fini = true; clearInterval(demo); };
+  for (const l of lignes) l.onpointerenter = l.onfocus = l.onclick = () => { arreter(); montrer(l); };
   montrer(lignes[0]);
+  if (anime) new IntersectionObserver(([e]) => {
+    clearInterval(demo);
+    if (e.isIntersecting && !fini) demo = setInterval(() => {
+      const i = (lignes.indexOf(active) + 1) % lignes.length;
+      montrer(lignes[i]);
+      if (!i) arreter();
+    }, 1500);
+  }, { threshold: .6 }).observe(clavier);
   const reelles = { Control: "Ctrl", Shift: "Maj", Alt: "Alt", AltGraph: "Alt", Meta: "Super", Enter: "Entrée", Escape: "Échap", Backspace: "Retour", " ": "Espace", CapsLock: "Verr", ArrowLeft: "←", ArrowRight: "→" };
   const nomDe = e => reelles[e.key] ?? (e.key.length === 1 ? e.key.toUpperCase() : e.key);
-  addEventListener("keydown", e => { if (active) eteindre(); allumer(nomDe(e), true); });
+  addEventListener("keydown", e => { arreter(); if (active) eteindre(); allumer(nomDe(e), true); });
   addEventListener("keyup", e => allumer(nomDe(e), false));
   addEventListener("blur", eteindre);
 }
@@ -213,3 +244,31 @@ function ouvrir() {
 addEventListener("hashchange", ouvrir);
 for (const a of document.querySelectorAll('a[href="#smartscreen"]')) a.addEventListener("click", () => { document.getElementById("smartscreen").open = true; });
 ouvrir();
+
+// Entrées : chaque élément s'anime quand il arrive à l'écran. Ce qui est déjà visible ou déjà dépassé n'est jamais caché.
+if (anime) {
+  const entree = new IntersectionObserver(vus => {
+    let rang = 0;
+    for (const v of vus) {
+      const e = v.target;
+      const passe = v.boundingClientRect.bottom < 0;
+      if (!v.isIntersecting && !passe) continue;
+      entree.unobserve(e);
+      e.classList.remove("attend");
+      if (passe) continue;
+      e.style.setProperty("--i", Math.min(rang++, 11));
+      e.classList.add("vu");
+      // Les dessins des cartes jouent une fois leur animation de survol
+      if (e.matches(".cartes li")) {
+        setTimeout(() => e.classList.add("joue"), 700);
+        setTimeout(() => e.classList.remove("joue"), 1900);
+      }
+    }
+  }, { rootMargin: "0px 0px -8% 0px" });
+  for (const e of document.querySelectorAll(".grille li,.palette button,.cartes li,.clavier,.etapes li,.dispositions li,.fonctions div,details")) {
+    if (e.getBoundingClientRect().top > innerHeight) e.classList.add("attend"), entree.observe(e);
+  }
+  // Vagues et emblème s'arrêtent hors de l'écran
+  const boucles = new IntersectionObserver(l => l.forEach(v => v.target.classList.toggle("fige", !v.isIntersecting)), { rootMargin: "120px" });
+  document.querySelectorAll(".accueil,.bande,footer").forEach(e => boucles.observe(e));
+}

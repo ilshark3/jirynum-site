@@ -52,17 +52,14 @@ main{position:relative;z-index:0}
 .carte{transform-origin:180px 200px}
 .carte rect{fill:var(--champ);stroke:var(--accent);stroke-width:5;transition:fill .4s,stroke .4s}
 .secouer .soleil,.secouer .mont,.secouer .point,.secouer .t1{transition:fill .4s}
-.c1{transform:rotate(-17deg) translateX(-26px);opacity:.45;animation:c1 7s ease-in-out infinite alternate}
-.c2{transform:rotate(17deg) translateX(26px);opacity:.7;animation:c2 7s ease-in-out infinite alternate}
+.c1{transform:rotate(-17deg) translateX(-26px);opacity:.45}
+.c2{transform:rotate(17deg) translateX(26px);opacity:.7}
 .soleil{fill:var(--accent)}.mont{fill:var(--texte)}
-.soleil{animation:soleil 7s ease-in-out infinite alternate}
 @keyframes c1{to{transform:rotate(-24deg) translateX(-34px)}}
 @keyframes c2{to{transform:rotate(24deg) translateX(34px)}}
 @keyframes soleil{to{transform:translateY(-10px)}}
 h1{font-size:clamp(52px,8vw,88px);line-height:1.1;font-weight:700;letter-spacing:-.01em}
-.vague i{display:inline-block;font-style:normal;animation:vague 3.6s ease-in-out infinite}
-.vague i:nth-child(2){animation-delay:.15s}.vague i:nth-child(3){animation-delay:.3s}.vague i:nth-child(4){animation-delay:.45s}
-.vague i:nth-child(5){animation-delay:.6s}.vague i:nth-child(6){animation-delay:.75s}.vague i:nth-child(7){animation-delay:.9s}
+.vague i{display:inline-block;font-style:normal}
 @keyframes vague{50%{transform:translateY(-8px)}}
 .accroche{font-size:clamp(19px,2.4vw,24px);line-height:1.4;color:var(--texte2);margin:12px auto 28px;max-width:34ch;text-wrap:balance}
 .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:20px}
@@ -117,13 +114,13 @@ h3{margin:0 0 4px;font-size:19px;font-weight:650}
 .cartes .l{fill:none;stroke:var(--accent);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 .cartes .nuit{fill:color-mix(in srgb,var(--accent) 22%,var(--fond))}
 .cartes g,.cartes circle,.cartes path{transition:transform .35s ease,opacity .35s ease}
-.cartes li:hover .r1{transform:translateX(-10px)}.cartes li:hover .r3{transform:translateX(10px)}
-.cartes li:hover .s{transform:translateY(-6px)}.cartes li:hover .m{transform:translateY(6px)}
-.cartes li:hover .choisi{transform:translateX(108px)}
-.cartes li:hover .cap .c,.cartes li:hover .cap .t{transform:translate(0,6px)}
+.cartes li:is(:hover,.joue) .r1{transform:translateX(-10px)}.cartes li:is(:hover,.joue) .r3{transform:translateX(10px)}
+.cartes li:is(:hover,.joue) .s{transform:translateY(-6px)}.cartes li:is(:hover,.joue) .m{transform:translateY(6px)}
+.cartes li:is(:hover,.joue) .choisi{transform:translateX(108px)}
+.cartes li:is(:hover,.joue) .cap .c,.cartes li:is(:hover,.joue) .cap .t{transform:translate(0,6px)}
 .cartes .cap .c,.cartes .cap .t{transition:transform .15s}
-.cartes .cap .t{transform:translate(-5px,-2px)}.cartes li:hover .cap .t{transform:translate(-5px,4px)}
-.cartes .o2{opacity:.35}.cartes li:hover .o2{opacity:1}
+.cartes .cap .t{transform:translate(-5px,-2px)}.cartes li:is(:hover,.joue) .cap .t{transform:translate(-5px,4px)}
+.cartes .o2{opacity:.35}.cartes li:is(:hover,.joue) .o2{opacity:1}
 
 /* Clavier */
 .duo{display:grid;grid-template-columns:1.45fr 1fr;gap:40px;align-items:center}
@@ -197,7 +194,7 @@ nav>[aria-current]{text-decoration:underline;text-decoration-color:var(--accent)
 .accent{color:var(--accent)}
 .barre{fill:var(--fond)}.point{fill:var(--accent)}
 .tuiles rect{fill:var(--texte);opacity:.9}
-.tuiles .t1{fill:var(--accent);animation:tuile 6s ease-in-out infinite alternate}
+.tuiles .t1{fill:var(--accent)}
 .tuiles .t2{opacity:.55}.tuiles .t3{opacity:.3}
 .pied{fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round}
 @keyframes tuile{to{opacity:.6}}
@@ -231,11 +228,75 @@ code{font-family:"Cascadia Mono",Consolas,ui-monospace,monospace;font-size:.88em
 .versions article p,.versions ul{margin-bottom:12px;overflow-wrap:anywhere}
 .versions ul{padding-left:22px}
 
-/* Les blocs montent doucement en arrivant à l'écran */
-@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
-  .grille,.palette,.cartes,.clavier,.etapes,.dispositions,.questions{animation:monte linear both;animation-timeline:view();animation-range:entry 0% entry 220px}
-  @keyframes monte{from{opacity:0;transform:translateY(28px)}}
-}}
+/* ---- Animations ---- */
+/* Réponses aux questions : elles se déplient */
+:root{interpolate-size:allow-keywords;--vif:cubic-bezier(.16,1,.3,1)}
+details::details-content{height:0;overflow:clip;transition:height .35s var(--vif),content-visibility .35s allow-discrete}
+details[open]::details-content{height:auto}
+.attend{opacity:0}
+
+@media(prefers-reduced-motion:no-preference){
+  /* Les vagues avancent ; script.js les arrête hors de l'écran */
+  .accueil::before,.bande::before,.bande::after,footer::before{right:auto;width:200%;-webkit-mask-size:50% 100%;mask-size:50% 100%;-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x;animation:avance 38s linear infinite}
+  .accueil,.bande,footer{overflow-x:clip}
+  .bande::after{animation-duration:46s;animation-direction:reverse}
+  .fige::before,.fige::after,.fige .embleme *,.fige .vague i{animation-play-state:paused!important}
+  @keyframes avance{to{translate:-50% 0}}
+
+  /* Ouverture : la pile se déploie, le soleil se lève, les lettres tombent. Rejouée au clic sur l'emblème (.neuf) */
+  .c1{animation:c1 7s ease-in-out infinite alternate}
+  .c2{animation:c2 7s ease-in-out infinite alternate}
+  .soleil{animation:soleil 7s ease-in-out infinite alternate}
+  .t1{animation:tuile 6s ease-in-out infinite alternate}
+  .vague i{animation:vague 3.6s ease-in-out calc(var(--i)*.15s) infinite}
+  :root:not(.suite) .embleme .c1,.neuf .c1{animation:c1 7s ease-in-out infinite alternate,donne1 .9s .15s var(--vif) backwards}
+  :root:not(.suite) .embleme .c2,.neuf .c2{animation:c2 7s ease-in-out infinite alternate,donne2 .9s .15s var(--vif) backwards}
+  :root:not(.suite) .embleme .soleil,.neuf .soleil{animation:soleil 7s ease-in-out infinite alternate,leve 1s .25s var(--vif) backwards}
+  :root:not(.suite) .embleme .mont,.neuf .mont{animation:pousse .7s .05s var(--vif) backwards}
+  :root:not(.suite) .embleme .t1,.neuf .t1{transform-box:fill-box;transform-origin:0 0;animation:tuile 6s ease-in-out infinite alternate,place1 .7s .45s var(--vif) backwards}
+  :root:not(.suite) .embleme .t2,.neuf .t2{animation:place2 .7s .45s var(--vif) backwards}
+  :root:not(.suite) .embleme .t3,.neuf .t3{animation:place2 .7s .75s var(--vif) backwards}
+  :root:not(.suite) .vague i{animation:vague 3.6s ease-in-out calc(var(--i)*.15s) infinite,lettre .6s calc(.1s + var(--i)*.05s) var(--vif) backwards}
+  :root:not(.suite) .accueil>:is(h1:not(:has(.vague)),.accroche,.systeme,.actions,.note){animation:arrive .6s .3s var(--vif) backwards}
+  :root:not(.suite) .accueil>.actions{animation-delay:.4s}:root:not(.suite) .accueil>.note{animation-delay:.5s}
+  @keyframes donne1{from{rotate:17deg;translate:22px 0}}
+  @keyframes donne2{from{rotate:-17deg;translate:-22px 0}}
+  @keyframes leve{from{translate:-30px 80px;opacity:0}}
+  @keyframes pousse{from{translate:0 34px;opacity:0}}
+  @keyframes place1{from{scale:1.836 1}}
+  @keyframes place2{from{translate:60px 0;opacity:0}}
+  @keyframes lettre{from{translate:0 -36px;opacity:0}}
+  @keyframes arrive{from{translate:0 22px;opacity:0}}
+
+  /* Aperçus : la capture glisse du côté où l'on va */
+  @keyframes glisse{from{translate:var(--sens) 0;opacity:.15}}
+  .glisse{animation:glisse .5s var(--vif)}
+
+  /* Chaque bloc a son entrée (.vu, posé par script.js ; --i : rang dans la rangée) */
+  .vu{--d:calc(var(--i)*60ms);animation:arrive .6s var(--d) var(--vif) backwards}
+  /* Sources : les icônes se dessinent */
+  .grille .vu svg{animation:trace 1.1s calc(var(--d) + .1s) ease-out backwards}
+  @keyframes trace{from{stroke-dasharray:90;stroke-dashoffset:90}to{stroke-dasharray:90;stroke-dashoffset:0}}
+  /* Thèmes : le soleil se lève derrière chaque montagne */
+  .palette .vu{animation-name:pose}
+  .palette .vu circle{animation:aube .9s calc(var(--d) + .15s) var(--vif) backwards}
+  @keyframes pose{from{scale:.86;opacity:0}}
+  @keyframes aube{from{translate:-34px 62px}}
+  /* Dispositions : les fonds s'écartent du centre */
+  .dispositions .vu path{animation:ecarte .7s calc(var(--d) + .1s) var(--vif) backwards}
+  @keyframes ecarte{from{scale:.12 1;opacity:0}}
+  /* Clavier : les touches se posent en diagonale */
+  .clavier.vu b{animation:touche .45s calc(var(--c)*22ms) var(--vif) backwards}
+  @keyframes touche{from{translate:0 -16px;opacity:0}}
+  /* Étapes : le chemin se trace d'un numéro au suivant */
+  .etapes .vu{--d:calc(var(--i)*.22s)}
+  .etapes .vu::before{animation:pose .5s var(--d) var(--vif) backwards}
+  .etapes .vu::after{transform-origin:0 0;animation:chemin .45s calc(var(--d) + .15s) ease-out backwards}
+  @keyframes chemin{from{scale:0 1}}
+  /* Nouveautés */
+  .versions article{animation:arrive .6s var(--vif) backwards}
+  .versions article:nth-child(2){animation-delay:.08s}.versions article:nth-child(3){animation-delay:.16s}.versions article:nth-child(n+4){animation-delay:.24s}
+}
 
 @media(max-width:1000px){.duo{grid-template-columns:1fr;gap:20px}
   .cartes li,.cartes li:nth-child(n+5){grid-column:span 3}.cartes .large{display:block;grid-column:span 3}.large svg{height:172px;min-height:0;padding:20px 0}.large h3{font-size:19px}
@@ -267,6 +328,6 @@ code{font-family:"Cascadia Mono",Consolas,ui-monospace,monospace;font-size:.88em
   .badge{display:table;margin:6px 0 2px}
   .onglets{gap:0}.onglets button{padding:10px 9px;font-size:15px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after,::details-content{animation:none!important;transition:none!important}}
 @media(max-width:420px){header{gap:12px;padding-inline:16px}.marque{gap:8px;font-size:17px}.marque img{width:26px;height:26px}nav{font-size:15px}.discret{padding:7px 12px;font-size:15px}}
 @media(max-width:360px){.palette{grid-template-columns:1fr 1fr}.cinq code{font-size:10.5px}.cinq li,.grille li{min-width:0}.touche{flex-wrap:wrap}nav{font-size:14px;gap:4px}.fonctions,dd{overflow-wrap:anywhere}tbody th{padding-right:8px}kbd{padding:6px 7px;margin-right:2px}}
