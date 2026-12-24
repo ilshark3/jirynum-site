@@ -1,6 +1,5 @@
-// « Vallée » vient du fond de l'accueil ; les autres sont les thèmes fixes de Jirynum (Theme.cs) : fond, panneau, champ, texte, texte secondaire, accent
+// Thèmes fixes de Jirynum (Theme.cs) : fond, panneau, champ, texte, texte secondaire, accent
 const themes = {
-  "Vallée": ["#14171E", "#1B1F28", "#252A35", "#ECEFF4", "#A3ABBA", "#E8927C"],
   "Graphite": ["#161618", "#1C1C1F", "#27272B", "#EDEDEF", "#A1A1A8", "#D9B86C"],
   "Encre": ["#11141A", "#171B22", "#212630", "#E6EAF0", "#98A2B3", "#8DB4F0"],
   "Forêt": ["#111613", "#171D19", "#212922", "#E4EDE6", "#9AAE9F", "#7FC79A"],
@@ -20,7 +19,7 @@ const themes = {
   "Lavande": ["#F1EFF7", "#FAF9FD", "#E3E0EE", "#1B1826", "#575270", "#5B45B0"],
 };
 const anglais = document.documentElement.lang === "en";
-const themesEn = { "Vallée": "Valley", "Encre": "Ink", "Forêt": "Forest", "Océan": "Ocean", "Prune": "Plum", "Braise": "Ember", "Minuit": "Midnight", "Café": "Coffee", "Ardoise": "Slate", "Cerise": "Cherry", "Papier": "Paper", "Lin": "Linen", "Sable": "Sand", "Menthe": "Mint", "Ciel": "Sky", "Rose poudré": "Powder pink", "Lavande": "Lavender" };
+const themesEn = { "Encre": "Ink", "Forêt": "Forest", "Océan": "Ocean", "Prune": "Plum", "Braise": "Ember", "Minuit": "Midnight", "Café": "Coffee", "Ardoise": "Slate", "Cerise": "Cherry", "Papier": "Paper", "Lin": "Linen", "Sable": "Sand", "Menthe": "Mint", "Ciel": "Sky", "Rose poudré": "Powder pink", "Lavande": "Lavender" };
 const clairs = ["Papier", "Lin", "Sable", "Menthe", "Ciel", "Rose poudré", "Lavande"];
 const noms = ["--fond", "--panneau", "--champ", "--texte", "--texte2", "--accent"];
 const palette = document.getElementById("palette");
@@ -45,84 +44,28 @@ if (palette) for (const [nom, c] of Object.entries(themes)) {
   palette.append(b);
 }
 
-// Le thème choisi par le visiteur est gardé d'une page à l'autre
+// Le thème choisi par le visiteur est gardé d'une page à l'autre, sinon chaque page a le sien
 let garde;
 try { garde = localStorage.theme; } catch {}
-appliquer(Object.hasOwn(themes, garde ?? "") ? garde : "Vallée");
+appliquer(Object.hasOwn(themes, garde ?? "") ? garde : document.documentElement.dataset.theme || "Cerise");
 
-// Captures : un clic les ouvre en grand
-const zooms = document.querySelectorAll(".zoom");
-if (zooms.length) {
-  const boite = document.createElement("dialog");
-  const grande = new Image();
-  boite.append(grande);
-  document.body.append(boite);
-  boite.onclick = () => boite.close();
-  for (const z of zooms) z.onclick = () => {
-    const petite = z.querySelector("img");
-    grande.src = petite.src;
-    grande.alt = petite.alt;
-    boite.showModal();
+// Aperçus : chaque onglet montre une capture et applique son thème
+const vue = document.getElementById("vue");
+if (vue) {
+  const onglets = [...document.getElementById("onglets").children];
+  let actuel = 0;
+  const montrer = i => {
+    actuel = (i + onglets.length) % onglets.length;
+    const o = onglets[actuel];
+    onglets.forEach(b => b.setAttribute("aria-pressed", b === o));
+    vue.src = vue.src.replace(/[^/]+$/, `${o.dataset.img}.webp`);
+    vue.alt = o.dataset.alt;
+    appliquer(o.dataset.theme);
   };
+  onglets.forEach((o, i) => o.onclick = () => montrer(i));
+  document.getElementById("prec").onclick = () => montrer(actuel - 1);
+  document.getElementById("suiv").onclick = () => montrer(actuel + 1);
 }
-
-// Plusieurs écrans
-const modes = document.querySelectorAll("#modes button");
-for (const b of modes) b.onclick = () => {
-  document.getElementById("moniteurs").dataset.mode = b.dataset.mode;
-  for (const autre of modes) autre.setAttribute("aria-pressed", autre === b);
-};
-
-// Clavier : s'allume au survol d'un raccourci, ou avec les vraies touches du visiteur
-const clavier = document.getElementById("clavier");
-if (clavier) {
-  // « touche:largeur » ; les noms sont ceux de data-touches
-  const rangs = (anglais
-    ? ["Échap:1.2 1 2 3 4 5 6 7 8 9 0 - = Retour:1.8", "Tab:1.6 Q W E R T Y U I O P [ ] \\:1.4", "Verr:1.9 A S D F G H J K L ; ' Entrée:2.1", "Maj:2.5 Z X C V B N M , . / Maj:2.5"]
-    : ["Échap:1.2 & é \" ' ( - è _ ç à ) = Retour:1.8", "Tab:1.6 A Z E R T Y U I O P ^ $ *:1.4", "Verr:1.9 Q S D F G H J K L M ù Entrée:2.1", "Maj:2.5 W X C V B N , ; : ! Maj:2.5"])
-    .concat("Ctrl:1.5 Super:1.6 Alt:1.3 Espace:5.7 Alt:1.3 Ctrl:1.5 ← →");
-  const noms = anglais ? { "Échap": "Esc", "Verr": "Caps", "Maj": "Shift", "Entrée": "↵", "Retour": "⌫", "Espace": "" } : { "Échap": "Esc", "Entrée": "↵", "Retour": "⌫", "Espace": "" };
-  const lignes = [...document.querySelectorAll("[data-touches]")];
-  const utiles = new Set(lignes.flatMap(l => l.dataset.touches.split(" ")));
-  const touches = {};
-  for (const rang of rangs) {
-    const d = document.createElement("div");
-    d.className = "rang";
-    for (const t of rang.split(" ")) {
-      const [, nom, largeur] = t.match(/^(.+?)(?::([\d.]+))?$/);
-      const b = document.createElement("b");
-      b.textContent = noms[nom] ?? nom;
-      if (largeur) b.style.flexGrow = largeur;
-      if (utiles.has(nom)) b.className = "utile";
-      (touches[nom] ??= []).push(b);
-      d.append(b);
-    }
-    clavier.append(d);
-  }
-  const allumer = (nom, oui) => touches[nom]?.forEach(b => b.classList.toggle("allume", oui));
-  const eteindre = () => Object.keys(touches).forEach(n => allumer(n, false));
-  // Une seule touche Ctrl, Maj ou Alt suffit pour montrer un raccourci
-  const montrer = l => { eteindre(); l.dataset.touches.split(" ").forEach(n => touches[n]?.[0].classList.add("allume")); };
-  for (const l of lignes) {
-    l.onpointerenter = l.onfocus = l.onclick = () => montrer(l);
-    l.onpointerleave = l.onblur = eteindre;
-  }
-  const reelles = { Control: "Ctrl", Shift: "Maj", Alt: "Alt", AltGraph: "Alt", Meta: "Super", Enter: "Entrée", Escape: "Échap", Backspace: "Retour", " ": "Espace", CapsLock: "Verr", ArrowLeft: "←", ArrowRight: "→" };
-  const nomDe = e => reelles[e.key] ?? (e.key.length === 1 ? e.key.toUpperCase() : e.key);
-  addEventListener("keydown", e => allumer(nomDe(e), true));
-  addEventListener("keyup", e => allumer(nomDe(e), false));
-  addEventListener("blur", eteindre);
-}
-
-const copier = document.getElementById("copier");
-if (copier) copier.onclick = async () => {
-  const texte = copier.textContent;
-  try {
-    await navigator.clipboard.writeText(document.getElementById("commande").textContent);
-    copier.textContent = anglais ? "Copied" : "Copié";
-    setTimeout(() => { copier.textContent = texte; }, 1600);
-  } catch { getSelection().selectAllChildren(document.getElementById("commande")); }
-};
 
 const api = "https://api.github.com/repos/ilshark3/jirynum-app/releases";
 const lire = url => fetch(url).then(r => r.ok ? r.json() : Promise.reject(r.status));
@@ -131,13 +74,13 @@ const lire = url => fetch(url).then(r => r.ok ? r.json() : Promise.reject(r.stat
 // Si GitHub ne répond pas, ils gardent le lien vers la page des versions.
 if (document.querySelector(".telecharger")) lire(api + "/latest")
   .then(v => {
-    document.querySelector(".version").textContent = `Version ${v.tag_name.replace(/^v/i, "")}, `;
+    document.querySelector(".version").textContent = `Version ${v.tag_name.replace(/^v/i, "")}. `;
     const voulus = ["jirynum.exe", `jirynum-${v.tag_name.replace(/^v/i, "")}.exe`.toLowerCase()];
     const exe = v.assets.find(a => voulus.includes(a.name.toLowerCase()));
     if (!exe) return;
     for (const b of document.querySelectorAll(".telecharger")) {
       b.href = exe.browser_download_url;
-      b.title = exe.name;
+      b.title = `Version ${v.tag_name}`;
     }
   })
   .catch(() => {});
@@ -179,10 +122,7 @@ if (versions) lire(api + "?per_page=30")
       const lien = element("a", anglais ? "View on GitHub" : "Voir sur GitHub");
       lien.href = v.html_url;
       const corps = notes(v.body);
-      const infos = element("div"), droite = element("div", "", "corps");
-      infos.append(element("h2", `Version ${v.tag_name.replace(/^v/i, "")}`), date, lien);
-      droite.append(corps.childNodes.length ? corps : element("p", anglais ? "No notes for this version." : "Pas de notes pour cette version."));
-      a.append(infos, droite);
+      a.append(element("h2", `Version ${v.tag_name.replace(/^v/i, "")}`), date, corps.childNodes.length ? corps : element("p", anglais ? "No notes for this version." : "Pas de notes pour cette version."), lien);
       return a;
     }));
   })

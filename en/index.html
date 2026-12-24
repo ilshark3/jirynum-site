@@ -6,137 +6,141 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jirynum – Wallpaper manager for Windows</title>
 <meta name="description" content="All your wallpapers in one place, one shortcut away. A full-screen gallery for Windows 10 and 11.">
-<meta name="theme-color" content="#14171E">
-<meta property="og:title" content="Jirynum – Wallpaper manager for Windows">
-<meta property="og:description" content="All your wallpapers in one place, one shortcut away. A full-screen gallery for Windows 10 and 11.">
+<meta name="theme-color" content="#170F12">
+<meta property="og:title" content="Jirynum">
+<meta property="og:description" content="All your wallpapers in one place, one shortcut away.">
 <meta property="og:image" content="https://jirynum.freeboxos.fr/img/partage.jpg">
 <link rel="alternate" hreflang="fr" href="https://jirynum.freeboxos.fr/">
 <link rel="alternate" hreflang="en" href="https://jirynum.freeboxos.fr/en/">
 <link rel="icon" href="../img/icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css">
 </head>
-<body class="accueil">
+<body>
 <a class="skip" href="#contenu">Skip to content</a>
+
+<svg hidden>
+  <symbol id="i-dossier" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-etoile" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></symbol>
+  <symbol id="i-recent" viewBox="0 0 24 24"><path d="M4 5v4h4M4.6 9A8 8 0 1 1 4 13M12 8v4.5l3 1.8"/></symbol>
+  <symbol id="i-ecran" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M10.5 7.5v5l4-2.5z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="15.5" cy="9" r="1.6"/><path d="m5 17 5-6 3.5 4 1.8-2L19 17"/></symbol>
+  <symbol id="i-appareil" viewBox="0 0 24 24"><path d="M3 9a2 2 0 0 1 2-2h2.5L9 5h6l1.5 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-pile" viewBox="0 0 24 24"><path d="m12 4 9 4.5-9 4.5-9-4.5zM3 12.5l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"/></symbol>
+</svg>
+
 <header>
-  <a class="marque" href="./"><img src="../img/icone.svg" width="28" height="28" alt="">Jirynum</a>
+  <a class="marque" href="./"><img src="../img/icone.svg" width="30" height="30" alt="">Jirynum</a>
   <nav aria-label="Main navigation">
-    <a href="./" aria-current="page">Windows</a>
-    <a href="dotfile.html">Linux</a>
+    <a href="./" aria-current="page">Windows app</a>
+    <a href="dotfile.html">Linux dotfile</a>
     <a href="changelog.html">Changelog</a>
   </nav>
-  <a class="lien-github" href="https://github.com/ilshark3/jirynum-app">GitHub</a>
+  <a class="bouton discret" href="https://github.com/ilshark3/jirynum-app">GitHub</a>
 </header>
+
 <main id="contenu">
-  <section class="scene">
-    <picture>
-      <source media="(max-width:1099px)" srcset="../img/vallee.webp">
-      <img class="scene-fond" src="../img/bureau.webp" width="2511" height="1412" alt="A Windows desktop with the Jirynum window open on its theme picker" fetchpriority="high">
-    </picture>
-    <div class="scene-texte">
-      <h1>All your wallpapers, one <span class="touches"><kbd>Ctrl</kbd><kbd>W</kbd></span> away</h1>
-      <p>Jirynum opens a full-screen gallery on top of Windows. Your own images, Wallpaper Engine and Wallhaven, all in one place.</p>
-      <div class="actions">
-        <a class="bouton telecharger" href="https://github.com/ilshark3/jirynum-app/releases/latest">Download</a>
-        <a class="bouton second" href="dotfile.html">Linux version</a>
-      </div>
-      <p class="note"><span class="version"></span>Windows 10 and 11, with <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET Desktop 10</a></p>
+  <section class="accueil" id="haut">
+    <svg class="embleme" viewBox="0 0 360 260" aria-hidden="true">
+      <g class="carte c1"><rect x="90" y="50" width="180" height="150" rx="22"/></g>
+      <g class="carte c2"><rect x="90" y="50" width="180" height="150" rx="22"/></g>
+      <g class="carte c3">
+        <rect x="90" y="50" width="180" height="150" rx="22"/>
+        <circle class="soleil" cx="222" cy="95" r="16"/>
+        <path class="mont" d="m108 178 48-66 32 41 16-20 48 45z"/>
+      </g>
+    </svg>
+    <h1><span class="sr">Jirynum</span><span class="vague" aria-hidden="true"><i>J</i><i>i</i><i>r</i><i>y</i><i>n</i><i>u</i><i>m</i></span></h1>
+    <p class="accroche">All your wallpapers in one place, one shortcut away.</p>
+    <div class="choix" role="group" aria-label="Choose your system"><a href="./" aria-current="page">Windows</a><a href="dotfile.html">Linux</a></div>
+    <div class="actions">
+      <p class="touche"><kbd>Ctrl</kbd><kbd>W</kbd><span>opens the gallery</span></p>
+      <a class="bouton telecharger" href="https://github.com/ilshark3/jirynum-app/releases/latest">Download</a>
     </div>
-    <img class="scene-fenetre" src="../img/parametres.webp" width="1036" height="736" alt="" loading="lazy">
+    <p class="note"><span class="version"></span>For Windows 10 and 11, with <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET Desktop 10</a>.<br>Warning at launch? <a href="#smartscreen">Here's why</a>.</p>
   </section>
 
-  <section class="galerie">
-    <div class="entete">
-      <h2>A gallery, not a file explorer</h2>
-      <p>It opens on top of everything else. Browse your wallpapers with the arrow keys, and press Enter to apply the one you like.</p>
+  <section class="apercus" aria-label="App previews">
+    <div class="cadre">
+      <button class="fleche" id="prec" aria-label="Previous preview"><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button>
+      <img id="vue" src="../img/galerie.webp" width="1600" height="900" alt="The full-screen gallery, with source picker and search">
+      <button class="fleche" id="suiv" aria-label="Next preview"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>
     </div>
-    <button class="zoom" data-image="galerie" aria-label="Enlarge the gallery screenshot"><img src="../img/galerie.webp" width="2000" height="1125" loading="lazy" alt="The full-screen gallery, with the source menu open"></button>
-    <dl class="reperes">
-      <div><dt>All your sources</dt><dd>Local folder, favorites, recent, Wallpaper Engine, Wallhaven, Pexels and Unsplash.</dd></div>
-      <div><dt>Instant search</dt><dd>Sort, filter by dominant color, and online by resolution or orientation.</dd></div>
-      <div><dt>Several styles</dt><dd>Arc, Strips, Cards… The Tab key switches between them.</dd></div>
-    </dl>
+    <div class="onglets" id="onglets">
+      <button aria-pressed="true" data-img="galerie" data-theme="Cerise" data-alt="The full-screen gallery, with source picker and search">Gallery</button>
+      <button aria-pressed="false" data-img="parametres" data-theme="Encre" data-alt="Appearance settings, with the available themes">Themes</button>
+      <button aria-pressed="false" data-img="collections" data-theme="Océan" data-alt="The image collections download window">Collections</button>
+      <button aria-pressed="false" data-img="favoris" data-theme="Prune" data-alt="Favorites management, as an image grid">Favorites</button>
+    </div>
   </section>
 
-  <section class="duo">
-    <div class="texte">
-      <h2>Keep your favorites close</h2>
-      <p>Press <kbd>Ctrl</kbd><kbd>D</kbd> and the wallpaper joins your favorites, whether it comes from your drive, Wallpaper Engine or Wallhaven. You can then rotate through them automatically, without repeats.</p>
-    </div>
-    <button class="zoom" aria-label="Enlarge the favorites screenshot"><img src="../img/favoris.webp" width="1176" height="532" loading="lazy" alt="The favorites window"></button>
-  </section>
-
-  <section class="duo inverse">
-    <div class="texte">
-      <h2>Hundreds of wallpapers in one click</h2>
-      <p>Tick a GitHub collection and Jirynum downloads its images into your folder. Update or uninstall it whenever you like.</p>
-    </div>
-    <button class="zoom" aria-label="Enlarge the collections screenshot"><img src="../img/collections.webp" width="676" height="595" loading="lazy" alt="The list of collections to download"></button>
-  </section>
-
-  <section class="ecrans">
-    <div class="entete">
-      <h2>One monitor or more</h2>
-      <p>Span a single image across all your monitors, or give each one its own.</p>
-    </div>
-    <div class="moniteurs" id="moniteurs" data-mode="etendre" role="img" aria-label="Two monitors side by side">
-      <div class="moniteur"><div class="dalle"><i class="un"></i></div></div>
-      <div class="moniteur"><div class="dalle"><i class="deux"></i><i class="autre"></i></div></div>
-    </div>
-    <div class="segments" id="modes" role="group" aria-label="Display">
-      <button data-mode="etendre" aria-pressed="true">Span</button><button data-mode="differents" aria-pressed="false">One per monitor</button>
-    </div>
-    <p class="note">You can also set one folder for the day and another for the night, at the times you choose.</p>
-  </section>
-
-  <section class="themes" id="themes">
-    <div class="texte">
-      <h2>Colors follow your wallpaper</h2>
-      <p>Jirynum takes its colors from the image on screen, just as this page does with the valley at the top. Prefer to choose? Try a fixed theme and the site changes with you.</p>
-    </div>
-    <div class="palette" id="palette"></div>
-  </section>
-
-  <section class="raccourcis" id="raccourcis">
-    <div class="entete">
-      <h2>Everything from the keyboard</h2>
-      <p class="aide-clavier">Hover a shortcut, or press your own keys.</p>
-    </div>
-    <div class="clavier" id="clavier" aria-hidden="true"></div>
-    <ul class="liste-raccourcis">
-        <li tabindex="0" data-touches="Ctrl W"><span class="touches"><kbd>Ctrl</kbd><kbd>W</kbd></span><span>Open the gallery, anywhere in Windows</span></li>
-        <li tabindex="0" data-touches="Ctrl Alt N"><span class="touches"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>N</kbd></span><span>Next wallpaper, without opening the gallery</span></li>
-        <li tabindex="0" data-touches="Ctrl Alt B"><span class="touches"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>B</kbd></span><span>Previous wallpaper</span></li>
-        <li tabindex="0" data-touches="← →"><span class="touches"><kbd>←</kbd><kbd>→</kbd></span><span>Browse</span></li>
-        <li tabindex="0" data-touches="Entrée"><span class="touches"><kbd>Enter</kbd></span><span>Apply</span></li>
-        <li tabindex="0" data-touches="Ctrl D"><span class="touches"><kbd>Ctrl</kbd><kbd>D</kbd></span><span>Add to or remove from favorites</span></li>
-        <li tabindex="0" data-touches="Ctrl R"><span class="touches"><kbd>Ctrl</kbd><kbd>R</kbd></span><span>Random wallpaper</span></li>
-        <li tabindex="0" data-touches="Ctrl F"><span class="touches"><kbd>Ctrl</kbd><kbd>F</kbd></span><span>Search</span></li>
+  <section id="sources">
+    <h2>All your sources together</h2>
+    <ul class="grille">
+      <li><svg><use href="#i-dossier"/></svg>Local folder</li>
+      <li><svg><use href="#i-etoile"/></svg>Favorites</li>
+      <li><svg><use href="#i-recent"/></svg>Recent</li>
+      <li><svg><use href="#i-ecran"/></svg>Wallpaper Engine</li>
+      <li><svg><use href="#i-globe"/></svg>Wallhaven</li>
+      <li><svg><use href="#i-photo"/></svg>Pexels</li>
+      <li><svg><use href="#i-appareil"/></svg>Unsplash</li>
+      <li><svg><use href="#i-pile"/></svg>GitHub collections</li>
     </ul>
   </section>
 
-  <section class="installation" id="installation">
-    <h2>Set up in three steps</h2>
+  <section id="themes">
+    <h2>Try the themes</h2>
+    <p class="intro">These are the app's fixed themes. Click one and the page changes color. Jirynum can also take its colors from your wallpaper.</p>
+    <div class="palette" id="palette"></div>
+  </section>
+
+  <section id="fonctions">
+    <h2>What Jirynum does for you</h2>
+    <dl class="fonctions">
+      <div><dt>Automatic rotation</dt><dd>From your folder or your favorites, in random order without repeats.</dd></div>
+      <div><dt>Day and night</dt><dd>One folder for the day, another for the night, at the times you choose.</dd></div>
+      <div><dt>Multiple monitors</dt><dd>A different image on each monitor, or one spanning them all.</dd></div>
+      <div><dt>Search and filters</dt><dd>Instant search, sorting and dominant color. Online, filter by resolution and orientation too.</dd></div>
+      <div><dt>Three gallery styles</dt><dd>Arc, Strips or Cards. The Tab key switches between them.</dd></div>
+      <div><dt>Animations and sounds</dt><dd>Wallpaper crossfades and mechanical keyboard sounds, all adjustable.</dd></div>
+    </dl>
+  </section>
+
+  <section id="raccourcis">
+    <h2>Everything from the keyboard</h2>
+    <table>
+      <thead class="sr"><tr><th>Key</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><kbd>Ctrl</kbd><kbd>W</kbd></th><td>Open the gallery, anywhere in Windows</td></tr>
+        <tr><th scope="row"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>N</kbd></th><td>Next wallpaper, without opening the gallery</td></tr>
+        <tr><th scope="row"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>B</kbd></th><td>Previous wallpaper</td></tr>
+        <tr><th scope="row"><kbd>Enter</kbd></th><td>Apply the selected wallpaper</td></tr>
+        <tr><th scope="row"><kbd>Ctrl</kbd><kbd>D</kbd></th><td>Add to or remove from favorites</td></tr>
+        <tr><th scope="row"><kbd>Ctrl</kbd><kbd>R</kbd></th><td>Random wallpaper</td></tr>
+        <tr><th scope="row"><kbd>Ctrl</kbd><kbd>F</kbd></th><td>Search</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Global shortcuts can be changed in Settings › Shortcuts.</p>
+  </section>
+
+  <section id="installation">
+    <h2>Installation</h2>
     <ol class="etapes">
-      <li><h3>Download</h3><p>Get the <code>.exe</code> file of the latest version. You also need the <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET Desktop 10 runtime</a>.</p></li>
-      <li><h3>Run it</h3><p>A setup wizard installs it and offers to start it with Windows.</p></li>
-      <li><h3>Open the gallery</h3><p>Press <kbd>Ctrl</kbd><kbd>W</kbd>, anywhere in Windows.</p></li>
+      <li>Download the <code>.exe</code> file of the latest version.</li>
+      <li>Install the <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET Desktop 10 runtime</a> if you don't have it yet.</li>
+      <li>Run the file: a setup wizard installs it and offers to start it with Windows.</li>
+      <li>Press <kbd>Ctrl</kbd><kbd>W</kbd> to open the gallery.</li>
     </ol>
-    <a class="bouton telecharger" href="https://github.com/ilshark3/jirynum-app/releases/latest">Download Jirynum</a>
-    <div class="questions">
-      <details id="smartscreen"><summary>Windows says “Windows protected your PC”</summary><p>This message may appear the first time you run it, because the program isn't signed. Click “More info”, then “Run anyway”. The <a href="https://github.com/ilshark3/jirynum-app">source code</a> is there to read.</p></details>
-      <details><summary>How do updates work?</summary><p>When a new version is out, an “Update” button appears in the settings and in the icon menu.</p></details>
-      <details><summary>Ctrl+W gets in my way</summary><p>Every global shortcut can be changed in Settings, then Shortcuts.</p></details>
-      <details><summary>Where are my settings?</summary><p>Everything is in the <code>%APPDATA%\WallSwitch</code> folder: settings, favorites, history and cache.</p></details>
-    </div>
+    <p class="encart" id="smartscreen"><strong>“Windows protected your PC”?</strong> This message may appear the first time you run it, because the program isn't signed. Click <em>More info</em>, then <em>Run anyway</em>. The <a href="https://github.com/ilshark3/jirynum-app">source code</a> is open to read.</p>
+    <p class="centre"><a class="bouton telecharger" href="https://github.com/ilshark3/jirynum-app/releases/latest">Download Jirynum</a></p>
   </section>
 </main>
+
 <footer>
-  <p>Jirynum</p>
-  <nav aria-label="Links">
-    <a href="https://github.com/ilshark3/jirynum-app">App source</a>
-    <a href="https://github.com/ilshark3/jirynum-dotfile">Dotfile source</a>
-    <a href="https://github.com/ilshark3/jirynum-app/issues">Report an issue</a>
-  </nav>
+  <span>Jirynum</span>
+  <a href="https://github.com/ilshark3/jirynum-app">App source</a>
+  <a href="https://github.com/ilshark3/jirynum-dotfile">Dotfile source</a>
+  <a href="https://github.com/ilshark3/jirynum-app/issues">Report an issue</a>
 </footer>
 <script src="../script.js"></script>
 </body>
