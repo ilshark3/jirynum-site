@@ -13,7 +13,7 @@ DOT = "https://github.com/ilshark3/jirynum-dotfile"
 PAGES = {
     "index": dict(en="index", theme="Cerise", gh=APP,
         titre="[[Jirynum – Gestionnaire de fonds d'écran pour Windows||Jirynum – Wallpaper manager for Windows]]",
-        desc="[[Tous tes fonds d'écran au même endroit, à un raccourci de distance. Une galerie plein écran pour Windows 10 et 11.||All your wallpapers in one place, one shortcut away. A full-screen gallery for Windows 10 and 11.]]",
+        desc="[[Une application de gestion de fond d'écran style shell Linux mais pour Windows.||A wallpaper manager app in the style of a Linux shell, but for Windows.]]",
         clavier=("[[Tout au clavier||Everything from the keyboard]]", "[[Touche une ligne pour voir son raccourci, ou appuie sur ton propre clavier.||Point at a line to see its shortcut, or press your own keys.]]", [
             ("Ctrl W", "[[Ouvrir la galerie, partout dans Windows||Open the gallery, anywhere in Windows]]"),
             ("Ctrl Alt N", "[[Fond suivant, sans ouvrir la galerie||Next wallpaper, without opening the gallery]]"),
