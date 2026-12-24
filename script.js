@@ -2,26 +2,41 @@ const anglais = document.documentElement.lang === "en";
 const themesEn = { "Encre": "Ink", "Forêt": "Forest", "Océan": "Ocean", "Prune": "Plum", "Braise": "Ember", "Minuit": "Midnight", "Café": "Coffee", "Ardoise": "Slate", "Cerise": "Cherry", "Papier": "Paper", "Lin": "Linen", "Sable": "Sand", "Menthe": "Mint", "Ciel": "Sky", "Rose poudré": "Powder pink", "Lavande": "Lavender" };
 const palette = document.getElementById("palette");
 
-function choisir(nom) {
-  appliquer(nom);
+// La nouvelle couleur se répand depuis l'endroit cliqué
+let onde;
+function choisir(nom, e) {
+  const racine = document.documentElement;
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion:reduce)").matches) appliquer(nom);
+  else {
+    const c = e.currentTarget.getBoundingClientRect();
+    // Au clavier, un clic n'a pas de position : on part du centre du bouton
+    const x = e.detail ? e.clientX : c.x + c.width / 2, y = e.detail ? e.clientY : c.y + c.height / 2;
+    racine.style.setProperty("--x", `${x}px`);
+    racine.style.setProperty("--y", `${y}px`);
+    racine.style.setProperty("--r", `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`);
+    racine.classList.add("teinte");
+    const t = onde = document.startViewTransition(() => appliquer(nom));
+    t.ready.catch(() => {});
+    t.finished.finally(() => { if (t === onde) racine.classList.remove("teinte"); });
+  }
   try { localStorage.theme = nom; } catch {}
 }
-function auHasard() {
+function auHasard(e) {
   const fond = document.documentElement.style.getPropertyValue("--fond");
   const autres = Object.keys(themes).filter(n => themes[n][0] !== fond);
-  choisir(autres[Math.floor(Math.random() * autres.length)]);
+  choisir(autres[Math.floor(Math.random() * autres.length)], e);
 }
 
 if (palette) for (const [nom, c] of Object.entries(themes)) {
   const b = document.createElement("button");
-  const trait = document.createElement("span");
-  trait.style.background = c[5];
+  // L'emblème de Jirynum, dans les couleurs du thème
+  b.innerHTML = `<svg viewBox="0 0 168 84" aria-hidden="true" style="background:${c[2]}"><circle cx="122" cy="26" r="9" fill="${c[5]}"/><path d="m22 84 38-50 25 31 13-15 37 34z" fill="${c[3]}"/></svg>`;
   b.style.background = c[0];
   b.style.color = c[3];
   b.dataset.nom = nom;
   b.setAttribute("aria-pressed", c[0] === document.documentElement.style.getPropertyValue("--fond"));
-  b.append(trait, anglais && themesEn[nom] || nom);
-  b.onclick = () => choisir(nom);
+  b.append(anglais && themesEn[nom] || nom);
+  b.onclick = e => choisir(nom, e);
   palette.append(b);
 }
 if (palette) {
@@ -88,16 +103,20 @@ if (clavier) {
     clavier.append(d);
   }
   const allumer = (nom, oui) => touches[nom]?.forEach(b => b.classList.toggle("allume", oui));
-  const eteindre = () => Object.keys(touches).forEach(n => allumer(n, false));
+  let active;
+  const eteindre = () => {
+    Object.keys(touches).forEach(n => allumer(n, false));
+    active?.classList.remove("actif");
+    active = null;
+  };
   // Une seule touche Ctrl, Maj ou Alt suffit pour montrer un raccourci
-  const montrer = l => { eteindre(); l.dataset.touches.split(" ").forEach(n => touches[n]?.[0].classList.add("allume")); };
-  for (const l of lignes) {
-    l.onpointerenter = l.onfocus = l.onclick = () => montrer(l);
-    l.onpointerleave = l.onblur = eteindre;
-  }
+  const montrer = l => { eteindre(); active = l; l.classList.add("actif"); l.dataset.touches.split(" ").forEach(n => touches[n]?.[0].classList.add("allume")); };
+  for (const l of lignes) l.onpointerenter = l.onfocus = l.onclick = () => montrer(l);
+  // Le premier raccourci est montré d'office, le dernier survolé reste allumé
+  montrer(lignes[0]);
   const reelles = { Control: "Ctrl", Shift: "Maj", Alt: "Alt", AltGraph: "Alt", Meta: "Super", Enter: "Entrée", Escape: "Échap", Backspace: "Retour", " ": "Espace", CapsLock: "Verr", ArrowLeft: "←", ArrowRight: "→" };
   const nomDe = e => reelles[e.key] ?? (e.key.length === 1 ? e.key.toUpperCase() : e.key);
-  addEventListener("keydown", e => allumer(nomDe(e), true));
+  addEventListener("keydown", e => { if (active) eteindre(); allumer(nomDe(e), true); });
   addEventListener("keyup", e => allumer(nomDe(e), false));
   addEventListener("blur", eteindre);
 }

@@ -26,6 +26,7 @@ function appliquer(nom) {
   const style = document.documentElement.style;
   themes[nom].forEach((c, i) => style.setProperty(noms[i], c));
   style.setProperty("--sur-accent", clairs.includes(nom) ? "#FFFFFF" : "#141416");
+  style.colorScheme = clairs.includes(nom) ? "light" : "dark";
   document.querySelector("meta[name=theme-color]").content = themes[nom][0];
   for (const b of document.querySelectorAll("#palette [data-nom]")) b.setAttribute("aria-pressed", b.dataset.nom === nom);
 }

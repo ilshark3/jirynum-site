@@ -47,9 +47,10 @@ def clavier(titre, aide, lignes):
     items = "\n".join(
         f'        <tr tabindex="0" data-touches="{t}"><th scope="row">' + "".join(f"<kbd>{NOMS.get(k, k)}</kbd>" for k in t.split()) + f"</th><td>{d}</td></tr>"
         for t, d in lignes)
-    return f"""  <section id="raccourcis">
+    return f"""  <section id="raccourcis" class="bande">
     <h2>{titre}</h2>
     <p class="intro">{aide}</p>
+    <div class="duo">
     <div class="clavier" id="clavier" aria-hidden="true"></div>
     <table>
       <thead class="sr"><tr><th>[[Touche||Key]]</th><th>Action</th></tr></thead>
@@ -57,6 +58,7 @@ def clavier(titre, aide, lignes):
 {items}
       </tbody>
     </table>
+    </div>
   </section>
 """
 
@@ -84,5 +86,7 @@ for nom, p in PAGES.items():
         page = page.replace("{" + cle + "}", v)
     for langue, racine, sortie in ((1, "", SITE / f"{nom}.html"), (2, "../", SITE / "en" / f"{p['en']}.html")):
         texte = re.sub(r"\[\[(.*?)\|\|(.*?)\]\]", lambda m: m[langue], page, flags=re.S).replace("{R}", racine)
+        if langue == 1:  # espaces insécables devant « ? » et dans les guillemets
+            texte = texte.replace(" ?", "\u00a0?").replace("« ", "«\u00a0").replace(" »", "\u00a0»")
         assert "[[" not in texte and "||" not in texte, sortie
         sortie.write_text(texte)
