@@ -2,7 +2,7 @@
 <html lang="fr" data-theme="Forêt">
 <head>
 <meta charset="utf-8">
-<script src="langue.js?v=dc7e626e"></script>
+<script src="langue.js?v=80173315"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jirynum pour Linux – Shell Wayland</title>
 <meta name="description" content="Un shell Wayland fait avec Quickshell, avec la galerie de fonds d'écran de Jirynum.">
@@ -13,15 +13,19 @@
 <link rel="alternate" hreflang="fr" href="https://jirynum.freeboxos.fr/dotfile.html">
 <link rel="alternate" hreflang="en" href="https://jirynum.freeboxos.fr/en/dotfile.html">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=dc7e626e">
+<link rel="stylesheet" href="style.css?v=80173315">
+<script src="themes.js?v=80173315"></script>
+<link rel="prefetch" href="./">
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header>
   <a class="marque" href="./"><img src="img/icone.svg" width="30" height="30" alt="">Jirynum</a>
   <nav aria-label="Navigation principale">
-    <a href="./">Appli Windows</a>
-    <a href="dotfile.html" aria-current="page">Dotfile Linux</a>
+    <div class="systeme" role="group" aria-label="Choisir ton système">
+      <a href="./"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Windows</span></a>
+      <a href="dotfile.html" aria-current="page"><span><svg class="trait" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 7 5 5-5 5M12.5 17H19"/></svg>Linux</span></a>
+    </div>
     <a href="nouveautes.html">Nouveautés</a>
   </nav>
   <a class="bouton discret" href="https://github.com/ilshark3/jirynum-dotfile">GitHub</a>
@@ -46,7 +50,6 @@
     </svg></button>
     <h1>Jirynum <span class="accent">pour Linux</span></h1>
     <p class="accroche">Un shell Wayland complet, avec la galerie de l'appli dedans.</p>
-    <div class="choix" role="group" aria-label="Choisir ton système"><a href="./">Windows</a><a href="dotfile.html" aria-current="page">Linux</a></div>
     <div class="actions">
       <p class="touche"><kbd>Super</kbd><kbd>Maj</kbd><kbd>W</kbd><span>ouvre la galerie</span></p>
       <a class="bouton" href="https://github.com/ilshark3/jirynum-dotfile">Voir le code</a>
@@ -132,6 +135,6 @@
   <a href="https://github.com/ilshark3/jirynum-dotfile">Code du dotfile</a>
   <a href="https://github.com/ilshark3/jirynum-app/issues">Signaler un problème</a>
 </footer>
-<script src="script.js?v=dc7e626e"></script>
+<script src="script.js?v=80173315"></script>
 </body>
 </html>

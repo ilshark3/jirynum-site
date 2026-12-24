@@ -62,7 +62,7 @@ def clavier(titre, aide, lignes):
 
 
 # Change dès qu'un script ou le style change : les navigateurs rechargent alors les fichiers au lieu de garder les anciens
-version = hashlib.sha256(b"".join((SITE / f).read_bytes() for f in ("langue.js", "style.css", "script.js", "modifier.js"))).hexdigest()[:8]
+version = hashlib.sha256(b"".join((SITE / f).read_bytes() for f in ("langue.js", "style.css", "script.js", "themes.js"))).hexdigest()[:8]
 base = (ICI / "base.html").read_text().replace("{VERSION}", version)
 (SITE / "en").mkdir(exist_ok=True)
 for nom, p in PAGES.items():
@@ -71,6 +71,9 @@ for nom, p in PAGES.items():
                    URLFR="" if nom == "index" else nom + ".html", URLEN="" if nom == "index" else p["en"] + ".html")
     for i, n in enumerate(PAGES):
         valeurs[f"A{i}"] = ' aria-current="page"' if n == nom else ""
+    # L'autre système est chargé d'avance : le passage de l'un à l'autre est immédiat
+    autre = {"index": "dotfile.html", "dotfile": "./"}.get(nom)
+    valeurs["PRECHARGE"] = f'<link rel="prefetch" href="{autre}">' if autre else ""
     page = base
     for cle, v in valeurs.items():
         page = page.replace("{" + cle + "}", v)

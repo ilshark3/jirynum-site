@@ -14,7 +14,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--fond) 88%,transparent);backdrop-filter:blur(12px);transition:background-color .4s;display:flex;align-items:center;gap:32px;padding:16px 32px}
 .marque{display:flex;align-items:center;gap:12px;color:var(--texte);font-weight:700;font-size:20px;text-decoration:none}
-nav{display:flex;gap:28px;margin-right:auto}
+nav{display:flex;align-items:center;gap:28px;margin-right:auto}
 nav a{color:var(--texte);text-decoration:none;padding:6px 0}
 nav a:hover{color:var(--accent)}
 
@@ -145,11 +145,25 @@ details p{padding:0 24px 20px;color:var(--texte2)}
 footer{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;padding:32px 24px;background:var(--panneau);color:var(--texte2)}
 footer a{color:var(--texte)}
 
-.choix{display:inline-flex;gap:4px;padding:5px;margin-bottom:24px;border-radius:12px;background:var(--fond);box-shadow:0 0 0 1px color-mix(in srgb,var(--texte) 16%,transparent)}
-.choix a{padding:8px 22px;border-radius:8px;color:var(--texte2);text-decoration:none}
-.choix a:hover{color:var(--texte)}
-.choix [aria-current],.choix [aria-current]:hover{background:var(--champ);color:var(--texte);font-weight:650}
-nav [aria-current]{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:8px}
+/* Sélecteur Windows / Linux */
+.systeme{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--panneau);box-shadow:0 0 0 1px color-mix(in srgb,var(--texte) 14%,transparent);transition:background-color .4s}
+.systeme a{position:relative;z-index:0;padding:7px 16px;border-radius:9px;color:var(--texte2);font-weight:650;white-space:nowrap}
+.systeme a:hover{color:var(--texte)}
+.systeme span{display:flex;align-items:center;gap:8px}
+.systeme svg{width:17px;height:17px;fill:currentColor}
+.systeme .trait{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.systeme [aria-current],.systeme [aria-current]:hover{color:var(--sur-accent);text-decoration:none}
+.systeme [aria-current]::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:9px;background:var(--accent);transition:background-color .4s;view-transition-name:pastille}
+
+/* Passage d'une page à l'autre : la pastille glisse, l'emblème et le titre se fondent */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+header{view-transition-name:entete}
+.systeme a:first-child span{view-transition-name:windows}
+.systeme a:last-child span{view-transition-name:linux}
+.embleme{view-transition-name:embleme}
+.accueil h1{view-transition-name:titre;width:fit-content;margin-inline:auto}
+::view-transition-group(*){animation-duration:.35s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+nav>[aria-current]{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:8px}
 
 /* Page dotfile */
 .accent{color:var(--accent)}
@@ -223,4 +237,5 @@ code{font-family:"Cascadia Mono",Consolas,ui-monospace,monospace;font-size:.88em
   .onglets{gap:0}.onglets button{padding:10px 9px;font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
+@media(max-width:380px){.systeme a{padding:6px 10px}.systeme span{gap:6px}.systeme svg{width:15px;height:15px}}
 @media(max-width:360px){.cinq code{font-size:10.5px}.cinq li,.grille li{min-width:0}.touche{flex-wrap:wrap}nav{font-size:14px;gap:4px}.fonctions,dd{overflow-wrap:anywhere}tbody th{padding-right:8px}kbd{padding:6px 7px;margin-right:2px}}
