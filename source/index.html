@@ -1,0 +1,85 @@
+  <section class="scene">
+    <picture>
+      <source media="(max-width:1099px)" srcset="{R}img/vallee.webp">
+      <img class="scene-fond" src="{R}img/bureau.webp" width="2511" height="1412" alt="[[Un bureau Windows avec la fenêtre de Jirynum ouverte sur le choix des thèmes||A Windows desktop with the Jirynum window open on its theme picker]]" fetchpriority="high">
+    </picture>
+    <div class="scene-texte">
+      <h1>[[Tous tes fonds d'écran, à un <span class="touches"><kbd>Ctrl</kbd><kbd>W</kbd></span> de distance||All your wallpapers, one <span class="touches"><kbd>Ctrl</kbd><kbd>W</kbd></span> away]]</h1>
+      <p>[[Jirynum ouvre une galerie plein écran par-dessus Windows. Tes images, Wallpaper Engine et Wallhaven y sont réunis.||Jirynum opens a full-screen gallery on top of Windows. Your own images, Wallpaper Engine and Wallhaven, all in one place.]]</p>
+      <div class="actions">
+        <a class="bouton telecharger" href="https://github.com/ilshark3/jirynum-app/releases/latest">[[Télécharger||Download]]</a>
+        <a class="bouton second" href="dotfile.html">[[Version Linux||Linux version]]</a>
+      </div>
+      <p class="note"><span class="version"></span>[[Windows 10 et 11, avec||Windows 10 and 11, with]] <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET Desktop 10</a></p>
+    </div>
+    <img class="scene-fenetre" src="{R}img/parametres.webp" width="1036" height="736" alt="" loading="lazy">
+  </section>
+
+  <section class="galerie">
+    <div class="entete">
+      <h2>[[Une galerie, pas un explorateur de fichiers||A gallery, not a file explorer]]</h2>
+      <p>[[Elle s'ouvre par-dessus tout le reste, tu parcours tes fonds aux flèches, et Entrée applique celui qui te plaît.||It opens on top of everything else. Browse your wallpapers with the arrow keys, and press Enter to apply the one you like.]]</p>
+    </div>
+    <button class="zoom" data-image="galerie" aria-label="[[Agrandir la capture de la galerie||Enlarge the gallery screenshot]]"><img src="{R}img/galerie.webp" width="2000" height="1125" loading="lazy" alt="[[La galerie plein écran, avec le menu des sources ouvert||The full-screen gallery, with the source menu open]]"></button>
+    <dl class="reperes">
+      <div><dt>[[Toutes tes sources||All your sources]]</dt><dd>[[Dossier local, favoris, récents, Wallpaper Engine, Wallhaven, Pexels et Unsplash.||Local folder, favorites, recent, Wallpaper Engine, Wallhaven, Pexels and Unsplash.]]</dd></div>
+      <div><dt>[[Recherche instantanée||Instant search]]</dt><dd>[[Trie, filtre par couleur dominante, et en ligne par résolution ou orientation.||Sort, filter by dominant color, and online by resolution or orientation.]]</dd></div>
+      <div><dt>[[Plusieurs styles||Several styles]]</dt><dd>[[Arc, Bandes, Cartes… La touche Tab passe de l'un à l'autre.||Arc, Strips, Cards… The Tab key switches between them.]]</dd></div>
+    </dl>
+  </section>
+
+  <section class="duo">
+    <div class="texte">
+      <h2>[[Tes préférés restent sous la main||Keep your favorites close]]</h2>
+      <p>[[Un <kbd>Ctrl</kbd><kbd>D</kbd> et le fond rejoint tes favoris, qu'il vienne de ton disque, de Wallpaper Engine ou de Wallhaven. Tu peux ensuite les faire défiler automatiquement, sans répétition.||Press <kbd>Ctrl</kbd><kbd>D</kbd> and the wallpaper joins your favorites, whether it comes from your drive, Wallpaper Engine or Wallhaven. You can then rotate through them automatically, without repeats.]]</p>
+    </div>
+    <button class="zoom" aria-label="[[Agrandir la capture des favoris||Enlarge the favorites screenshot]]"><img src="{R}img/favoris.webp" width="1176" height="532" loading="lazy" alt="[[La fenêtre des favoris||The favorites window]]"></button>
+  </section>
+
+  <section class="duo inverse">
+    <div class="texte">
+      <h2>[[Des centaines de fonds en un clic||Hundreds of wallpapers in one click]]</h2>
+      <p>[[Coche une collection GitHub, Jirynum télécharge ses images dans ton dossier. Tu peux la mettre à jour ou la désinstaller quand tu veux.||Tick a GitHub collection and Jirynum downloads its images into your folder. Update or uninstall it whenever you like.]]</p>
+    </div>
+    <button class="zoom" aria-label="[[Agrandir la capture des collections||Enlarge the collections screenshot]]"><img src="{R}img/collections.webp" width="676" height="595" loading="lazy" alt="[[La liste des collections à télécharger||The list of collections to download]]"></button>
+  </section>
+
+  <section class="ecrans">
+    <div class="entete">
+      <h2>[[Un écran ou plusieurs||One monitor or more]]</h2>
+      <p>[[Étends une seule image sur tous tes écrans, ou donne à chacun la sienne.||Span a single image across all your monitors, or give each one its own.]]</p>
+    </div>
+    <div class="moniteurs" id="moniteurs" data-mode="etendre" role="img" aria-label="[[Deux écrans côte à côte||Two monitors side by side]]">
+      <div class="moniteur"><div class="dalle"><i class="un"></i></div></div>
+      <div class="moniteur"><div class="dalle"><i class="deux"></i><i class="autre"></i></div></div>
+    </div>
+    <div class="segments" id="modes" role="group" aria-label="[[Affichage||Display]]">
+      <button data-mode="etendre" aria-pressed="true">[[Étendre||Span]]</button><button data-mode="differents" aria-pressed="false">[[Une image par écran||One per monitor]]</button>
+    </div>
+    <p class="note">[[Et si tu veux, un dossier pour le jour et un autre pour la nuit, aux heures que tu choisis.||You can also set one folder for the day and another for the night, at the times you choose.]]</p>
+  </section>
+
+  <section class="themes" id="themes">
+    <div class="texte">
+      <h2>[[Les couleurs suivent ton fond||Colors follow your wallpaper]]</h2>
+      <p>[[Jirynum tire ses couleurs de l'image affichée, comme cette page le fait avec la vallée tout en haut. Tu préfères choisir ? Essaie un thème fixe, le site change avec toi.||Jirynum takes its colors from the image on screen, just as this page does with the valley at the top. Prefer to choose? Try a fixed theme and the site changes with you.]]</p>
+    </div>
+    <div class="palette" id="palette"></div>
+  </section>
+
+{CLAVIER}
+  <section class="installation" id="installation">
+    <h2>[[Installé en trois étapes||Set up in three steps]]</h2>
+    <ol class="etapes">
+      <li><h3>[[Télécharge||Download]]</h3><p>[[Prends le fichier <code>.exe</code> de la dernière version. Il te faut aussi le <a href="https://dotnet.microsoft.com/download/dotnet/10.0">runtime .NET Desktop 10</a>.||Get the <code>.exe</code> file of the latest version. You also need the <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET Desktop 10 runtime</a>.]]</p></li>
+      <li><h3>[[Lance le fichier||Run it]]</h3><p>[[Un assistant l'installe et propose le démarrage avec Windows.||A setup wizard installs it and offers to start it with Windows.]]</p></li>
+      <li><h3>[[Ouvre la galerie||Open the gallery]]</h3><p>[[Appuie sur||Press]] <kbd>Ctrl</kbd><kbd>W</kbd>[[, où que tu sois dans Windows.||, anywhere in Windows.]]</p></li>
+    </ol>
+    <a class="bouton telecharger" href="https://github.com/ilshark3/jirynum-app/releases/latest">[[Télécharger Jirynum||Download Jirynum]]</a>
+    <div class="questions">
+      <details id="smartscreen"><summary>[[Windows affiche « Windows a protégé votre ordinateur »||Windows says “Windows protected your PC”]]</summary><p>[[Ce message peut apparaître au premier lancement, car le programme n'est pas signé. Clique sur « Informations complémentaires », puis sur « Exécuter quand même ». Le <a href="https://github.com/ilshark3/jirynum-app">code source</a> est consultable.||This message may appear the first time you run it, because the program isn't signed. Click “More info”, then “Run anyway”. The <a href="https://github.com/ilshark3/jirynum-app">source code</a> is there to read.]]</p></details>
+      <details><summary>[[Comment se font les mises à jour ?||How do updates work?]]</summary><p>[[Quand une version sort, un bouton « Mettre à jour » apparaît dans les paramètres et dans le menu de l'icône.||When a new version is out, an “Update” button appears in the settings and in the icon menu.]]</p></details>
+      <details><summary>[[Le raccourci Ctrl+W me gêne||Ctrl+W gets in my way]]</summary><p>[[Tous les raccourcis globaux se changent dans Paramètres, puis Raccourcis.||Every global shortcut can be changed in Settings, then Shortcuts.]]</p></details>
+      <details><summary>[[Où sont mes réglages ?||Where are my settings?]]</summary><p>[[Tout est dans le dossier||Everything is in the]] <code>%APPDATA%\WallSwitch</code>[[ : réglages, favoris, historique et cache.|| folder: settings, favorites, history and cache.]]</p></details>
+    </div>
+  </section>

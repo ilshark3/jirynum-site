@@ -1,75 +1,80 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="Forêt">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <script src="langue.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jirynum pour Linux – Shell Wayland</title>
-<meta name="description" content="Le dotfile Jirynum : un shell Wayland fait avec Quickshell, avec la galerie de fonds d'écran de l'appli.">
-<meta name="theme-color" content="#170F12">
+<meta name="description" content="Un shell Wayland fait avec Quickshell, avec la galerie de fonds d'écran de Jirynum.">
+<meta name="theme-color" content="#14171E">
+<meta property="og:title" content="Jirynum pour Linux – Shell Wayland">
+<meta property="og:description" content="Un shell Wayland fait avec Quickshell, avec la galerie de fonds d'écran de Jirynum.">
+<meta property="og:image" content="https://jirynum.freeboxos.fr/img/partage.jpg">
 <link rel="alternate" hreflang="fr" href="https://jirynum.freeboxos.fr/dotfile.html">
 <link rel="alternate" hreflang="en" href="https://jirynum.freeboxos.fr/en/dotfile.html">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="linux">
 <a class="skip" href="#contenu">Aller au contenu</a>
-
 <header>
-  <a class="marque" href="./"><img src="img/icone.svg" width="30" height="30" alt="">Jirynum</a>
+  <a class="marque" href="./"><img src="img/icone.svg" width="28" height="28" alt="">Jirynum</a>
   <nav aria-label="Navigation principale">
-    <a href="./">Appli Windows</a>
-    <a href="dotfile.html" aria-current="page">Dotfile Linux</a>
+    <a href="./">Windows</a>
+    <a href="dotfile.html" aria-current="page">Linux</a>
     <a href="nouveautes.html">Nouveautés</a>
   </nav>
-  <a class="bouton discret" href="https://github.com/ilshark3/jirynum-dotfile">GitHub</a>
+  <a class="lien-github" href="https://github.com/ilshark3/jirynum-dotfile">GitHub</a>
 </header>
-
 <main id="contenu">
-  <section class="accueil">
-    <svg class="embleme" viewBox="0 0 360 260" aria-hidden="true">
-      <g class="carte"><rect x="50" y="30" width="260" height="180" rx="20"/></g>
-      <rect class="barre" x="68" y="47" width="224" height="16" rx="8"/>
-      <circle class="point" cx="78" cy="55" r="3.5"/><circle class="point" cx="90" cy="55" r="3.5"/><circle class="point" cx="102" cy="55" r="3.5"/>
-      <g class="tuiles"><rect class="t1" x="68" y="73" width="122" height="120" rx="9"/><rect class="t2" x="200" y="73" width="92" height="55" rx="9"/><rect class="t3" x="200" y="138" width="92" height="55" rx="9"/></g>
-      <path class="pied" d="M180 212v24M138 238h84"/>
-    </svg>
-    <h1>Jirynum <span class="accent">pour Linux</span></h1>
-    <p class="accroche">Un shell Wayland complet, avec la galerie de l'appli dedans.</p>
-    <div class="choix" role="group" aria-label="Choisir ton système"><a href="./">Windows</a><a href="dotfile.html" aria-current="page">Linux</a></div>
-    <div class="actions">
-      <p class="touche"><kbd>Super</kbd><kbd>Maj</kbd><kbd>W</kbd><span>ouvre la galerie</span></p>
-      <a class="bouton" href="https://github.com/ilshark3/jirynum-dotfile">Voir le code</a>
+  <section class="shell">
+    <div class="texte">
+      <h1>Le bureau Linux qui va avec</h1>
+      <p class="chapo">Un shell Wayland complet, fait avec Quickshell, où la galerie de Jirynum s'ouvre d'un <span class="touches"><kbd>Super</kbd><kbd>Maj</kbd><kbd>W</kbd></span></p>
+      <div class="actions">
+        <a class="bouton" href="https://github.com/ilshark3/jirynum-dotfile">Voir le code</a>
+        <a class="bouton second" href="#recuperer">Le récupérer</a>
+      </div>
+      <p class="note">Fork de <a href="https://github.com/ilyamiro/serpantinum">Serpantinum</a>, créé par ilyamiro, sous licence AGPL-3.0</p>
     </div>
-    <p class="note">Fork de <a href="https://github.com/ilyamiro/serpantinum">Serpantinum</a>, créé par ilyamiro. Sous licence AGPL-3.0.</p>
+    <pre class="arbre" aria-label="Contenu du dépôt"><code><b>jirynum-dotfile</b>
+├─ <b>jirynum</b>
+│  ├─ bin            <span>commande et démon</span>
+│  ├─ compositors
+│  │  ├─ hyprland
+│  │  ├─ mango
+│  │  ├─ niri
+│  │  ├─ sway
+│  │  └─ umbriel
+│  └─ src
+│     └─ quickshell
+│        └─ <em>jirynum</em>  <span>la galerie</span>
+├─ jirynum-helpers   <span>son, couleurs, système</span>
+├─ hypr
+├─ kitty
+├─ fish
+└─ cava</code></pre>
   </section>
 
-  <section>
-    <h2>Compositeurs pris en charge</h2>
-    <ul class="grille cinq">
-      <li>Hyprland<code>compositors/hyprland</code></li>
-      <li>Niri<code>compositors/niri</code></li>
-      <li>Sway<code>compositors/sway</code></li>
-      <li>Mango<code>compositors/mango</code></li>
-      <li>Umbriel<code>compositors/umbriel</code></li>
+  <section class="reprise">
+    <div class="entete">
+      <h2>La même galerie, avec sept dispositions</h2>
+      <p>Les mêmes favoris, collections, rotation et mode jour et nuit que sous Windows, et Wallhaven en défilement infini.</p>
+    </div>
+    <ul class="dispositions">
+      <li><svg viewBox="0 0 120 60"><path d="M31 12h64l-6 36H25zM8 15h17l-5 30H3zM101 15h17l-5 30H96z"/></svg>Arc</li>
+      <li><svg viewBox="0 0 120 60"><path d="M32 12h56v36H32zM4 12h6v36H4zM13 12h6v36h-6zM22 12h6v36h-6zM92 12h6v36h-6zM101 12h6v36h-6zM110 12h6v36h-6z"/></svg>Bandes</li>
+      <li><svg viewBox="0 0 120 60"><path d="M30 14h60v34H30zM8 14h18v24H8zM94 14h18v24H94z"/></svg>Cartes</li>
+      <li><svg viewBox="0 0 120 60"><path d="M36 14h48v32H36zM4 21h28v18H4zM88 21h28v18H88z"/></svg>Pellicule</li>
+      <li><svg viewBox="0 0 120 60"><path d="M24 6h72v48H24zM4 25h16v10H4zM100 25h16v10h-16z"/></svg>Vitrine</li>
+      <li><svg viewBox="0 0 120 60"><path d="M34 6h52v32H34zM4 38h26v16H4zM90 38h26v16H90z"/></svg>Cascade</li>
+      <li><svg viewBox="0 0 120 60"><path d="M28 12h54l10 36H38zM2 12h22l10 36H12zM86 12h22l10 36H96z"/></svg>Inclinées</li>
     </ul>
   </section>
 
-  <section>
-    <h2>La galerie Jirynum, version Linux</h2>
-    <dl class="fonctions">
-      <div><dt>Sept dispositions</dt><dd>Arc, Bandes, Cartes, Pellicule, Vitrine, Cascade et Inclinées.</dd></div>
-      <div><dt>Wallhaven sans fin</dt><dd>Les résultats se chargent au fur et à mesure que tu défiles.</dd></div>
-      <div><dt>Favoris et collections</dt><dd>Comme dans l'appli Windows.</dd></div>
-      <div><dt>Rotation automatique</dt><dd>Les fonds changent tout seuls.</dd></div>
-      <div><dt>Jour et nuit</dt><dd>Des fonds différents selon l'heure.</dd></div>
-      <div><dt>Sans ouvrir la galerie</dt><dd>Fond suivant ou précédent d'un raccourci.</dd></div>
-    </dl>
-  </section>
-
-  <section>
-    <h2>Et tout le bureau autour</h2>
-    <dl class="fonctions">
+  <section class="bureau-liste">
+    <h2>Tout le bureau autour</h2>
+    <dl>
       <div><dt>Barre, dock et lanceur</dt><dd>Avec des panneaux pour le réseau, le volume, le calendrier et les notifications.</dd></div>
       <div><dt>Son</dt><dd>Égaliseur 10 bandes, compresseur et limiteur, avec PipeWire comme seule dépendance.</dd></div>
       <div><dt>Confort des yeux</dt><dd>Température de couleur et luminosité, selon un horaire de jour et de nuit.</dd></div>
@@ -79,41 +84,38 @@
     </dl>
   </section>
 
-  <section>
-    <h2>Les raccourcis</h2>
-    <table>
-      <thead class="sr"><tr><th>Touche</th><th>Action</th></tr></thead>
-      <tbody>
-        <tr><th scope="row"><kbd>Super</kbd><kbd>Maj</kbd><kbd>W</kbd></th><td>Ouvrir la galerie Jirynum</td></tr>
-        <tr><th scope="row"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>N</kbd></th><td>Fond suivant</td></tr>
-        <tr><th scope="row"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>B</kbd></th><td>Fond précédent</td></tr>
-        <tr><th scope="row"><kbd>Super</kbd><kbd>D</kbd></th><td>Lanceur d'applications</td></tr>
-        <tr><th scope="row"><kbd>Super</kbd><kbd>H</kbd></th><td>Réglages</td></tr>
-        <tr><th scope="row"><kbd>Super</kbd><kbd>M</kbd></th><td>Musique</td></tr>
-        <tr><th scope="row"><kbd>Super</kbd><kbd>C</kbd></th><td>Presse-papiers</td></tr>
-        <tr><th scope="row"><kbd>Super</kbd><kbd>Maj</kbd><kbd>S</kbd></th><td>Capture d'écran</td></tr>
-        <tr><th scope="row"><kbd>Super</kbd><kbd>L</kbd></th><td>Verrouiller</td></tr>
-      </tbody>
-    </table>
-    <p class="note">Raccourcis de la configuration Hyprland.</p>
+  <section class="raccourcis" id="raccourcis">
+    <div class="entete">
+      <h2>Les raccourcis</h2>
+      <p class="aide-clavier">Ceux de la configuration Hyprland. Survole-les, ou appuie sur tes propres touches.</p>
+    </div>
+    <div class="clavier" id="clavier" aria-hidden="true"></div>
+    <ul class="liste-raccourcis">
+        <li tabindex="0" data-touches="Super Maj W"><span class="touches"><kbd>Super</kbd><kbd>Maj</kbd><kbd>W</kbd></span><span>Ouvrir la galerie Jirynum</span></li>
+        <li tabindex="0" data-touches="Ctrl Alt N"><span class="touches"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>N</kbd></span><span>Fond suivant</span></li>
+        <li tabindex="0" data-touches="Ctrl Alt B"><span class="touches"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>B</kbd></span><span>Fond précédent</span></li>
+        <li tabindex="0" data-touches="Super D"><span class="touches"><kbd>Super</kbd><kbd>D</kbd></span><span>Lanceur d'applications</span></li>
+        <li tabindex="0" data-touches="Super H"><span class="touches"><kbd>Super</kbd><kbd>H</kbd></span><span>Réglages</span></li>
+        <li tabindex="0" data-touches="Super C"><span class="touches"><kbd>Super</kbd><kbd>C</kbd></span><span>Presse-papiers</span></li>
+        <li tabindex="0" data-touches="Super Maj S"><span class="touches"><kbd>Super</kbd><kbd>Maj</kbd><kbd>S</kbd></span><span>Capture d'écran</span></li>
+        <li tabindex="0" data-touches="Super L"><span class="touches"><kbd>Super</kbd><kbd>L</kbd></span><span>Verrouiller</span></li>
+    </ul>
   </section>
 
-  <section id="installation">
+  <section class="recuperer" id="recuperer">
     <h2>Récupérer le dotfile</h2>
-    <p class="intro">Il n'y a pas encore d'installateur. Récupère le dépôt, puis reprends les dossiers qui t'intéressent dans <code>~/.config</code>. Sauvegarde d'abord ta configuration actuelle.</p>
-    <pre class="commande"><code>git clone --depth 1 https://github.com/ilshark3/jirynum-dotfile</code></pre>
-    <div class="encart">
-      <p><strong>D'où ça vient.</strong> Ce shell est un fork de <a href="https://github.com/ilyamiro/serpantinum">Serpantinum</a> 2.7.4 et de ses programmes d'aide, par ilyamiro. Jirynum y ajoute sa galerie, change les noms, et retire la mise à jour automatique et le signal d'utilisation quotidien.</p>
-      <p>Le tout reste sous licence <a href="https://github.com/ilshark3/jirynum-dotfile/blob/HEAD/jirynum/LICENSE.md">GNU AGPL-3.0</a>.</p>
-    </div>
+    <p>Il n'y a pas encore d'installateur. Sauvegarde ta configuration actuelle, récupère le dépôt, puis reprends les dossiers qui t'intéressent dans <code>~/.config</code>.</p>
+    <div class="commande"><code id="commande">git clone --depth 1 https://github.com/ilshark3/jirynum-dotfile</code><button id="copier">Copier</button></div>
+    <p class="note">Jirynum part de Serpantinum 2.7.4 et de ses programmes d'aide. Il y ajoute sa galerie, change les noms, et retire la mise à jour automatique et le signal d'utilisation quotidien. Le tout reste sous licence <a href="https://github.com/ilshark3/jirynum-dotfile/blob/HEAD/jirynum/LICENSE.md">GNU AGPL-3.0</a>.</p>
   </section>
 </main>
-
 <footer>
-  <span>Jirynum</span>
-  <a href="https://github.com/ilshark3/jirynum-app">Code de l'appli</a>
-  <a href="https://github.com/ilshark3/jirynum-dotfile">Code du dotfile</a>
-  <a href="https://github.com/ilshark3/jirynum-app/issues">Signaler un problème</a>
+  <p>Jirynum</p>
+  <nav aria-label="Liens">
+    <a href="https://github.com/ilshark3/jirynum-app">Code de l'appli</a>
+    <a href="https://github.com/ilshark3/jirynum-dotfile">Code du dotfile</a>
+    <a href="https://github.com/ilshark3/jirynum-app/issues">Signaler un problème</a>
+  </nav>
 </footer>
 <script src="script.js"></script>
 </body>
