@@ -2,7 +2,7 @@
 <html lang="fr" data-theme="Cerise">
 <head>
 <meta charset="utf-8">
-<script src="langue.js?v=faa1ded8"></script>
+<script src="langue.js?v=74e97204"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jirynum – Gestionnaire de fonds d'écran pour Windows</title>
 <meta name="description" content="Une application de gestion de fond d'écran style shell Linux mais pour Windows.">
@@ -23,10 +23,10 @@
 <link rel="alternate" hreflang="en" href="https://jirynum.freeboxos.fr/en/">
 <link rel="alternate" hreflang="x-default" href="https://jirynum.freeboxos.fr/">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=faa1ded8">
-<script src="themes.js?v=faa1ded8"></script>
+<link rel="stylesheet" href="style.css?v=74e97204">
+<script src="themes.js?v=74e97204"></script>
 <link rel="prefetch" href="dotfile.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Jirynum", "url": "https://jirynum.freeboxos.fr/"}, {"@type": "SoftwareApplication", "name": "Jirynum", "description": "Une application de gestion de fond d'écran style shell Linux mais pour Windows.", "url": "https://jirynum.freeboxos.fr/", "applicationCategory": "DesktopEnhancementApplication", "operatingSystem": "Windows 10, Windows 11", "softwareRequirements": ".NET Desktop 10", "downloadUrl": "https://github.com/ilshark3/jirynum-app/releases/latest", "sameAs": "https://github.com/ilshark3/jirynum-app", "image": "https://jirynum.freeboxos.fr/img/partage-windows-fr.jpg", "screenshot": "https://jirynum.freeboxos.fr/img/galerie.webp", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Jirynum", "url": "https://jirynum.freeboxos.fr/"}, {"@type": "SoftwareApplication", "name": "Jirynum", "description": "Une application de gestion de fond d'écran style shell Linux mais pour Windows.", "url": "https://jirynum.freeboxos.fr/", "applicationCategory": "DesktopEnhancementApplication", "operatingSystem": "Windows 10, Windows 11", "downloadUrl": "https://github.com/ilshark3/jirynum-app/releases/latest", "sameAs": "https://github.com/ilshark3/jirynum-app", "image": "https://jirynum.freeboxos.fr/img/partage-windows-fr.jpg", "screenshot": "https://jirynum.freeboxos.fr/img/galerie.webp", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -69,7 +69,7 @@
       <p class="touche"><kbd>Ctrl</kbd><kbd>W</kbd><span>ouvre la galerie</span></p>
       <a class="bouton telecharger" href="https://github.com/ilshark3/jirynum-app/releases/latest">Télécharger</a>
     </div>
-    <p class="note"><span class="version"></span>Pour Windows 10 et 11, avec <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET Desktop 10</a>.<br>Problèmes ? <a href="#smartscreen">Clique ici</a>.</p>
+    <p class="note"><span class="version"></span>Pour Windows 10 et 11, rien d'autre à installer.<br>Problèmes ? <a href="#smartscreen">Clique ici</a>.</p>
   </section>
 
   <section class="apercus" aria-label="Aperçus de l'application">
@@ -84,6 +84,29 @@
       <button aria-pressed="false" data-img="collections" data-theme="Océan" data-alt="La fenêtre de téléchargement des collections d'images">Collections</button>
       <button aria-pressed="false" data-img="favoris" data-theme="Prune" data-alt="La gestion des favoris, sous forme de grille d'images">Favoris</button>
     </div>
+  </section>
+
+  <section id="bureau">
+    <h2>Essaie avec ton fond d'écran</h2>
+    <p class="intro">Mets une de tes images : l'horloge se place dans la zone la plus calme, et toute la page prend ses couleurs. L'appli fait pareil sur ton bureau, avec des widgets à la place des icônes.</p>
+    <div class="ecran"><canvas aria-hidden="true"></canvas><svg aria-label="Bureau de démonstration" role="group"></svg></div>
+    <div class="nuances" id="nuances" role="group" aria-label="Thèmes tirés de ton image" hidden></div>
+    <div class="commandes">
+      <button class="bouton" id="choisir-image">Mettre mon image</button>
+      <button class="bouton discret" id="retirer" hidden>Retirer mon image</button>
+      <input type="file" id="fichier" accept="image/*" hidden>
+    </div>
+    <p class="note" id="bureau-message" role="status"></p>
+    <p class="note">Ton image reste sur ton appareil, rien n'est envoyé.</p>
+    <div class="reglages" role="group" aria-label="Widgets">
+      <button id="w-clock" aria-pressed="true">Horloge</button>
+      <button id="w-date" aria-pressed="true">Date</button>
+      <button id="w-system" aria-pressed="true">Processeur et mémoire</button>
+      <button id="w-bars" aria-pressed="true">Barres musicales</button>
+      <button id="w-fleur" aria-pressed="false">Horloge en fleur</button>
+      <button id="w-auto" aria-pressed="true">Placement automatique</button>
+    </div>
+    <p class="note"><span class="souris">Glisse les widgets où tu veux. </span>Ici, la musique, le processeur et la mémoire sont des exemples.</p>
   </section>
 
   <section id="sources">
@@ -103,7 +126,7 @@
 
   <section id="themes" class="bande">
     <h2>Essaie les thèmes</h2>
-    <p class="intro">Ce sont les thèmes fixes de l'application. Clique, la page change de couleurs. Jirynum peut aussi tirer les siennes de ton fond d'écran.</p>
+    <p class="intro">Ce sont les thèmes fixes de l'application. Clique, la page change de couleurs. Jirynum peut aussi <a href="#bureau">tirer les siennes de ton fond d'écran</a>.</p>
     <div class="palette" id="palette"></div>
   </section>
 
@@ -117,6 +140,14 @@
       <li><svg viewBox="0 0 240 120" aria-hidden="true"><path class="n" d="M30 36h28l-6 40H24zM182 36h28l6 40h-28z"/><path class="c" d="M70 24h100l-8 64H78z"/><circle class="a" cx="146" cy="42" r="7"/><path class="t" d="M88 82l21-28 15 17 8-9 22 19z"/><g class="points"><circle class="a" cx="106" cy="106" r="4"/><circle class="n" cx="120" cy="106" r="4"/><circle class="n" cx="134" cy="106" r="4"/></g></svg><div><h3>Trois styles de galerie</h3><p>Arc, Bandes ou Cartes. La touche Tab passe de l'un à l'autre.</p></div></li>
       <li><svg viewBox="0 0 240 120" aria-hidden="true"><g class="cap"><rect class="a" x="86" y="34" width="68" height="62" rx="12"/><rect class="c" x="86" y="26" width="68" height="60" rx="12"/><path class="t" d="M106 44h6l5 20 5-17h5l5 17 5-20h6l-8 28h-6l-5-16-5 16h-5z" transform="translate(-5 -2)"/></g><path class="l onde" d="M68 40c-9 10-9 28 0 38M172 40c9 10 9 28 0 38"/><path class="l onde o2" d="M52 28c-17 18-17 44 0 62M188 28c17 18 17 44 0 62"/></svg><div><h3>Animations et sons</h3><p>Fondu entre les fonds et sons façon clavier mécanique, tous réglables.</p></div></li>
     </ul>
+    <dl class="fonctions aussi">
+      <div><dt>Albums</dt><dd>Range tes fonds par thème ou par humeur avec Ctrl+K. Un album peut servir de source.</dd></div>
+      <div><dt>Écran de verrouillage</dt><dd>Son image se choisit aussi dans la galerie.</dd></div>
+      <div><dt>Pause pendant tes jeux</dt><dd>La rotation s'arrête quand une application est en plein écran.</dd></div>
+      <div><dt>Réglage par image</dt><dd>Remplir, ajuster, centrer, mosaïque ou étendre, pour une seule image, avec Ctrl+J.</dd></div>
+      <div><dt>Reprise au même endroit</dt><dd>La galerie retrouve la source, le tri et le fond que tu avais laissés.</dd></div>
+      <div><dt>Mise à jour en un clic</dt><dd>Tes réglages, favoris et albums sont conservés.</dd></div>
+    </dl>
   </section>
 
   <section id="raccourcis" class="bande">
@@ -132,6 +163,7 @@
         <tr tabindex="0" data-touches="Ctrl Alt B"><th scope="row"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>B</kbd></th><td>Fond précédent</td></tr>
         <tr tabindex="0" data-touches="← →"><th scope="row"><kbd>←</kbd><kbd>→</kbd></th><td>Parcourir</td></tr>
         <tr tabindex="0" data-touches="Entrée"><th scope="row"><kbd>Entrée</kbd></th><td>Appliquer</td></tr>
+        <tr tabindex="0" data-touches="Ctrl K"><th scope="row"><kbd>Ctrl</kbd><kbd>K</kbd></th><td>Ranger dans un album</td></tr>
         <tr tabindex="0" data-touches="Ctrl D"><th scope="row"><kbd>Ctrl</kbd><kbd>D</kbd></th><td>Ajouter aux favoris ou retirer</td></tr>
         <tr tabindex="0" data-touches="Ctrl R"><th scope="row"><kbd>Ctrl</kbd><kbd>R</kbd></th><td>Fond au hasard</td></tr>
         <tr tabindex="0" data-touches="Ctrl F"><th scope="row"><kbd>Ctrl</kbd><kbd>F</kbd></th><td>Chercher</td></tr>
@@ -144,7 +176,6 @@
     <h2>Installation</h2>
     <ol class="etapes">
       <li><strong>Télécharge</strong><span>Le fichier <code>.exe</code> de la dernière version.</span></li>
-      <li><strong>Ajoute .NET</strong><span>Le <a href="https://dotnet.microsoft.com/download/dotnet/10.0">runtime .NET Desktop 10</a>, si tu ne l'as pas déjà.</span></li>
       <li><strong>Lance</strong><span>Un assistant l'installe et propose le démarrage avec Windows.</span></li>
       <li><strong>Ouvre</strong><span>Appuie sur <kbd>Ctrl</kbd><kbd>W</kbd> et choisis ton fond.</span></li>
     </ol>
@@ -154,12 +185,14 @@
   <section id="questions">
     <h2>Questions fréquentes</h2>
     <div class="questions">
+      <details><summary>Faut-il installer .NET ?</summary><p>Non, il est déjà dans le fichier. C'est ce qui explique sa taille.</p></details>
       <details id="smartscreen"><summary>« Windows a protégé votre ordinateur » ?</summary><p>Ce message peut apparaître au premier lancement, car le programme n'est pas signé. Clique sur « Informations complémentaires », puis sur « Exécuter quand même ». Le <a href="https://github.com/ilshark3/jirynum-app">code source</a> est consultable.</p></details>
       <details><summary>Comment se font les mises à jour ?</summary><p>Quand une version sort, un bouton « Mettre à jour » apparaît dans les paramètres et dans le menu de l'icône. Les changements sont sur la page <a href="nouveautes.html">Nouveautés</a>.</p></details>
       <details><summary>Le raccourci Ctrl+W me gêne, je peux le changer ?</summary><p>Oui. Les raccourcis globaux se changent dans Paramètres › Raccourcis.</p></details>
       <details><summary>Où sont gardés mes réglages ?</summary><p>Dans le dossier <code>%APPDATA%\WallSwitch</code>, avec tes favoris, ton historique et le cache.</p></details>
     </div>
   </section>
+<script src="bureau.js?v=74e97204" defer></script>
 </main>
 <footer>
   <span>Jirynum</span>
@@ -167,6 +200,6 @@
   <a href="https://github.com/ilshark3/jirynum-dotfile">Code du dotfile</a>
   <a href="https://github.com/ilshark3/jirynum-app/issues">Signaler un problème</a>
 </footer>
-<script src="script.js?v=faa1ded8"></script>
+<script src="script.js?v=74e97204"></script>
 </body>
 </html>

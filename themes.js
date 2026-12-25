@@ -19,16 +19,21 @@ const themes = {
   "Rose poudré": ["#F7EEF0", "#FDF8F9", "#EDDDE1", "#231719", "#65505A", "#A33A5C"],
   "Lavande": ["#F1EFF7", "#FAF9FD", "#E3E0EE", "#1B1826", "#575270", "#5B45B0"],
 };
-const clairs = ["Papier", "Lin", "Sable", "Menthe", "Ciel", "Rose poudré", "Lavande"];
+// « Mon fond » : couleurs tirées de l'image du visiteur (bureau.js), gardées d'une page à l'autre
+try {
+  const c = JSON.parse(localStorage.monTheme);
+  if (c.length === 6 && c.every(x => /^#[0-9a-f]{6}$/i.test(x))) themes["Mon fond"] = c;
+} catch {}
 const noms = ["--fond", "--panneau", "--champ", "--texte", "--texte2", "--accent"];
 
 function appliquer(nom) {
-  const style = document.documentElement.style;
+  const style = document.documentElement.style, clair = parseInt(themes[nom][0].slice(1, 3), 16) > 127;
   themes[nom].forEach((c, i) => style.setProperty(noms[i], c));
-  style.setProperty("--sur-accent", clairs.includes(nom) ? "#FFFFFF" : "#141416");
-  style.colorScheme = clairs.includes(nom) ? "light" : "dark";
+  style.setProperty("--sur-accent", clair ? "#FFFFFF" : "#141416");
+  style.colorScheme = clair ? "light" : "dark";
   document.querySelector("meta[name=theme-color]").content = themes[nom][0];
   for (const b of document.querySelectorAll("#palette [data-nom]")) b.setAttribute("aria-pressed", b.dataset.nom === nom);
+  dispatchEvent(new Event("theme"));
 }
 
 // Le thème choisi par le visiteur est gardé d'une page à l'autre, sinon chaque page a le sien

@@ -24,11 +24,12 @@ function choisir(nom, e) {
 }
 function auHasard(e) {
   const fond = document.documentElement.style.getPropertyValue("--fond");
-  const autres = Object.keys(themes).filter(n => themes[n][0] !== fond);
+  const autres = Object.keys(themes).filter(n => n !== "Mon fond" && themes[n][0] !== fond);
   choisir(autres[Math.floor(Math.random() * autres.length)], e);
 }
 
 if (palette) for (const [nom, c] of Object.entries(themes)) {
+  if (nom === "Mon fond") continue;
   const b = document.createElement("button");
   // L'emblème de Jirynum, dans les couleurs du thème
   b.innerHTML = `<svg viewBox="0 0 168 84" aria-hidden="true" style="background:${c[2]}"><circle cx="122" cy="26" r="9" fill="${c[5]}"/><path d="m22 84 38-50 25 31 13-15 37 34z" fill="${c[3]}"/></svg>`;
@@ -265,7 +266,7 @@ if (anime) {
       }
     }
   }, { rootMargin: "0px 0px -8% 0px" });
-  for (const e of document.querySelectorAll(".grille li,.palette button,.cartes li,.clavier,.etapes li,.dispositions li,.fonctions div,details")) {
+  for (const e of document.querySelectorAll(".ecran,.applis li,.grille li,.palette button,.cartes li,.clavier,.etapes li,.dispositions li,.fonctions div,details")) {
     if (e.getBoundingClientRect().top > innerHeight) e.classList.add("attend"), entree.observe(e);
   }
   // Vagues et emblème s'arrêtent hors de l'écran

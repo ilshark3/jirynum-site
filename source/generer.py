@@ -21,6 +21,7 @@ PAGES = {
             ("Ctrl Alt B", "[[Fond précédent||Previous wallpaper]]"),
             ("← →", "[[Parcourir||Browse]]"),
             ("Entrée", "[[Appliquer||Apply]]"),
+            ("Ctrl K", "[[Ranger dans un album||Add to an album]]"),
             ("Ctrl D", "[[Ajouter aux favoris ou retirer||Add to or remove from favorites]]"),
             ("Ctrl R", "[[Fond au hasard||Random wallpaper]]"),
             ("Ctrl F", "[[Chercher||Search]]")])),
@@ -48,7 +49,7 @@ FICHES = {
         {"@type": "WebSite", "name": "Jirynum", "url": URL},
         {"@type": "SoftwareApplication", "name": "Jirynum", "description": PAGES["index"]["desc"], "url": URL + "[[||en/]]",
          "applicationCategory": "DesktopEnhancementApplication", "operatingSystem": "Windows 10, Windows 11",
-         "softwareRequirements": ".NET Desktop 10", "downloadUrl": APP + "/releases/latest", "sameAs": APP,
+         "downloadUrl": APP + "/releases/latest", "sameAs": APP,
          "image": URL + "img/partage-windows-[[fr||en]].jpg", "screenshot": URL + "img/galerie.webp",
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}],
     "dotfile": [
@@ -80,7 +81,7 @@ def clavier(titre, aide, lignes):
 
 
 # Change dès qu'un script ou le style change : les navigateurs rechargent alors les fichiers au lieu de garder les anciens
-version = hashlib.sha256(b"".join((SITE / f).read_bytes() for f in ("langue.js", "style.css", "script.js", "themes.js"))).hexdigest()[:8]
+version = hashlib.sha256(b"".join((SITE / f).read_bytes() for f in ("langue.js", "style.css", "script.js", "themes.js", "bureau.js"))).hexdigest()[:8]
 SYSTEME = '''    <div class="systeme" role="group" aria-label="[[Choisir ton système||Choose your system]]">
       <a href="./"{A0}><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Windows</span></a>
       <a href="dotfile.html"{A1}><span><svg class="trait" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 7 5 5-5 5M12.5 17H19"/></svg>Linux</span></a>
@@ -92,6 +93,7 @@ for nom, p in PAGES.items():
     corps = (ICI / f"{nom}.html").read_text().replace("{SYSTEME}", SYSTEME).replace("{CLAVIER}", clavier(*p["clavier"]) if "clavier" in p else "")
     valeurs = dict(CORPS=corps, TITRE=p["titre"], DESC=p["desc"], THEME=p["theme"], GH=p["gh"],
                    URLFR="" if nom == "index" else nom + ".html", URLEN="" if nom == "index" else p["en"] + ".html")
+    valeurs["VERSION"] = version
     for i, n in enumerate(PAGES):
         valeurs[f"A{i}"] = ' aria-current="page"' if n == nom else ""
     # L'autre système est chargé d'avance : le passage de l'un à l'autre est immédiat

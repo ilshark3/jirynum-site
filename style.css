@@ -143,7 +143,7 @@ tbody th{text-align:left;padding:8px 14px 8px 10px;white-space:nowrap;width:1%}
 td{padding:8px 12px 8px 0}
 table kbd{padding:6px 8px;font-size:13px}
 
-.etapes{list-style:none;counter-reset:e;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.etapes{list-style:none;counter-reset:e;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .etapes li{counter-increment:e;position:relative;padding-top:56px}
 .etapes li::before{content:counter(e);position:absolute;top:0;left:0;width:40px;height:40px;border-radius:12px;background:var(--accent);color:var(--sur-accent);font-weight:700;line-height:40px;text-align:center;transition:background-color .4s}
 .etapes li:not(:last-child)::after{content:"";position:absolute;top:19px;left:52px;right:-8px;height:2px;background:color-mix(in srgb,var(--texte) 16%,transparent)}
@@ -190,6 +190,32 @@ nav>[aria-current]{text-decoration:underline;text-decoration-color:var(--accent)
 .teinte::view-transition-new(root){animation:onde .65s cubic-bezier(.3,.7,.2,1)}
 @keyframes onde{from{clip-path:circle(0 at var(--x) var(--y))}to{clip-path:circle(var(--r) at var(--x) var(--y))}}
 
+/* Bureau de démonstration */
+.ecran{position:relative;overflow:hidden;border:10px solid var(--champ);border-radius:24px;background:var(--champ);box-shadow:0 18px 50px rgb(0 0 0/.35);transition:border-color .4s}
+.ecran canvas,.ecran svg{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:14px}
+.ecran svg{font:600 20px "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+.survol{border-color:var(--accent)}
+.widget{outline-offset:6px;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.widget text{font-variant-numeric:tabular-nums}
+.tenu{transition:none}
+@media(hover:hover){.widget{cursor:grab}.tenu{cursor:grabbing}}
+@media(hover:none){.souris{display:none}}
+.w-carte{fill:var(--panneau)}.w-encre,.w-barre{fill:var(--encre)}
+.w-jour{fill:var(--accent)}.w-texte{fill:var(--texte)}.w-texte2{fill:var(--texte2);font-weight:400}.w-seconde{fill:var(--texte2)}
+.w-heure,.w-minute,.w-anneau{fill:none;stroke:var(--accent);stroke-linecap:round}.w-heure{stroke:var(--texte)}
+.w-piste{fill:none;stroke:color-mix(in srgb,var(--texte) 16%,var(--champ))}
+.commandes,.reglages,.nuances{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
+.commandes+.note:empty{display:none}
+.commandes~.note{margin-top:12px}
+.commandes [hidden],.nuances[hidden]{display:none}
+.commandes .discret{padding:14px 24px}
+.reglages button,.nuances button{padding:9px 16px;border-radius:9px;background:var(--panneau);color:var(--texte2);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--texte) 14%,transparent)}
+.reglages button:hover,.nuances button:hover{color:var(--texte)}
+.reglages [aria-pressed=true],.nuances [aria-pressed=true]{background:var(--champ);color:var(--texte);box-shadow:inset 0 0 0 2px var(--accent)}
+.nuances button{display:flex;align-items:center;gap:9px}
+.nuances i{width:18px;height:18px;border-radius:50%;border:5px solid}
+.aussi{margin-top:64px}
+
 /* Page dotfile */
 .accent{color:var(--accent)}
 .barre{fill:var(--fond)}.point{fill:var(--accent)}
@@ -207,6 +233,9 @@ code{font-family:"Cascadia Mono",Consolas,ui-monospace,monospace;font-size:.88em
 .dispositions svg{display:block;width:100%;margin-bottom:10px;padding:20px 8px;border-radius:12px;background:var(--champ);fill:color-mix(in srgb,var(--texte) 38%,var(--champ));transition:fill .2s,background-color .4s}
 .dispositions path{transform-origin:center;transition:transform .3s}
 .dispositions li:hover svg{fill:var(--accent)}.dispositions li:hover path{transform:scale(1.08)}
+.applis{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.applis li{padding:9px 16px;border-radius:9px;background:var(--champ);transition:background-color .4s,color .2s}
+.applis li:hover{background:var(--accent);color:var(--sur-accent)}
 .commande{display:flex;align-items:center;gap:12px;max-width:720px;margin:0 auto;padding:10px 10px 10px 20px;border-radius:12px;background:var(--panneau)}
 .commande code{flex:1;overflow-x:auto;white-space:nowrap;padding:8px 0}
 .commande button{flex:none;padding:8px 18px;border-radius:8px;background:var(--champ);font-weight:650}
@@ -274,6 +303,9 @@ details[open]::details-content{height:auto}
 
   /* Chaque bloc a son entrée (.vu, posé par script.js ; --i : rang dans la rangée) */
   .vu{--d:calc(var(--i)*60ms);animation:arrive .6s var(--d) var(--vif) backwards}
+  /* Bureau : les widgets se posent un par un */
+  .ecran.vu .widget>g{transform-box:fill-box;transform-origin:center;animation:pose .6s .35s var(--vif) backwards}
+  .ecran.vu .widget:nth-child(2)>g{animation-delay:.45s}.ecran.vu .widget:nth-child(3)>g{animation-delay:.55s}.ecran.vu .widget:nth-child(4)>g{animation-delay:.65s}
   /* Sources : les icônes se dessinent */
   .grille .vu svg{animation:trace 1.1s calc(var(--d) + .1s) ease-out backwards}
   @keyframes trace{from{stroke-dasharray:90;stroke-dashoffset:90}to{stroke-dasharray:90;stroke-dashoffset:0}}
@@ -300,7 +332,7 @@ details[open]::details-content{height:auto}
 
 @media(max-width:1000px){.duo{grid-template-columns:1fr;gap:20px}
   .cartes li,.cartes li:nth-child(n+5){grid-column:span 3}.cartes .large{display:block;grid-column:span 3}.large svg{height:172px;min-height:0;padding:20px 0}.large h3{font-size:19px}
-  .trois{grid-template-columns:1fr 1fr}.palette{grid-template-columns:repeat(3,1fr)}.dispositions{grid-template-columns:repeat(4,1fr)}.etapes{grid-template-columns:1fr 1fr;gap:32px 20px}.etapes li:nth-child(2)::after{display:none}}
+  .trois{grid-template-columns:1fr 1fr}.palette{grid-template-columns:repeat(3,1fr)}.dispositions{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:1000px) and (min-height:640px){.clavier{position:sticky;top:76px;z-index:1;box-shadow:0 -14px 0 4px var(--panneau)}}
 @media(max-width:800px){
   header{gap:20px;padding:14px 20px;justify-content:space-between}
@@ -317,6 +349,7 @@ details[open]::details-content{height:auto}
   .fonctions{grid-template-columns:1fr;gap:24px}
 }
 @media(max-width:600px){
+  .ecran{border-width:7px;border-radius:20px}.commandes .bouton{width:100%}.reglages,.nuances{gap:8px}.reglages button,.nuances button{padding:9px 13px;font-size:15px}
   .trois,.etapes{grid-template-columns:1fr}.cartes{gap:14px}.cartes li,.cartes li:nth-child(n+5),.cartes .large{grid-column:1/-1}.cartes svg,.large svg{height:136px;padding:14px 0}.cartes div{padding:16px 20px 20px}
   .actions .bouton{order:-1;width:100%}
   .etapes{gap:24px}.etapes li{padding:0 0 0 60px;min-height:48px}.etapes li::after{display:none}

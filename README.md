@@ -8,3 +8,4 @@ HTML, CSS et JavaScript simples. Le serveur sert les fichiers tels quels.
 - `source/partage.html` : le modèle des images affichées quand on partage un lien, à capturer en 1200×630 vers `img/partage-*.jpg`.
 - `index.html`, `dotfile.html`, `nouveautes.html` `en/`, `sitemap.xml` et `robots.txt` : les fichiers créés, à ne pas modifier à la main.
 - `style.css`, `script.js`, `themes.js`, `langue.js`, `img/` : partagés par toutes les pages.
+- `bureau.js` : le bureau de démonstration de l'accueil (image du visiteur, widgets, couleurs), repris du code de l'appli

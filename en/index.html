@@ -2,7 +2,7 @@
 <html lang="en" data-theme="Cerise">
 <head>
 <meta charset="utf-8">
-<script src="../langue.js?v=faa1ded8"></script>
+<script src="../langue.js?v=74e97204"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jirynum – Wallpaper manager for Windows</title>
 <meta name="description" content="A wallpaper manager app in the style of a Linux shell, but for Windows.">
@@ -23,10 +23,10 @@
 <link rel="alternate" hreflang="en" href="https://jirynum.freeboxos.fr/en/">
 <link rel="alternate" hreflang="x-default" href="https://jirynum.freeboxos.fr/">
 <link rel="icon" href="../img/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../style.css?v=faa1ded8">
-<script src="../themes.js?v=faa1ded8"></script>
+<link rel="stylesheet" href="../style.css?v=74e97204">
+<script src="../themes.js?v=74e97204"></script>
 <link rel="prefetch" href="dotfile.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Jirynum", "url": "https://jirynum.freeboxos.fr/"}, {"@type": "SoftwareApplication", "name": "Jirynum", "description": "A wallpaper manager app in the style of a Linux shell, but for Windows.", "url": "https://jirynum.freeboxos.fr/en/", "applicationCategory": "DesktopEnhancementApplication", "operatingSystem": "Windows 10, Windows 11", "softwareRequirements": ".NET Desktop 10", "downloadUrl": "https://github.com/ilshark3/jirynum-app/releases/latest", "sameAs": "https://github.com/ilshark3/jirynum-app", "image": "https://jirynum.freeboxos.fr/img/partage-windows-en.jpg", "screenshot": "https://jirynum.freeboxos.fr/img/galerie.webp", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Jirynum", "url": "https://jirynum.freeboxos.fr/"}, {"@type": "SoftwareApplication", "name": "Jirynum", "description": "A wallpaper manager app in the style of a Linux shell, but for Windows.", "url": "https://jirynum.freeboxos.fr/en/", "applicationCategory": "DesktopEnhancementApplication", "operatingSystem": "Windows 10, Windows 11", "downloadUrl": "https://github.com/ilshark3/jirynum-app/releases/latest", "sameAs": "https://github.com/ilshark3/jirynum-app", "image": "https://jirynum.freeboxos.fr/img/partage-windows-en.jpg", "screenshot": "https://jirynum.freeboxos.fr/img/galerie.webp", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#contenu">Skip to content</a>
@@ -69,7 +69,7 @@
       <p class="touche"><kbd>Ctrl</kbd><kbd>W</kbd><span>opens the gallery</span></p>
       <a class="bouton telecharger" href="https://github.com/ilshark3/jirynum-app/releases/latest">Download</a>
     </div>
-    <p class="note"><span class="version"></span>For Windows 10 and 11, with <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET Desktop 10</a>.<br>Problems? <a href="#smartscreen">Click here</a>.</p>
+    <p class="note"><span class="version"></span>For Windows 10 and 11, nothing else to install.<br>Problems? <a href="#smartscreen">Click here</a>.</p>
   </section>
 
   <section class="apercus" aria-label="App previews">
@@ -84,6 +84,29 @@
       <button aria-pressed="false" data-img="collections" data-theme="Océan" data-alt="The image collections download window">Collections</button>
       <button aria-pressed="false" data-img="favoris" data-theme="Prune" data-alt="Favorites management, as an image grid">Favorites</button>
     </div>
+  </section>
+
+  <section id="bureau">
+    <h2>Try it with your wallpaper</h2>
+    <p class="intro">Add one of your images: the clock moves to the calmest area, and the whole page takes on its colors. The app does the same on your desktop, with widgets in place of the icons.</p>
+    <div class="ecran"><canvas aria-hidden="true"></canvas><svg aria-label="Demo desktop" role="group"></svg></div>
+    <div class="nuances" id="nuances" role="group" aria-label="Themes taken from your image" hidden></div>
+    <div class="commandes">
+      <button class="bouton" id="choisir-image">Use my image</button>
+      <button class="bouton discret" id="retirer" hidden>Remove my image</button>
+      <input type="file" id="fichier" accept="image/*" hidden>
+    </div>
+    <p class="note" id="bureau-message" role="status"></p>
+    <p class="note">Your image stays on your device, nothing is uploaded.</p>
+    <div class="reglages" role="group" aria-label="Widgets">
+      <button id="w-clock" aria-pressed="true">Clock</button>
+      <button id="w-date" aria-pressed="true">Date</button>
+      <button id="w-system" aria-pressed="true">Processor and memory</button>
+      <button id="w-bars" aria-pressed="true">Music bars</button>
+      <button id="w-fleur" aria-pressed="false">Flower clock</button>
+      <button id="w-auto" aria-pressed="true">Automatic placement</button>
+    </div>
+    <p class="note"><span class="souris">Drag the widgets wherever you like. </span>Here, the music, processor and memory are examples.</p>
   </section>
 
   <section id="sources">
@@ -103,7 +126,7 @@
 
   <section id="themes" class="bande">
     <h2>Try the themes</h2>
-    <p class="intro">These are the app's fixed themes. Click one and the page changes color. Jirynum can also take its colors from your wallpaper.</p>
+    <p class="intro">These are the app's fixed themes. Click one and the page changes color. Jirynum can also <a href="#bureau">take its colors from your wallpaper</a>.</p>
     <div class="palette" id="palette"></div>
   </section>
 
@@ -117,6 +140,14 @@
       <li><svg viewBox="0 0 240 120" aria-hidden="true"><path class="n" d="M30 36h28l-6 40H24zM182 36h28l6 40h-28z"/><path class="c" d="M70 24h100l-8 64H78z"/><circle class="a" cx="146" cy="42" r="7"/><path class="t" d="M88 82l21-28 15 17 8-9 22 19z"/><g class="points"><circle class="a" cx="106" cy="106" r="4"/><circle class="n" cx="120" cy="106" r="4"/><circle class="n" cx="134" cy="106" r="4"/></g></svg><div><h3>Three gallery styles</h3><p>Arc, Strips or Cards. The Tab key switches between them.</p></div></li>
       <li><svg viewBox="0 0 240 120" aria-hidden="true"><g class="cap"><rect class="a" x="86" y="34" width="68" height="62" rx="12"/><rect class="c" x="86" y="26" width="68" height="60" rx="12"/><path class="t" d="M106 44h6l5 20 5-17h5l5 17 5-20h6l-8 28h-6l-5-16-5 16h-5z" transform="translate(-5 -2)"/></g><path class="l onde" d="M68 40c-9 10-9 28 0 38M172 40c9 10 9 28 0 38"/><path class="l onde o2" d="M52 28c-17 18-17 44 0 62M188 28c17 18 17 44 0 62"/></svg><div><h3>Animations and sounds</h3><p>Fades between wallpapers and mechanical keyboard sounds, all adjustable.</p></div></li>
     </ul>
+    <dl class="fonctions aussi">
+      <div><dt>Albums</dt><dd>Sort your wallpapers by theme or mood with Ctrl+K. An album can be used as a source.</dd></div>
+      <div><dt>Lock screen</dt><dd>Pick its image from the gallery too.</dd></div>
+      <div><dt>Paused while you play</dt><dd>Rotation stops when an app is full screen.</dd></div>
+      <div><dt>Per-image fit</dt><dd>Fill, fit, center, tile or span, for a single image, with Ctrl+J.</dd></div>
+      <div><dt>Picks up where you left off</dt><dd>The gallery remembers your source, sorting and wallpaper.</dd></div>
+      <div><dt>One-click updates</dt><dd>Your settings, favorites and albums are kept.</dd></div>
+    </dl>
   </section>
 
   <section id="raccourcis" class="bande">
@@ -132,6 +163,7 @@
         <tr tabindex="0" data-touches="Ctrl Alt B"><th scope="row"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>B</kbd></th><td>Previous wallpaper</td></tr>
         <tr tabindex="0" data-touches="← →"><th scope="row"><kbd>←</kbd><kbd>→</kbd></th><td>Browse</td></tr>
         <tr tabindex="0" data-touches="Entrée"><th scope="row"><kbd>Enter</kbd></th><td>Apply</td></tr>
+        <tr tabindex="0" data-touches="Ctrl K"><th scope="row"><kbd>Ctrl</kbd><kbd>K</kbd></th><td>Add to an album</td></tr>
         <tr tabindex="0" data-touches="Ctrl D"><th scope="row"><kbd>Ctrl</kbd><kbd>D</kbd></th><td>Add to or remove from favorites</td></tr>
         <tr tabindex="0" data-touches="Ctrl R"><th scope="row"><kbd>Ctrl</kbd><kbd>R</kbd></th><td>Random wallpaper</td></tr>
         <tr tabindex="0" data-touches="Ctrl F"><th scope="row"><kbd>Ctrl</kbd><kbd>F</kbd></th><td>Search</td></tr>
@@ -144,7 +176,6 @@
     <h2>Installation</h2>
     <ol class="etapes">
       <li><strong>Download</strong><span>The <code>.exe</code> file of the latest version.</span></li>
-      <li><strong>Add .NET</strong><span>The <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET Desktop 10 runtime</a>, if you don't have it yet.</span></li>
       <li><strong>Run</strong><span>A setup wizard installs it and offers to start it with Windows.</span></li>
       <li><strong>Open</strong><span>Press <kbd>Ctrl</kbd><kbd>W</kbd> and pick your wallpaper.</span></li>
     </ol>
@@ -154,12 +185,14 @@
   <section id="questions">
     <h2>Common questions</h2>
     <div class="questions">
+      <details><summary>Do I need to install .NET?</summary><p>No, it's already inside the file. That's why the download is large.</p></details>
       <details id="smartscreen"><summary>“Windows protected your PC”?</summary><p>This message may appear the first time you run it, because the program isn't signed. Click “More info”, then “Run anyway”. The <a href="https://github.com/ilshark3/jirynum-app">source code</a> is there to read.</p></details>
       <details><summary>How do updates work?</summary><p>When a new version is out, an “Update” button appears in the settings and in the icon menu. The changes are listed on the <a href="changelog.html">Changelog</a> page.</p></details>
       <details><summary>Ctrl+W gets in my way, can I change it?</summary><p>Yes. Global shortcuts can be changed in Settings › Shortcuts.</p></details>
       <details><summary>Where are my settings kept?</summary><p>In the <code>%APPDATA%\WallSwitch</code> folder, along with your favorites, history and cache.</p></details>
     </div>
   </section>
+<script src="../bureau.js?v=74e97204" defer></script>
 </main>
 <footer>
   <span>Jirynum</span>
@@ -167,6 +200,6 @@
   <a href="https://github.com/ilshark3/jirynum-dotfile">Dotfile source</a>
   <a href="https://github.com/ilshark3/jirynum-app/issues">Report an issue</a>
 </footer>
-<script src="../script.js?v=faa1ded8"></script>
+<script src="../script.js?v=74e97204"></script>
 </body>
 </html>
