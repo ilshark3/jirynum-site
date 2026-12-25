@@ -2,7 +2,7 @@
 <html lang="fr" data-theme="Cerise">
 <head>
 <meta charset="utf-8">
-<script src="langue.js?v=74e97204"></script>
+<script src="langue.js?v=337c7749"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jirynum – Gestionnaire de fonds d'écran pour Windows</title>
 <meta name="description" content="Une application de gestion de fond d'écran style shell Linux mais pour Windows.">
@@ -23,8 +23,8 @@
 <link rel="alternate" hreflang="en" href="https://jirynum.freeboxos.fr/en/">
 <link rel="alternate" hreflang="x-default" href="https://jirynum.freeboxos.fr/">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=74e97204">
-<script src="themes.js?v=74e97204"></script>
+<link rel="stylesheet" href="style.css?v=337c7749">
+<script src="themes.js?v=337c7749"></script>
 <link rel="prefetch" href="dotfile.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Jirynum", "url": "https://jirynum.freeboxos.fr/"}, {"@type": "SoftwareApplication", "name": "Jirynum", "description": "Une application de gestion de fond d'écran style shell Linux mais pour Windows.", "url": "https://jirynum.freeboxos.fr/", "applicationCategory": "DesktopEnhancementApplication", "operatingSystem": "Windows 10, Windows 11", "downloadUrl": "https://github.com/ilshark3/jirynum-app/releases/latest", "sameAs": "https://github.com/ilshark3/jirynum-app", "image": "https://jirynum.freeboxos.fr/img/partage-windows-fr.jpg", "screenshot": "https://jirynum.freeboxos.fr/img/galerie.webp", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}]}</script>
 </head>
@@ -35,7 +35,7 @@
   <nav aria-label="Navigation principale">
     <a href="nouveautes.html">Nouveautés</a>
   </nav>
-  <a class="bouton discret" href="https://github.com/ilshark3/jirynum-app">GitHub</a>
+  <div class="echange"><a class="bouton discret" href="https://github.com/ilshark3/jirynum-app">GitHub</a><a class="bouton discret telecharger" href="https://github.com/ilshark3/jirynum-app/releases/latest" aria-label="Télécharger" inert><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m-4.5-4 4.5 4.5L16.5 10"/><path d="M5 19h14"/></svg><span>Télécharger</span></a></div>
 </header>
 
 <main id="contenu">
@@ -67,7 +67,8 @@
     </div>
     <div class="actions">
       <p class="touche"><kbd>Ctrl</kbd><kbd>W</kbd><span>ouvre la galerie</span></p>
-      <a class="bouton telecharger" href="https://github.com/ilshark3/jirynum-app/releases/latest">Télécharger</a>
+      <a class="bouton telecharger" href="https://github.com/ilshark3/jirynum-app/releases/latest"><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m-4.5-4 4.5 4.5L16.5 10"/><path d="M5 19h14"/></svg>Télécharger</a>
+      <button class="bouton discret" id="envoyer" hidden>Envoyer le lien à mon PC</button>
     </div>
     <p class="note"><span class="version"></span>Pour Windows 10 et 11, rien d'autre à installer.<br>Problèmes ? <a href="#smartscreen">Clique ici</a>.</p>
   </section>
@@ -75,14 +76,19 @@
   <section class="apercus" aria-label="Aperçus de l'application">
     <div class="cadre">
       <button class="fleche" id="prec" aria-label="Aperçu précédent"><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button>
-      <img id="vue" src="img/galerie.webp" width="1600" height="900" alt="La galerie plein écran, avec le choix de la source et la recherche">
+      <div class="paquet" id="paquet">
+        <img src="img/galerie.webp" srcset="img/galerie-800.webp 800w, img/galerie.webp 1600w" sizes="(max-width:800px) 94vw, 1130px" width="1600" height="900" data-rang="0" draggable="false" fetchpriority="high" alt="La galerie plein écran, avec le choix de la source et la recherche">
+        <img src="img/parametres.webp" srcset="img/parametres-800.webp 800w, img/parametres.webp 1600w" sizes="(max-width:800px) 94vw, 1130px" width="1600" height="900" data-rang="1" draggable="false" aria-hidden="true" loading="lazy" decoding="async" alt="Les paramètres d'apparence, avec les thèmes proposés">
+        <img src="img/collections.webp" srcset="img/collections-800.webp 800w, img/collections.webp 1600w" sizes="(max-width:800px) 94vw, 1130px" width="1600" height="900" data-rang="2" draggable="false" aria-hidden="true" loading="lazy" decoding="async" alt="La fenêtre de téléchargement des collections d'images">
+        <img src="img/favoris.webp" srcset="img/favoris-800.webp 800w, img/favoris.webp 1600w" sizes="(max-width:800px) 94vw, 1130px" width="1600" height="900" data-rang="3" draggable="false" aria-hidden="true" loading="lazy" decoding="async" alt="La gestion des favoris, sous forme de grille d'images">
+      </div>
       <button class="fleche" id="suiv" aria-label="Aperçu suivant"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>
     </div>
     <div class="onglets" id="onglets">
-      <button aria-pressed="true" data-img="galerie" data-theme="Cerise" data-alt="La galerie plein écran, avec le choix de la source et la recherche">Galerie</button>
-      <button aria-pressed="false" data-img="parametres" data-theme="Encre" data-alt="Les paramètres d'apparence, avec les thèmes proposés">Thèmes</button>
-      <button aria-pressed="false" data-img="collections" data-theme="Océan" data-alt="La fenêtre de téléchargement des collections d'images">Collections</button>
-      <button aria-pressed="false" data-img="favoris" data-theme="Prune" data-alt="La gestion des favoris, sous forme de grille d'images">Favoris</button>
+      <button aria-pressed="true" data-theme="Cerise">Galerie</button>
+      <button aria-pressed="false" data-theme="Encre">Thèmes</button>
+      <button aria-pressed="false" data-theme="Océan">Collections</button>
+      <button aria-pressed="false" data-theme="Prune">Favoris</button>
     </div>
   </section>
 
@@ -153,6 +159,7 @@
   <section id="raccourcis" class="bande">
     <h2>Tout au clavier</h2>
     <p class="intro">Touche une ligne pour voir son raccourci, ou appuie sur ton propre clavier.</p>
+    <p class="centre haut"><button class="puce" id="son" aria-pressed="false" data-son="son/clic.wav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="o" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>Écouter le son de l'appli</button></p>
     <div class="duo">
     <div class="clavier" id="clavier" aria-hidden="true"></div>
     <table>
@@ -179,7 +186,7 @@
       <li><strong>Lance</strong><span>Un assistant l'installe et propose le démarrage avec Windows.</span></li>
       <li><strong>Ouvre</strong><span>Appuie sur <kbd>Ctrl</kbd><kbd>W</kbd> et choisis ton fond.</span></li>
     </ol>
-    <p class="centre"><a class="bouton telecharger" href="https://github.com/ilshark3/jirynum-app/releases/latest">Télécharger Jirynum</a></p>
+    <p class="centre"><a class="bouton telecharger" href="https://github.com/ilshark3/jirynum-app/releases/latest"><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m-4.5-4 4.5 4.5L16.5 10"/><path d="M5 19h14"/></svg>Télécharger Jirynum</a></p>
   </section>
 
   <section id="questions">
@@ -192,7 +199,12 @@
       <details><summary>Où sont gardés mes réglages ?</summary><p>Dans le dossier <code>%APPDATA%\WallSwitch</code>, avec tes favoris, ton historique et le cache.</p></details>
     </div>
   </section>
-<script src="bureau.js?v=74e97204" defer></script>
+<div class="avis" id="avis" popover="manual" role="status">
+  <p><strong>Le téléchargement commence.</strong> Si Windows affiche un message bleu, clique sur « Informations complémentaires », puis « Exécuter quand même ».</p>
+  <button id="fermer-avis">Compris</button>
+</div>
+<script src="paysage.js?v=337c7749" defer></script>
+<script src="bureau.js?v=337c7749" defer></script>
 </main>
 <footer>
   <span>Jirynum</span>
@@ -200,6 +212,6 @@
   <a href="https://github.com/ilshark3/jirynum-dotfile">Code du dotfile</a>
   <a href="https://github.com/ilshark3/jirynum-app/issues">Signaler un problème</a>
 </footer>
-<script src="script.js?v=74e97204"></script>
+<script src="script.js?v=337c7749"></script>
 </body>
 </html>

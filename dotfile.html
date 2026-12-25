@@ -2,7 +2,7 @@
 <html lang="fr" data-theme="Forêt">
 <head>
 <meta charset="utf-8">
-<script src="langue.js?v=74e97204"></script>
+<script src="langue.js?v=337c7749"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jirynum pour Linux – Shell Wayland</title>
 <meta name="description" content="Un shell Wayland fait avec Quickshell, avec la galerie de fonds d'écran de Jirynum.">
@@ -23,8 +23,8 @@
 <link rel="alternate" hreflang="en" href="https://jirynum.freeboxos.fr/en/dotfile.html">
 <link rel="alternate" hreflang="x-default" href="https://jirynum.freeboxos.fr/dotfile.html">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=74e97204">
-<script src="themes.js?v=74e97204"></script>
+<link rel="stylesheet" href="style.css?v=337c7749">
+<script src="themes.js?v=337c7749"></script>
 <link rel="prefetch" href="./">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareSourceCode", "name": "Jirynum pour Linux", "description": "Un shell Wayland fait avec Quickshell, avec la galerie de fonds d'écran de Jirynum.", "url": "https://jirynum.freeboxos.fr/dotfile.html", "codeRepository": "https://github.com/ilshark3/jirynum-dotfile", "license": "https://www.gnu.org/licenses/agpl-3.0.html", "isBasedOn": "https://github.com/ilyamiro/serpantinum"}]}</script>
 </head>
@@ -66,6 +66,14 @@
       <a class="bouton" href="https://github.com/ilshark3/jirynum-dotfile">Voir le code</a>
     </div>
     <p class="note">Fork de <a href="https://github.com/ilyamiro/serpantinum">Serpantinum</a>, créé par ilyamiro. Sous licence AGPL-3.0.</p>
+  </section>
+
+  <section id="fonds">
+    <h2>Dix façons de changer de fond</h2>
+    <p class="intro">Ce sont les transitions du shell, refaites pour le navigateur. Choisis-en une, ou clique dans l'image pour la lancer à cet endroit.</p>
+    <div class="ecran vitrine"><canvas role="img" aria-label="Un paysage qui change avec la transition choisie"></canvas>
+      <div class="barre-shell" aria-hidden="true"><span><i></i><i></i><i></i><i></i></span><time></time><span class="droite"><i></i><i></i></span></div></div>
+    <div class="nuances" id="transitions" role="group" aria-label="Transitions"></div>
   </section>
 
   <section>
@@ -147,6 +155,8 @@
       <p>Le tout reste sous licence <a href="https://github.com/ilshark3/jirynum-dotfile/blob/HEAD/jirynum/LICENSE.md">GNU AGPL-3.0</a>.</p>
     </div>
   </section>
+<script src="paysage.js?v=337c7749" defer></script>
+<script src="fonds.js?v=337c7749" defer></script>
 </main>
 <footer>
   <span>Jirynum</span>
@@ -154,6 +164,6 @@
   <a href="https://github.com/ilshark3/jirynum-dotfile">Code du dotfile</a>
   <a href="https://github.com/ilshark3/jirynum-app/issues">Signaler un problème</a>
 </footer>
-<script src="script.js?v=74e97204"></script>
+<script src="script.js?v=337c7749"></script>
 </body>
 </html>

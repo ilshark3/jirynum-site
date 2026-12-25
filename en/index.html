@@ -2,7 +2,7 @@
 <html lang="en" data-theme="Cerise">
 <head>
 <meta charset="utf-8">
-<script src="../langue.js?v=74e97204"></script>
+<script src="../langue.js?v=337c7749"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jirynum – Wallpaper manager for Windows</title>
 <meta name="description" content="A wallpaper manager app in the style of a Linux shell, but for Windows.">
@@ -23,8 +23,8 @@
 <link rel="alternate" hreflang="en" href="https://jirynum.freeboxos.fr/en/">
 <link rel="alternate" hreflang="x-default" href="https://jirynum.freeboxos.fr/">
 <link rel="icon" href="../img/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../style.css?v=74e97204">
-<script src="../themes.js?v=74e97204"></script>
+<link rel="stylesheet" href="../style.css?v=337c7749">
+<script src="../themes.js?v=337c7749"></script>
 <link rel="prefetch" href="dotfile.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Jirynum", "url": "https://jirynum.freeboxos.fr/"}, {"@type": "SoftwareApplication", "name": "Jirynum", "description": "A wallpaper manager app in the style of a Linux shell, but for Windows.", "url": "https://jirynum.freeboxos.fr/en/", "applicationCategory": "DesktopEnhancementApplication", "operatingSystem": "Windows 10, Windows 11", "downloadUrl": "https://github.com/ilshark3/jirynum-app/releases/latest", "sameAs": "https://github.com/ilshark3/jirynum-app", "image": "https://jirynum.freeboxos.fr/img/partage-windows-en.jpg", "screenshot": "https://jirynum.freeboxos.fr/img/galerie.webp", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}]}</script>
 </head>
@@ -35,7 +35,7 @@
   <nav aria-label="Main navigation">
     <a href="changelog.html">Changelog</a>
   </nav>
-  <a class="bouton discret" href="https://github.com/ilshark3/jirynum-app">GitHub</a>
+  <div class="echange"><a class="bouton discret" href="https://github.com/ilshark3/jirynum-app">GitHub</a><a class="bouton discret telecharger" href="https://github.com/ilshark3/jirynum-app/releases/latest" aria-label="Download" inert><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m-4.5-4 4.5 4.5L16.5 10"/><path d="M5 19h14"/></svg><span>Download</span></a></div>
 </header>
 
 <main id="contenu">
@@ -67,7 +67,8 @@
     </div>
     <div class="actions">
       <p class="touche"><kbd>Ctrl</kbd><kbd>W</kbd><span>opens the gallery</span></p>
-      <a class="bouton telecharger" href="https://github.com/ilshark3/jirynum-app/releases/latest">Download</a>
+      <a class="bouton telecharger" href="https://github.com/ilshark3/jirynum-app/releases/latest"><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m-4.5-4 4.5 4.5L16.5 10"/><path d="M5 19h14"/></svg>Download</a>
+      <button class="bouton discret" id="envoyer" hidden>Send the link to my PC</button>
     </div>
     <p class="note"><span class="version"></span>For Windows 10 and 11, nothing else to install.<br>Problems? <a href="#smartscreen">Click here</a>.</p>
   </section>
@@ -75,14 +76,19 @@
   <section class="apercus" aria-label="App previews">
     <div class="cadre">
       <button class="fleche" id="prec" aria-label="Previous preview"><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button>
-      <img id="vue" src="../img/galerie.webp" width="1600" height="900" alt="The full-screen gallery, with source picker and search">
+      <div class="paquet" id="paquet">
+        <img src="../img/galerie.webp" srcset="../img/galerie-800.webp 800w, ../img/galerie.webp 1600w" sizes="(max-width:800px) 94vw, 1130px" width="1600" height="900" data-rang="0" draggable="false" fetchpriority="high" alt="The full-screen gallery, with source picker and search">
+        <img src="../img/parametres.webp" srcset="../img/parametres-800.webp 800w, ../img/parametres.webp 1600w" sizes="(max-width:800px) 94vw, 1130px" width="1600" height="900" data-rang="1" draggable="false" aria-hidden="true" loading="lazy" decoding="async" alt="Appearance settings, with the available themes">
+        <img src="../img/collections.webp" srcset="../img/collections-800.webp 800w, ../img/collections.webp 1600w" sizes="(max-width:800px) 94vw, 1130px" width="1600" height="900" data-rang="2" draggable="false" aria-hidden="true" loading="lazy" decoding="async" alt="The image collections download window">
+        <img src="../img/favoris.webp" srcset="../img/favoris-800.webp 800w, ../img/favoris.webp 1600w" sizes="(max-width:800px) 94vw, 1130px" width="1600" height="900" data-rang="3" draggable="false" aria-hidden="true" loading="lazy" decoding="async" alt="Favorites management, as an image grid">
+      </div>
       <button class="fleche" id="suiv" aria-label="Next preview"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>
     </div>
     <div class="onglets" id="onglets">
-      <button aria-pressed="true" data-img="galerie" data-theme="Cerise" data-alt="The full-screen gallery, with source picker and search">Gallery</button>
-      <button aria-pressed="false" data-img="parametres" data-theme="Encre" data-alt="Appearance settings, with the available themes">Themes</button>
-      <button aria-pressed="false" data-img="collections" data-theme="Océan" data-alt="The image collections download window">Collections</button>
-      <button aria-pressed="false" data-img="favoris" data-theme="Prune" data-alt="Favorites management, as an image grid">Favorites</button>
+      <button aria-pressed="true" data-theme="Cerise">Gallery</button>
+      <button aria-pressed="false" data-theme="Encre">Themes</button>
+      <button aria-pressed="false" data-theme="Océan">Collections</button>
+      <button aria-pressed="false" data-theme="Prune">Favorites</button>
     </div>
   </section>
 
@@ -153,6 +159,7 @@
   <section id="raccourcis" class="bande">
     <h2>Everything from the keyboard</h2>
     <p class="intro">Point at a line to see its shortcut, or press your own keys.</p>
+    <p class="centre haut"><button class="puce" id="son" aria-pressed="false" data-son="../son/clic.wav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="o" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>Hear the app's sound</button></p>
     <div class="duo">
     <div class="clavier" id="clavier" aria-hidden="true"></div>
     <table>
@@ -179,7 +186,7 @@
       <li><strong>Run</strong><span>A setup wizard installs it and offers to start it with Windows.</span></li>
       <li><strong>Open</strong><span>Press <kbd>Ctrl</kbd><kbd>W</kbd> and pick your wallpaper.</span></li>
     </ol>
-    <p class="centre"><a class="bouton telecharger" href="https://github.com/ilshark3/jirynum-app/releases/latest">Download Jirynum</a></p>
+    <p class="centre"><a class="bouton telecharger" href="https://github.com/ilshark3/jirynum-app/releases/latest"><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m-4.5-4 4.5 4.5L16.5 10"/><path d="M5 19h14"/></svg>Download Jirynum</a></p>
   </section>
 
   <section id="questions">
@@ -192,7 +199,12 @@
       <details><summary>Where are my settings kept?</summary><p>In the <code>%APPDATA%\WallSwitch</code> folder, along with your favorites, history and cache.</p></details>
     </div>
   </section>
-<script src="../bureau.js?v=74e97204" defer></script>
+<div class="avis" id="avis" popover="manual" role="status">
+  <p><strong>Your download is starting.</strong> If Windows shows a blue message, click “More info”, then “Run anyway”.</p>
+  <button id="fermer-avis">Got it</button>
+</div>
+<script src="../paysage.js?v=337c7749" defer></script>
+<script src="../bureau.js?v=337c7749" defer></script>
 </main>
 <footer>
   <span>Jirynum</span>
@@ -200,6 +212,6 @@
   <a href="https://github.com/ilshark3/jirynum-dotfile">Dotfile source</a>
   <a href="https://github.com/ilshark3/jirynum-app/issues">Report an issue</a>
 </footer>
-<script src="../script.js?v=74e97204"></script>
+<script src="../script.js?v=337c7749"></script>
 </body>
 </html>

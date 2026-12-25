@@ -24,7 +24,8 @@ PAGES = {
             ("Ctrl K", "[[Ranger dans un album||Add to an album]]"),
             ("Ctrl D", "[[Ajouter aux favoris ou retirer||Add to or remove from favorites]]"),
             ("Ctrl R", "[[Fond au hasard||Random wallpaper]]"),
-            ("Ctrl F", "[[Chercher||Search]]")])),
+            ("Ctrl F", "[[Chercher||Search]]")],
+            '    <p class="centre haut"><button class="puce" id="son" aria-pressed="false" data-son="{R}son/clic.wav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="o" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>[[Écouter le son de l\'appli||Hear the app\'s sound]]</button></p>\n')),
     "dotfile": dict(en="dotfile", theme="Forêt", gh=DOT,
         titre="[[Jirynum pour Linux – Shell Wayland||Jirynum for Linux – Wayland shell]]",
         desc="[[Un shell Wayland fait avec Quickshell, avec la galerie de fonds d'écran de Jirynum.||A Wayland shell built with Quickshell, with the Jirynum wallpaper gallery.]]",
@@ -60,14 +61,14 @@ FICHES = {
 NOMS = {"Maj": "[[Maj||Shift]]", "Entrée": "[[Entrée||Enter]]"}
 
 
-def clavier(titre, aide, lignes):
+def clavier(titre, aide, lignes, son=""):
     items = "\n".join(
         f'        <tr tabindex="0" data-touches="{t}"><th scope="row">' + "".join(f"<kbd>{NOMS.get(k, k)}</kbd>" for k in t.split()) + f"</th><td>{d}</td></tr>"
         for t, d in lignes)
     return f"""  <section id="raccourcis" class="bande">
     <h2>{titre}</h2>
     <p class="intro">{aide}</p>
-    <div class="duo">
+{son}    <div class="duo">
     <div class="clavier" id="clavier" aria-hidden="true"></div>
     <table>
       <thead class="sr"><tr><th>[[Touche||Key]]</th><th>Action</th></tr></thead>
@@ -81,7 +82,7 @@ def clavier(titre, aide, lignes):
 
 
 # Change dès qu'un script ou le style change : les navigateurs rechargent alors les fichiers au lieu de garder les anciens
-version = hashlib.sha256(b"".join((SITE / f).read_bytes() for f in ("langue.js", "style.css", "script.js", "themes.js", "bureau.js"))).hexdigest()[:8]
+version = hashlib.sha256(b"".join((SITE / f).read_bytes() for f in ("langue.js", "style.css", "script.js", "themes.js", "bureau.js", "paysage.js", "fonds.js"))).hexdigest()[:8]
 SYSTEME = '''    <div class="systeme" role="group" aria-label="[[Choisir ton système||Choose your system]]">
       <a href="./"{A0}><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Windows</span></a>
       <a href="dotfile.html"{A1}><span><svg class="trait" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 7 5 5-5 5M12.5 17H19"/></svg>Linux</span></a>
@@ -99,6 +100,8 @@ for nom, p in PAGES.items():
     # L'autre système est chargé d'avance : le passage de l'un à l'autre est immédiat
     autre = {"index": "dotfile.html", "dotfile": "./"}.get(nom)
     valeurs["PRECHARGE"] = f'<link rel="prefetch" href="{autre}">' if autre else ""
+    github = f'<a class="bouton discret" href="{p["gh"]}">GitHub</a>'
+    valeurs["ENTETE"] = f'''  <div class="echange">{github}<a class="bouton discret telecharger" href="{APP}/releases/latest" aria-label="[[Télécharger||Download]]" inert><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m-4.5-4 4.5 4.5L16.5 10"/><path d="M5 19h14"/></svg><span>[[Télécharger||Download]]</span></a></div>\n''' if nom == "index" else f"  {github}\n"
     valeurs["PARTAGE"] = "linux" if nom == "dotfile" else "windows"
     fiche = {"@context": "https://schema.org", "@graph": FICHES[nom]} if nom in FICHES else None
     valeurs["FICHE"] = f'<script type="application/ld+json">{json.dumps(fiche, ensure_ascii=False)}</script>' if fiche else ""

@@ -5,16 +5,17 @@ const bureau = document.getElementById("bureau"), ecran = bureau.querySelector("
 const ici = id => document.getElementById(id);
 const langue = anglais ? "en-US" : "fr-FR";
 const pinceau = toile.getContext("2d", { willReadFrequently: true });
-const [L, H] = matchMedia("(max-width:600px)").matches ? [720, 900] : [1600, 900];
-const etroit = L < 1000;
-toile.width = L; toile.height = H;
-svg.setAttribute("viewBox", `0 0 ${L} ${H}`);
-ecran.style.aspectRatio = `${L}/${H}`;
+const petit = matchMedia("(max-width:600px)");
+let L, H, etroit;
+function format() {
+  etroit = petit.matches;
+  [L, H] = etroit ? [720, 900] : [1600, 900];
+  toile.width = L; toile.height = H;
+  svg.setAttribute("viewBox", `0 0 ${L} ${H}`);
+}
+format();
 
 // ---------- Couleurs ----------
-const rvb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-const hex = c => "#" + c.map(v => Math.round(v).toString(16).padStart(2, "0")).join("");
-const melange = (a, b, f) => { const x = rvb(a), y = rvb(b); return hex(x.map((v, i) => v + (y[i] - v) * f)); };
 const couleur = n => document.documentElement.style.getPropertyValue(n);
 function tsl([r, g, b]) {
   r /= 255; g /= 255; b /= 255;
@@ -32,7 +33,7 @@ function teintes() {
   const c = document.createElement("canvas");
   c.width = 64; c.height = Math.max(1, Math.round(64 * H / L));
   const p = c.getContext("2d");
-  p.drawImage(toile, 0, 0, c.width, c.height);
+  couvrir(p, c.width, c.height);
   const px = p.getImageData(0, 0, c.width, c.height).data, boites = new Map();
   for (let i = 0; i < px.length; i += 4) {
     const k = px[i] >> 5 << 6 | px[i + 1] >> 5 << 3 | px[i + 2] >> 5;
@@ -65,40 +66,15 @@ function tonal([sombre, teinte, fond, duo], [une, deux]) {
 
 // ---------- Fond : l'image du visiteur, sinon le paysage du logo aux couleurs de la page ----------
 let image = null;
+function couvrir(p, l, h) {
+  const k = Math.max(l / image.width, h / image.height), a = image.width * k, b = image.height * k;
+  p.fillStyle = "#000";
+  p.fillRect(0, 0, l, h);
+  p.drawImage(image, (l - a) / 2, (h - b) / 2, a, b);
+}
 function peindre() {
-  if (image) {
-    const k = Math.max(L / image.width, H / image.height), l = image.width * k, h = image.height * k;
-    pinceau.fillStyle = "#000";
-    pinceau.fillRect(0, 0, L, H);
-    pinceau.drawImage(image, (L - l) / 2, (H - h) / 2, l, h);
-    return;
-  }
-  const accent = couleur("--accent"), panneau = couleur("--panneau");
-  const ciel = pinceau.createLinearGradient(0, 0, 0, H);
-  ciel.addColorStop(0, panneau);
-  ciel.addColorStop(1, melange(panneau, accent, .5));
-  pinceau.fillStyle = ciel;
-  pinceau.fillRect(0, 0, L, H);
-  const sx = L * .62, sy = H * (etroit ? .62 : .47);
-  for (const [r, f] of [[150, .16], [105, .24], [66, 1]]) {
-    pinceau.globalAlpha = f;
-    pinceau.fillStyle = accent;
-    pinceau.beginPath(); pinceau.arc(sx, sy, r, 0, 7); pinceau.fill();
-  }
-  pinceau.globalAlpha = 1;
-  // Crêtes de la plus lointaine à la plus proche, sommets arrondis comme dans le logo
-  const cretes = [
-    [.42, [[-.1, .86], [.13, .60], [.27, .74], [.46, .53], [.66, .77], [.86, .56], [1.1, .84]]],
-    [.24, [[-.1, .80], [.05, .70], [.3, .92], [.56, .66], [.74, .85], [.93, .71], [1.1, .88]]],
-    [.08, [[-.1, .95], [.2, .77], [.46, .97], [.8, .80], [1.1, .99]]]];
-  for (const [f, pts] of cretes) {
-    pinceau.fillStyle = melange(couleur("--fond"), accent, f);
-    pinceau.beginPath();
-    pinceau.moveTo(-.2 * L, H);
-    pts.forEach(([x, y], i) => i < pts.length - 1 ? pinceau.arcTo(x * L, y * H, pts[i + 1][0] * L, pts[i + 1][1] * H, 34) : pinceau.lineTo(x * L, y * H));
-    pinceau.lineTo(1.2 * L, H);
-    pinceau.fill();
-  }
+  if (image) couvrir(pinceau, L, H);
+  else paysage(pinceau, L, H, ["--fond", "--panneau", "--champ", "--texte", "--texte2", "--accent"].map(couleur));
 }
 
 // ---------- Zone calme (CalmMap) : moyenne et variance d'un rectangle en quatre lectures ----------
@@ -142,10 +118,17 @@ const NS = "http://www.w3.org/2000/svg";
 const forme = (parent, nom, attrs = {}) => { const e = document.createElementNS(NS, nom); for (const a in attrs) e.setAttribute(a, attrs[a]); parent.append(e); return e; };
 const widgets = {
   clock: { nom: ["Horloge", "Clock"], l: 520, h: 200, x: 0, y: 0, auto: true, fleur: false },
-  bars: { nom: ["Barres musicales", "Music bars"], l: 640, h: 120, x: (L - 640) / 2, y: H - 160 },
-  date: { nom: ["Date", "Date"], l: 320, h: 120, x: etroit ? 30 : L - 360, y: 40 },
-  system: { nom: ["Processeur et mémoire", "Processor and memory"], l: 320, h: 160, x: etroit ? 370 : L - 360, y: etroit ? 40 : 176 },
+  bars: { nom: ["Barres musicales", "Music bars"], l: 640, h: 120 },
+  date: { nom: ["Date", "Date"], l: 320, h: 120 },
+  system: { nom: ["Processeur et mémoire", "Processor and memory"], l: 320, h: 160 },
 };
+// Places de départ, celles du préréglage « Essentiel »
+function ranger() {
+  Object.assign(widgets.bars, { x: (L - 640) / 2, y: H - 160 });
+  Object.assign(widgets.date, { x: etroit ? 30 : L - 360, y: 40 });
+  Object.assign(widgets.system, { x: etroit ? 370 : L - 360, y: etroit ? 40 : 176 });
+}
+ranger();
 for (const [id, w] of Object.entries(widgets)) {
   w.nom = w.nom[+anglais];
   w.montre = true;
@@ -222,10 +205,28 @@ function placer() {
   Object.values(widgets).forEach(poser);
   dessiner("clock");
 }
-function rafraichir() { peindre(); mesurer(); placer(); }
-Object.keys(widgets).forEach(id => dessiner(id));
-rafraichir();
+// Le bureau se prépare par petits morceaux quand le navigateur est libre, pour ne pas gêner le défilement
+const etapes = [...Object.keys(widgets).map(id => () => dessiner(id)), peindre, mesurer, placer];
+const oisif = window.requestIdleCallback || (f => setTimeout(f, 150));
+const preparer = () => { etapes.shift()?.(); if (etapes.length) oisif(preparer); };
+addEventListener("load", () => oisif(preparer));
+let proche = false, perime = false;
+// Hors de l'écran, on note seulement qu'il faudra redessiner
+function rafraichir() {
+  if (!proche) { perime = true; return; }
+  perime = false;
+  peindre(); mesurer(); placer();
+}
+new IntersectionObserver((l) => {
+  const e = l.at(-1);
+  proche = e.isIntersecting;
+  if (!proche) return;
+  while (etapes.length) etapes.shift()(); // arrivé avant la fin : on termine tout de suite
+  if (perime) rafraichir();
+}, { rootMargin: "400px" }).observe(ecran);
 addEventListener("theme", rafraichir);
+// Téléphone tourné : autre format, widgets remis à leur place
+petit.onchange = () => { format(); ranger(); Object.keys(widgets).forEach(dessiner); widgets.clock.auto = true; ici("w-auto").setAttribute("aria-pressed", true); rafraichir(); };
 
 // Déplacer : à la souris (au doigt, on doit pouvoir faire défiler la page) ou avec les flèches
 const autoBouton = ici("w-auto"), fleurBouton = ici("w-fleur");
@@ -291,15 +292,17 @@ const musique = t => {
     b.setAttribute("height", h); b.setAttribute("y", w.h - h);
   });
 };
-new IntersectionObserver(([e]) => {
+new IntersectionObserver((l) => {
+  const e = l.at(-1);
   if (e.isIntersecting === vu) return;
   vu = e.isIntersecting;
   clearInterval(seconde); cancelAnimationFrame(trame);
   if (!vu) return;
+  ecran.classList.add("montre");
   dessiner("clock"); dessiner("date");
   seconde = setInterval(battre, 1000);
   if (anime) trame = requestAnimationFrame(musique);
-}).observe(ecran);
+}, { threshold: .15 }).observe(ecran);
 
 // ---------- L'image du visiteur ----------
 const fichier = ici("fichier"), nuances = ici("nuances"), message = ici("bureau-message"), retirer = ici("retirer");
@@ -328,7 +331,6 @@ async function ouvrirImage(f) {
   }
   image?.close();
   image = lue;
-  peindre();
   trouvees = teintes();
   const actuel = document.querySelector("#palette [aria-pressed=true]")?.dataset.nom;
   if (actuel) avant = actuel;

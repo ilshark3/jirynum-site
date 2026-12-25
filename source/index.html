@@ -22,22 +22,28 @@
     <p class="accroche">[[Une application de gestion de fond d'écran style shell Linux mais pour Windows.||A wallpaper manager app in the style of a Linux shell, but for Windows.]]</p>
 {SYSTEME}    <div class="actions">
       <p class="touche"><kbd>Ctrl</kbd><kbd>W</kbd><span>[[ouvre la galerie||opens the gallery]]</span></p>
-      <a class="bouton telecharger" href="https://github.com/ilshark3/jirynum-app/releases/latest">[[Télécharger||Download]]</a>
+      <a class="bouton telecharger" href="https://github.com/ilshark3/jirynum-app/releases/latest"><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m-4.5-4 4.5 4.5L16.5 10"/><path d="M5 19h14"/></svg>[[Télécharger||Download]]</a>
+      <button class="bouton discret" id="envoyer" hidden>[[Envoyer le lien à mon PC||Send the link to my PC]]</button>
     </div>
     <p class="note"><span class="version"></span>[[Pour Windows 10 et 11, rien d'autre à installer.||For Windows 10 and 11, nothing else to install.]]<br>[[Problèmes ? <a href="#smartscreen">Clique ici</a>.||Problems? <a href="#smartscreen">Click here</a>.]]</p>
   </section>
 
-[[  <section class="apercus" aria-label="Aperçus de l'application">||  <section class="apercus" aria-label="App previews">]]
+  <section class="apercus" aria-label="[[Aperçus de l'application||App previews]]">
     <div class="cadre">
-[[      <button class="fleche" id="prec" aria-label="Aperçu précédent"><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button>||      <button class="fleche" id="prec" aria-label="Previous preview"><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button>]]
-[[      <img id="vue" src="{R}img/galerie.webp" width="1600" height="900" alt="La galerie plein écran, avec le choix de la source et la recherche">||      <img id="vue" src="{R}img/galerie.webp" width="1600" height="900" alt="The full-screen gallery, with source picker and search">]]
-[[      <button class="fleche" id="suiv" aria-label="Aperçu suivant"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>||      <button class="fleche" id="suiv" aria-label="Next preview"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>]]
+      <button class="fleche" id="prec" aria-label="[[Aperçu précédent||Previous preview]]"><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button>
+      <div class="paquet" id="paquet">
+        <img src="{R}img/galerie.webp" srcset="{R}img/galerie-800.webp 800w, {R}img/galerie.webp 1600w" sizes="(max-width:800px) 94vw, 1130px" width="1600" height="900" data-rang="0" draggable="false" fetchpriority="high" alt="[[La galerie plein écran, avec le choix de la source et la recherche||The full-screen gallery, with source picker and search]]">
+        <img src="{R}img/parametres.webp" srcset="{R}img/parametres-800.webp 800w, {R}img/parametres.webp 1600w" sizes="(max-width:800px) 94vw, 1130px" width="1600" height="900" data-rang="1" draggable="false" aria-hidden="true" loading="lazy" decoding="async" alt="[[Les paramètres d'apparence, avec les thèmes proposés||Appearance settings, with the available themes]]">
+        <img src="{R}img/collections.webp" srcset="{R}img/collections-800.webp 800w, {R}img/collections.webp 1600w" sizes="(max-width:800px) 94vw, 1130px" width="1600" height="900" data-rang="2" draggable="false" aria-hidden="true" loading="lazy" decoding="async" alt="[[La fenêtre de téléchargement des collections d'images||The image collections download window]]">
+        <img src="{R}img/favoris.webp" srcset="{R}img/favoris-800.webp 800w, {R}img/favoris.webp 1600w" sizes="(max-width:800px) 94vw, 1130px" width="1600" height="900" data-rang="3" draggable="false" aria-hidden="true" loading="lazy" decoding="async" alt="[[La gestion des favoris, sous forme de grille d'images||Favorites management, as an image grid]]">
+      </div>
+      <button class="fleche" id="suiv" aria-label="[[Aperçu suivant||Next preview]]"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>
     </div>
     <div class="onglets" id="onglets">
-[[      <button aria-pressed="true" data-img="galerie" data-theme="Cerise" data-alt="La galerie plein écran, avec le choix de la source et la recherche">Galerie</button>||      <button aria-pressed="true" data-img="galerie" data-theme="Cerise" data-alt="The full-screen gallery, with source picker and search">Gallery</button>]]
-[[      <button aria-pressed="false" data-img="parametres" data-theme="Encre" data-alt="Les paramètres d'apparence, avec les thèmes proposés">Thèmes</button>||      <button aria-pressed="false" data-img="parametres" data-theme="Encre" data-alt="Appearance settings, with the available themes">Themes</button>]]
-[[      <button aria-pressed="false" data-img="collections" data-theme="Océan" data-alt="La fenêtre de téléchargement des collections d'images">Collections</button>||      <button aria-pressed="false" data-img="collections" data-theme="Océan" data-alt="The image collections download window">Collections</button>]]
-[[      <button aria-pressed="false" data-img="favoris" data-theme="Prune" data-alt="La gestion des favoris, sous forme de grille d'images">Favoris</button>||      <button aria-pressed="false" data-img="favoris" data-theme="Prune" data-alt="Favorites management, as an image grid">Favorites</button>]]
+      <button aria-pressed="true" data-theme="Cerise">[[Galerie||Gallery]]</button>
+      <button aria-pressed="false" data-theme="Encre">[[Thèmes||Themes]]</button>
+      <button aria-pressed="false" data-theme="Océan">[[Collections||Collections]]</button>
+      <button aria-pressed="false" data-theme="Prune">[[Favoris||Favorites]]</button>
     </div>
   </section>
 
@@ -113,7 +119,7 @@
       <li><strong>[[Lance||Run]]</strong><span>[[Un assistant l'installe et propose le démarrage avec Windows.||A setup wizard installs it and offers to start it with Windows.]]</span></li>
       <li><strong>[[Ouvre||Open]]</strong><span>[[Appuie sur||Press]] <kbd>Ctrl</kbd><kbd>W</kbd> [[et choisis ton fond.||and pick your wallpaper.]]</span></li>
     </ol>
-    <p class="centre"><a class="bouton telecharger" href="https://github.com/ilshark3/jirynum-app/releases/latest">[[Télécharger Jirynum||Download Jirynum]]</a></p>
+    <p class="centre"><a class="bouton telecharger" href="https://github.com/ilshark3/jirynum-app/releases/latest"><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m-4.5-4 4.5 4.5L16.5 10"/><path d="M5 19h14"/></svg>[[Télécharger Jirynum||Download Jirynum]]</a></p>
   </section>
 
   <section id="questions">
@@ -126,4 +132,9 @@
       <details><summary>[[Où sont gardés mes réglages ?||Where are my settings kept?]]</summary><p>[[Dans le dossier <code>%APPDATA%\WallSwitch</code>, avec tes favoris, ton historique et le cache.||In the <code>%APPDATA%\WallSwitch</code> folder, along with your favorites, history and cache.]]</p></details>
     </div>
   </section>
+<div class="avis" id="avis" popover="manual" role="status">
+  <p><strong>[[Le téléchargement commence.||Your download is starting.]]</strong> [[Si Windows affiche un message bleu, clique sur « Informations complémentaires », puis « Exécuter quand même ».||If Windows shows a blue message, click “More info”, then “Run anyway”.]]</p>
+  <button id="fermer-avis">[[Compris||Got it]]</button>
+</div>
+<script src="{R}paysage.js?v={VERSION}" defer></script>
 <script src="{R}bureau.js?v={VERSION}" defer></script>
